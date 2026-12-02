@@ -1,0 +1,327 @@
+% =====================================================================
+\section{The Divergence Theorem}\label{ch:divergence}
+% =====================================================================
+
+Green's Theorem in normal form connected the $2\text{D}$ outward flux across
+a closed curve to the double integral of $\divg\vF$ inside. The
+\textbf{Divergence Theorem} (Gauss--Ostrogradsky Theorem) lifts that exact
+identity to $3\text{D}$: the net outward flux across a \emph{closed surface}
+$S=\partial V$ equals the triple integral of $\divg\vF$ over the enclosed
+solid $V$ (Group~1 Slides).
+
+\subsection{Statement, meaning, and why internal fluxes cancel}
+
+\begin{theorem}[The Divergence Theorem; Group 1 Slides]\label{thm:div}
+Let $V$ be a bounded solid region in $\R^3$ with a piecewise-smooth closed
+boundary surface $S=\partial V$, oriented by the \emph{outward} unit
+normal $\vn$. If $\vF=\ip{P,Q,R}$ has continuous first partial derivatives
+on an open set containing $V$ and its boundary $S$, then
+\[
+  \Phi = \iint_{S} \vF\cdot\vn\dS
+       = \iint_{\partial V} \vF\cdot\dvS
+       = \iiint_V (\nabla\cdot\vF)\dV
+       = \iiint_V \left(\pd{P}{x}+\pd{Q}{y}+\pd{R}{z}\right)\dV .
+\]
+(The Group~1 slides also write $A=\partial V$ and $\dd\mathbf{A}=\vn\dS$.)
+\end{theorem}
+
+\textbf{Physical meaning of both sides:}
+\begin{itemize}
+  \item \textbf{Surface side ($\iint_S \vF\cdot\vn\dS$):} the total
+        \emph{net outward flux} $\Phi$ through the sealed boundary $S$.
+        Where $\vF$ points outward ($\vF\cdot\vn>0$), flow leaves $V$
+        (positive contribution); where $\vF$ points inward ($\vF\cdot\vn<0$),
+        flow enters $V$ (negative contribution).
+  \item \textbf{Volume side ($\iiint_V \divg\vF\dV$):} sums all local
+        sources ($\divg\vF>0$) and sinks ($\divg\vF<0$) inside every tiny
+        volume chunk $\dV$ of $V$.
+\end{itemize}
+
+\textbf{Why internal fluxes cancel.}
+Divide the solid $V$ into many small boxes. Consider two adjacent boxes
+sharing an interior wall (Figure~\ref{fig:div-examples}, left): the outward
+normal of the left box points to the right, whereas the outward normal of
+the right box points to the left. Thus whatever flux leaves the left box
+($+5$) across that shared wall simultaneously enters the right box ($-5$).
+Adding all boxes together cancels every interior wall ($+5-5=0$), leaving
+only the flux across the outer boundary surface $S$!
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.90\linewidth]{divergence_examples}
+  \caption{Left: fluxes across shared interior walls cancel in opposite
+  pairs. Right: closing an open cone $z=\sqrt{x^2+y^2}$ ($z\le 3$) with a
+  flat disk lid at $z=3$ lets us apply the Divergence Theorem indirectly.}
+  \label{fig:div-examples}
+\end{figure}
+
+\subsection{Conditions and 5-step workflow}
+
+\begin{strategy}{Strategy (when and how to apply the Divergence Theorem).}
+\textbf{Check four conditions first:}
+\begin{enumerate}
+  \item \textbf{Closed surface:} does $S$ seal a bounded solid $V$ with no
+        missing lids? (A sphere or closed box works; an open cone does not,
+        unless you cap it first---Section~\ref{sec:open-cap}.)
+  \item \textbf{Piecewise smooth:} $S$ may consist of several smooth faces
+        meeting along edges (such as a cube or cylinder).
+  \item \textbf{Outward normals:} Theorem~\ref{thm:div} assumes $\vn$ points
+        \emph{away} from $V$. If a problem specifies \emph{inward} normals,
+        negate the triple integral!
+  \item \textbf{Smooth field:} check that $\vF$ and its first partials are
+        defined and continuous throughout \emph{all} of $V$ and on $S$ (watch
+        out for $1/r^k$ singularities at the origin!).
+\end{enumerate}
+\textbf{Five computation steps:}
+(1) verify the four conditions; (2) compute $\nabla\cdot\vF = P_x+Q_y+R_z$;
+(3) choose Cartesian, cylindrical, or spherical coordinates and set bounds
+for $V$; (4) include the correct volume factor ($1$, $r$, or
+$\rho^2\sin\phi$) and integrate; (5) interpret the sign ($+$ net outflow,
+$-$ net inflow).
+\end{strategy}
+
+\textbf{Real-world applications (Slides):}
+\begin{itemize}
+  \item \emph{Water pipes and ventilation ducts:} for steady incompressible
+        flow ($\divg\vF=0$) with no leaks, total outflow equals total inflow.
+  \item \emph{Cooling electronics:} at steady temperature, the net heat flux
+        leaving a processor casing equals the total heat generated inside
+        (e.g.\ $20\,\text{W}$ generated $\implies$ $20\,\text{W}$ outward flux).
+  \item \emph{Gauss's law in electrostatics:} net electric flux through a
+        closed surface measures enclosed net charge ($\oiint \mathbf{E}\cdot\dvS = Q_{\mathrm{enc}}/\varepsilon_0$).
+\end{itemize}
+
+\subsection{Handling open surfaces: the capping trick}\label{sec:open-cap}
+
+What if a problem asks for the flux across an \emph{open} surface $S_{\mathrm{side}}$,
+such as a cone without its top lid, or a paraboloid without its bottom disk?
+Because the Divergence Theorem requires a \emph{closed} boundary, we cannot
+apply it directly to $S_{\mathrm{side}}$ alone. Instead, we close it
+temporarily (Group~1 Activity: \emph{Find the Missing Lid}):
+\begin{enumerate}
+  \item Add a simple flat cap $S_{\mathrm{lid}}$ (e.g.\ the disk $x^2+y^2\le 9$
+        at $z=3$ for the cone $z=\sqrt{x^2+y^2},\, 0\le z\le 3$, Figure~\ref{fig:div-examples}, right)
+        so that $S_{\mathrm{closed}} = S_{\mathrm{side}} \cup S_{\mathrm{lid}}$
+        encloses a solid $V$.
+  \item Use the Divergence Theorem on the closed surface to get
+        $\Phi_{\mathrm{closed}} = \iiint_V (\nabla\cdot\vF)\dV$.
+  \item Subtract the outward flux across the added lid (for a top lid at
+        $z=3$, the outward normal points upward: $\vn=\ip{0,0,1}$):
+        \[
+          \Phi_{\mathrm{side}}
+          = \Phi_{\mathrm{closed}} - \Phi_{\mathrm{lid}}
+          = \iiint_V (\nabla\cdot\vF)\dV - \iint_{S_{\mathrm{lid}}} \vF\cdot\vn\dS .
+        \]
+\end{enumerate}
+(Beware: if the problem asked for \emph{upward} flux across the cone
+$z=\sqrt{x^2+y^2}$, remember that the outward normal on the cone points
+\emph{downward and outward}, so check the requested sign carefully!)
+
+\begin{example}[Capping an open cone --- worked example]\label{ex:div-open-cone}
+Find the outward flux (away from the $z$-axis, i.e.\ downward normal) of
+$\vF(x,y,z)=\ip{x,\, y,\, z^2}$ across the open conical surface
+$S_{\mathrm{side}}$: $z=\sqrt{x^2+y^2}$, $0\le z\le 3$.
+\end{example}
+\begin{solution}
+\step{1}{Close the surface with the top disk $S_{\mathrm{lid}}$.}
+Add the flat disk $S_{\mathrm{lid}}:\, x^2+y^2\le 9$ at $z=3$ with outward
+(upward) normal $\vn=\ip{0,0,1}$. Together, $S_{\mathrm{side}}\cup S_{\mathrm{lid}}$
+encloses the solid cone $V:\, 0\le r\le 3,\; 0\le\theta\le 2\pi,\; r\le z\le 3$.
+\step{2}{Compute $\Phi_{\mathrm{closed}}$ via the Divergence Theorem.}
+$\nabla\cdot\vF = 1 + 1 + 2z = 2+2z$. Using cylindrical coordinates:
+\begin{align*}
+  \Phi_{\mathrm{closed}}
+  = \iiint_V (2+2z)\dV
+  &= \int_0^{2\pi}\int_0^3\int_r^3 (2+2z)\,r\,\dd z\,\dd r\,\dd\theta \\
+  &= 2\pi \int_0^3 \Big[2z+z^2\Big]_{z=r}^{z=3} r\,\dd r
+   = 2\pi \int_0^3 (15 - 2r - r^2)r\,\dd r \\
+  &= 2\pi \left[\frac{15r^2}{2} - \frac{2r^3}{3} - \frac{r^4}{4}\right]_0^3
+   = 2\pi\left(\frac{135}{2} - 18 - \frac{81}{4}\right)
+   = 2\pi\cdot\frac{117}{4} = \frac{117\pi}{2}.
+\end{align*}
+\step{3}{Subtract the lid flux $\Phi_{\mathrm{lid}}$.}
+On $S_{\mathrm{lid}}$, $z=3$ and $\vn=\ip{0,0,1}$, so
+$\vF\cdot\vn = z^2 = 9$:
+\[
+  \Phi_{\mathrm{lid}} = \iint_{x^2+y^2\le 9} 9\dA = 9\cdot\pi(3)^2 = 81\pi .
+\]
+Hence
+\[
+  \Phi_{\mathrm{side}} = \Phi_{\mathrm{closed}} - \Phi_{\mathrm{lid}}
+  = \frac{117\pi}{2} - 81\pi = -\frac{45\pi}{2}.
+\]
+\emph{Direct check on $S_{\mathrm{side}}$:} downward $\dvS=\ip{g_x,g_y,-1}\dA = \ip{x/r,y/r,-1}\dA$,
+so $\vF\cdot\dvS = (r - z^2)\dA = (r-r^2)\dA$, and
+$2\pi\int_0^3(r-r^2)r\,\dd r = 2\pi[r^3/3 - r^4/4]_0^3 = 2\pi(9 - 81/4) = -\frac{45\pi}{2}$.\checkok
+\finalans{$-\dfrac{45\pi}{2}$.}
+\end{solution}
+
+\subsection{Worked examples in three coordinate systems (Slides Levels 1--3 \& Bonus)}
+
+\begin{example}[Slides Level 1: Parabolic Cylinder --- Cartesian]\label{ex:div-level1}
+Evaluate $\Phi=\iint_S \vF\cdot\vn\dS$, where
+$\vF(x,y,z)=\ip{xy,\; y^2+e^{xz^2},\; \sin(xy)}$ and $S$ is the outward-oriented
+boundary of the solid $V$ enclosed by the four surfaces
+\[
+  z = 1-x^2,\qquad z = 0,\qquad y = 0,\qquad y+z = 2 .
+\]
+\end{example}
+\begin{solution}
+Directly, $S$ has four separate faces (the parabolic roof, the flat floor,
+the back wall $y=0$, and the slanted front wall $y=2-z$), and $e^{xz^2}$ and
+$\sin(xy)$ would be painful to integrate.
+
+\step{1}{Check conditions.}
+The four surfaces seal a bounded solid $V$, the boundary is piecewise smooth
+with outward normals, and all components of $\vF$ are smooth everywhere on
+$\R^3$.
+
+\step{2}{Compute $\nabla\cdot\vF$.}
+\[
+  \nabla\cdot\vF
+  = \pd{}{x}(xy) + \pd{}{y}(y^2+e^{xz^2}) + \pd{}{z}(\sin(xy))
+  = y + 2y + 0 = 3y .
+\]
+Notice $e^{xz^2}$ and $\sin(xy)$ completely disappear!
+
+\step{3}{Read the bounds of $V$.}
+\begin{itemize}
+  \item Side to side ($x$): the roof $z=1-x^2$ meets the floor $z=0$ when
+        $1-x^2=0 \implies -1\le x\le 1$.
+  \item Floor to roof ($z$): $0\le z\le 1-x^2$.
+  \item Wall to wall ($y$): from $y=0$ to $y=2-z$, i.e.\ $0\le y\le 2-z$.
+\end{itemize}
+
+\step{4}{Evaluate the triple integral.}
+\begin{align*}
+  \Phi
+  &= \int_{-1}^{1}\int_{0}^{1-x^2}\int_{0}^{2-z} 3y\,\dd y\,\dd z\,\dd x \\
+  &= \int_{-1}^{1}\int_{0}^{1-x^2} \left[\frac{3y^2}{2}\right]_{0}^{2-z} \dd z\,\dd x
+   = \frac{3}{2}\int_{-1}^{1}\int_{0}^{1-x^2} (2-z)^2\,\dd z\,\dd x .
+\end{align*}
+For the $z$-integral, $\int_0^{1-x^2}(2-z)^2\,\dd z = \left[-\frac{(2-z)^3}{3}\right]_0^{1-x^2}
+= \frac{8 - (1+x^2)^3}{3}$, because $2-(1-x^2)=1+x^2$:
+\begin{align*}
+  \Phi
+  &= \frac{1}{2}\int_{-1}^{1} \bigl[8 - (1+x^2)^3\bigr]\,\dd x
+   = \int_{0}^{1} \bigl(7 - 3x^2 - 3x^4 - x^6\bigr)\,\dd x \qquad(\text{even integrand}) \\
+  &= \left[7x - x^3 - \frac{3}{5}x^5 - \frac{1}{7}x^7\right]_0^1
+   = 7 - 1 - \frac{3}{5} - \frac{1}{7}
+   = \frac{245 - 35 - 21 - 5}{35} = \frac{184}{35}.
+\end{align*}
+Since $\Phi>0$, the net flux is outward.
+\finalans{$\dfrac{184}{35}$.}
+\end{solution}
+
+\begin{example}[Slides Level 2: Paraboloid --- Cylindrical]\label{ex:div-level2}
+Find the outward flux $\Phi=\iint_S \vF\cdot\vn\dS$ for
+$\vF(x,y,z)=\ip{x^3+y\sin z,\; 3x^2y+z^2,\; 3z(x^2+y^2)}$, where $S$ is the
+closed boundary of the solid bounded by $z=4-x^2-y^2$ and $z=0$.
+\end{example}
+\begin{solution}
+\step{1}{Compute $\nabla\cdot\vF$.}
+\[
+  \nabla\cdot\vF
+  = \pd{}{x}(x^3+y\sin z) + \pd{}{y}(3x^2y+z^2) + \pd{}{z}\bigl(3z(x^2+y^2)\bigr)
+  = 3x^2 + 3x^2 + 3(x^2+y^2) = 9x^2+3y^2 .
+\]
+\step{2}{Set cylindrical bounds.}
+The paraboloid roof $z=4-r^2$ meets the floor $z=0$ at $r=2$, so
+$0\le\theta\le 2\pi$, $0\le r\le 2$, $0\le z\le 4-r^2$.
+\step{3}{Include the volume factor $r$ and integrate.}
+Since $9x^2+3y^2 = r^2(9\cos^2\theta+3\sin^2\theta)$ and $\dV=r\,\dd z\,\dd r\,\dd\theta$,
+the integrand becomes $(9\cos^2\theta+3\sin^2\theta)r^3$:
+\[
+  \Phi = \int_0^{2\pi}\int_0^2\int_0^{4-r^2} (9\cos^2\theta+3\sin^2\theta)\,r^3\,\dd z\,\dd r\,\dd\theta .
+\]
+First integrate in $z$ (length $4-r^2$), then separate $\theta$ and $r$:
+\begin{align*}
+  \Phi
+  &= \left(\int_0^{2\pi}(9\cos^2\theta+3\sin^2\theta)\,\dd\theta\right)
+     \left(\int_0^2 r^3(4-r^2)\,\dd r\right) \\
+  &= \bigl(9\pi + 3\pi\bigr)\cdot\left[r^4 - \frac{r^6}{6}\right]_0^2
+   = (12\pi)\left(16 - \frac{64}{6}\right)
+   = (12\pi)\left(\frac{16}{3}\right) = 64\pi .
+\end{align*}
+\finalans{$64\pi$.}
+\end{solution}
+
+\begin{example}[Slides Level 3: Sphere --- Spherical]\label{ex:div-level3}
+Find the outward flux $\Phi=\iint_S \vF\cdot\vn\dS$ of
+$\vF(x,y,z)=\ip{x^3,\, y^3,\, z^3}$ across the sphere $x^2+y^2+z^2=9$ ($R=3$).
+\end{example}
+\begin{solution}
+\step{1}{Compute $\nabla\cdot\vF$.}
+\[
+  \nabla\cdot\vF = 3x^2 + 3y^2 + 3z^2 = 3(x^2+y^2+z^2) = 3\rho^2 .
+\]
+\step{2}{Recall why $\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$.}
+A small spherical wedge has radial thickness $\dd\rho$, vertical arc length
+$\rho\,\dd\phi$, and horizontal arc length $\rho\sin\phi\,\dd\theta$
+(radius of the horizontal circle at angle $\phi$ is $\rho\sin\phi$).
+Multiplying the three side lengths gives $\dV = \rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$.
+\step{3}{Integrate over the solid ball $0\le\rho\le 3,\; 0\le\phi\le\pi,\; 0\le\theta\le 2\pi$.}
+\[
+  \Phi
+  = \int_0^{2\pi}\int_0^{\pi}\int_0^{3} (3\rho^2)\,\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta
+  = \left(\int_0^{2\pi}1\,\dd\theta\right)
+    \left(\int_0^\pi \sin\phi\,\dd\phi\right)
+    \left(\int_0^3 3\rho^4\,\dd\rho\right).
+\]
+Evaluate the three factors separately:
+\[
+  \int_0^{2\pi} 1\,\dd\theta = 2\pi,\qquad
+  \int_0^{\pi} \sin\phi\,\dd\phi = \Big[-\cos\phi\Big]_0^\pi = 2,\qquad
+  \int_0^3 3\rho^4\,\dd\rho = \left[\frac{3\rho^5}{5}\right]_0^3 = \frac{729}{5}.
+\]
+Multiplying them together gives
+\[
+  \Phi = (2\pi)(2)\left(\frac{729}{5}\right) = \frac{2916\pi}{5}.
+\]
+\finalans{$\dfrac{2916\pi}{5}$.}
+\end{solution}
+
+\begin{example}[Slides Level Bonus: Rectangular Prism]\label{ex:div-bonus}
+Find the outward flux of $\vF(x,y,z)=\ip{2x,\, 3y,\, z}$ through the
+boundary of the rectangular prism $0\le x\le 4,\; 0\le y\le 3,\; 0\le z\le 2$.
+\emph{(Note: the slide header had a typo saying ``through the sphere'' while
+illustrating this $4\times 3\times 2$ box.)}
+\end{example}
+\begin{solution}
+Compute $\nabla\cdot\vF = 2 + 3 + 1 = 6$. Integrating over the box:
+\[
+  \Phi = \int_0^4\int_0^3\int_0^2 6\,\dd z\,\dd y\,\dd x
+       = \int_0^4\int_0^3 12\,\dd y\,\dd x
+       = \int_0^4 36\,\dd x = 144 .
+\]
+\begin{altmethod}
+Since $\nabla\cdot\vF = 6$ is constant,
+$\Phi = (\nabla\cdot\vF)\cdot\operatorname{Volume}(V) = 6\cdot(4\cdot 3\cdot 2) = 6(24) = 144$.
+\end{altmethod}
+\finalans{$144$.}
+\end{solution}
+
+\subsection{Slides Mini Quests}
+
+\begin{exercise}[Slides Mini Quests 1--3]\label{ex:div-mini}
+\begin{enumerate}
+  \item A cylinder is missing its top cap. What would you add before
+        applying the Divergence Theorem, and what flux would you subtract
+        afterward?
+  \item Find $\nabla\cdot\vF$ for $\vF=\ip{x^2, y^2, z^2}$.
+  \item For $\vF=\ip{x,y,z}$, find the outward flux through the boundary of
+        the cube $0\le x,y,z\le 2$.
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}
+  \item Add a \textbf{flat circular disk} covering the top opening (with
+        upward outward normal $\vn=\ip{0,0,1}$). Compute the closed flux
+        $\iiint_V\nabla\cdot\vF\dV$ over the solid cylinder, then subtract
+        the outward flux $\iint_{\mathrm{disk}} \vF\cdot\vn\dS$ through that
+        added disk.
+  \item $\nabla\cdot\vF = \pd{}{x}(x^2)+\pd{}{y}(y^2)+\pd{}{z}(z^2) = 2x+2y+2z$.
+  \item $\nabla\cdot\vF = 1+1+1 = 3$ (constant). The cube has side $2$, so
+        $\operatorname{Volume}=2^3=8$, and outward flux $=3\times 8=24$.
+\end{enumerate}
+\end{solution}
