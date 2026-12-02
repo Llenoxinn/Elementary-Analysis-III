@@ -1,0 +1,377 @@
+% =====================================================================
+\section{Parametric Surfaces, Surface Area, and Surface Integrals}\label{ch:surfaces}
+% =====================================================================
+
+In Green's Theorem we integrated over a flat $2\text{D}$ region $D$ in the
+$xy$-plane. To move into $3\text{D}$---for example, to find the sheet metal
+needed to build a curved satellite dish, the mass of a dish whose thickness
+varies toward its rim, or the flux of fluid or curl passing through a curved
+surface (Group~2 Slides)---we need \textbf{parametric surfaces},
+\textbf{surface area}, and \textbf{surface integrals}.
+
+\subsection{Parametric surfaces and standard parametrizations}
+
+\begin{definition}[Parametric surface]\label{def:paramsurf}
+A \emph{parametric surface} $S$ is the image of a parameter domain
+$D\subseteq\R^2$ under a vector-valued function
+\[
+  \vr(u,v) = x(u,v)\,\vi + y(u,v)\,\vj + z(u,v)\,\vk,
+  \qquad (u,v)\in D .
+\]
+Holding $v=v_0$ constant traces a \emph{grid curve} $\vr(u,v_0)$ with
+tangent vector
+\[
+  \vr_u = \pd{\vr}{u} = \ip{\pd{x}{u},\;\pd{y}{u},\;\pd{z}{u}},
+\]
+and holding $u=u_0$ constant traces a grid curve $\vr(u_0,v)$ with tangent
+vector
+\[
+  \vr_v = \pd{\vr}{v} = \ip{\pd{x}{v},\;\pd{y}{v},\;\pd{z}{v}}.
+\]
+If $\vr_u$ and $\vr_v$ are continuous and $\vr_u\times\vr_v\neq\vzero$ on
+the interior of $D$, the surface is called \emph{smooth}, and
+$\vr_u\times\vr_v$ is a \emph{normal vector} to the tangent plane at
+$\vr(u,v)$.
+\end{definition}
+
+The table below collects the parametrizations you will need across surface
+integrals, Stokes' Theorem, and the Divergence Theorem:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}X}
+\toprule
+\textbf{Surface} & \textbf{Parametrization $\vr(u,v)$} & \textbf{Normal $\vr_u\times\vr_v$ and $\norm{\vr_u\times\vr_v}$}\\
+\midrule
+Graph $z=g(x,y)$ over $D$ & $\vr(x,y)=\ip{x,\,y,\,g(x,y)}$ & $\ip{-g_x,-g_y,1}$,\quad $\sqrt{1+g_x^2+g_y^2}$\\
+Graph $y=h(x,z)$ over $D$ & $\vr(x,z)=\ip{x,\,h(x,z),\,z}$ & $\ip{h_x,-1,h_z}$ (or $-\ip{h_x,-1,h_z}$),\quad $\sqrt{1+h_x^2+h_z^2}$\\
+Vertical cylinder $x^2+y^2=a^2$ & $\vr(\theta,z)=\ip{a\cos\theta,\,a\sin\theta,\,z}$ & $\ip{a\cos\theta,a\sin\theta,0}$,\quad $a$\\
+Sphere $x^2+y^2+z^2=a^2$ & $\vr(\phi,\theta)=\ip{a\sin\phi\cos\theta,\,a\sin\phi\sin\theta,\,a\cos\phi}$ & $a\sin\phi\,\vr(\phi,\theta)/a$,\quad $a^2\sin\phi$\\
+Cone $z=\sqrt{x^2+y^2}$ & $\vr(r,\theta)=\ip{r\cos\theta,\,r\sin\theta,\,r}$ & $\ip{-r\cos\theta,-r\sin\theta,r}$,\quad $\sqrt{2}\,r$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Geometric derivation of surface area}
+
+Suppose $S$ is parametrized by $\vr(u,v)$ on a rectangle $D$, with $\vr$
+one-to-one on the interior of $D$ (except possibly on the boundary).
+Subdivide $D$ into small subrectangles $R_{ij}$ of size $\Delta u\times\Delta v$
+with lower-left corner $(u_i^*,v_j^*)$ (Figure~\ref{fig:surface-patch}, left).
+\begin{itemize}
+  \item Under $\vr$, $R_{ij}$ maps to a curved patch $S_{ij}$ on $S$ anchored
+        at $P_{ij}=\vr(u_i^*,v_j^*)$.
+  \item Along the $u$-edge, $\vr(u_i^*+\Delta u,v_j^*)-\vr(u_i^*,v_j^*)
+        \approx \Delta u\,\vr_u^*$. Along the $v$-edge,
+        $\vr(u_i^*,v_j^*+\Delta v)-\vr(u_i^*,v_j^*)\approx \Delta v\,\vr_v^*$.
+  \item Thus $S_{ij}$ is approximated by the \emph{tangent parallelogram}
+        spanned by $\Delta u\,\vr_u^*$ and $\Delta v\,\vr_v^*$. By
+        Definition~\ref{def:cross}, the area of that parallelogram is
+        \[
+          \Delta S_{ij}
+          \approx \norm{(\Delta u\,\vr_u^*)\times(\Delta v\,\vr_v^*)}
+          = \norm{\vr_u^*\times\vr_v^*}\,\Delta u\,\Delta v .
+        \]
+  \item Summing over all patches gives the Riemann sum
+        $\sum_{i=1}^m\sum_{j=1}^n \norm{\vr_u^*\times\vr_v^*}\,\Delta u\,\Delta v$.
+        Taking $m,n\to\infty$ yields the exact surface area integral.
+\end{itemize}
+
+\begin{definition}[Surface area; Group 2 Slides]\label{def:surfarea}
+If a smooth parametric surface $S$ is given by $\vr(u,v)$ for $(u,v)\in D$
+and $S$ is covered just once as $(u,v)$ ranges over $D$, then the
+\emph{surface area} of $S$ is
+\[
+  A(S) = \iint_D \norm{\vr_u\times\vr_v}\,\dd u\,\dd v .
+\]
+\end{definition}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{surface_patch}
+  \caption{Left: tangent parallelogram spanned by $\Delta u\,\vr_u$ and
+  $\Delta v\,\vr_v$ approximating patch $S_{ij}$. Right: the paraboloid
+  $z=x^2+y^2$ below $z=9$ of Example~\ref{ex:6.4.2}.}
+  \label{fig:surface-patch}
+\end{figure}
+
+\subsection{Special case: surfaces of the form $z=f(x,y)$}
+
+\begin{example}[Slides Example 6.4.1: graph shortcut formula]\label{ex:6.4.1}
+Consider a surface $S$ given explicitly by $z=f(x,y)$ for $(x,y)\in D$,
+where $f$ has continuous partial derivatives. Geometrically, this means $S$
+passes the vertical line test (one $z$-value per $(x,y)$) and is smooth (no
+sharp corners, creases, or vertical cliffs).
+\end{example}
+\begin{solution}
+Take $x$ and $y$ as the parameters:
+\[
+  \vr(x,y) = x\,\vi + y\,\vj + f(x,y)\,\vk .
+\]
+Compute the partial tangent vectors:
+\[
+  \vr_x = \vi + \pd{f}{x}\,\vk = \ip{1,\,0,\,\pd{f}{x}},\qquad
+  \vr_y = \vj + \pd{f}{y}\,\vk = \ip{0,\,1,\,\pd{f}{y}}.
+\]
+Their cross product is
+\[
+  \vr_x\times\vr_y
+  = \begin{vmatrix}
+      \vi & \vj & \vk \\
+      1 & 0 & \pd{f}{x} \\
+      0 & 1 & \pd{f}{y}
+    \end{vmatrix}
+  = -\pd{f}{x}\,\vi - \pd{f}{y}\,\vj + \vk .
+\]
+Taking the magnitude gives the surface area element $\dS$:
+\[
+  \norm{\vr_x\times\vr_y}
+  = \sqrt{\left(\pd{f}{x}\right)^2 + \left(\pd{f}{y}\right)^2 + 1}
+  = \sqrt{1 + \left(\pd{z}{x}\right)^2 + \left(\pd{z}{y}\right)^2} .
+\]
+Therefore, whenever $S$ is the graph $z=f(x,y)$ over its shadow $D$ in the
+$xy$-plane,
+\[
+  A(S) = \iint_D \sqrt{1 + \left(\pd{z}{x}\right)^2 + \left(\pd{z}{y}\right)^2}\dA .
+\]
+\end{solution}
+
+\begin{remark}[Symmetry for $y=h(x,z)$ and $x=k(y,z)$]
+The exact same calculation works if $S$ is solved for $y$ or for $x$:
+\begin{itemize}
+  \item For $y=h(x,z)$ over $D$ in the $xz$-plane:
+        $\dS = \sqrt{1+\left(\pd{y}{x}\right)^2+\left(\pd{y}{z}\right)^2}\dA$.
+  \item For $x=k(y,z)$ over $D$ in the $yz$-plane:
+        $\dS = \sqrt{1+\left(\pd{x}{y}\right)^2+\left(\pd{x}{z}\right)^2}\dA$.
+\end{itemize}
+\end{remark}
+
+\begin{example}[Slides Example 6.4.2: paraboloid surface area]\label{ex:6.4.2}
+Find the area of the part of the paraboloid $z=x^2+y^2$ that lies under the
+plane $z=9$.
+\end{example}
+\begin{solution}
+\step{1}{Find the shadow $D$ in the $xy$-plane.}
+The paraboloid $z=x^2+y^2$ meets the plane $z=9$ along the circle
+$x^2+y^2=9$ (Figure~\ref{fig:surface-patch}, right). Projecting downward
+gives the disk $D:\; x^2+y^2\le 9$.
+
+\step{2}{Compute $\dS$ using the graph formula.}
+With $z=x^2+y^2$, we have $\pd{z}{x}=2x$ and $\pd{z}{y}=2y$, so
+\[
+  \dS = \sqrt{1 + (2x)^2 + (2y)^2}\dA = \sqrt{1 + 4(x^2+y^2)}\dA .
+\]
+
+\step{3}{Convert to polar coordinates and integrate.}
+On $D$, $0\le r\le 3$, $0\le\theta\le 2\pi$, $x^2+y^2=r^2$, and
+$\dA=r\,\dd r\,\dd\theta$:
+\[
+  A(S)
+  = \iint_D \sqrt{1+4(x^2+y^2)}\dA
+  = \int_0^{2\pi}\int_0^3 \sqrt{1+4r^2}\,r\,\dd r\,\dd\theta .
+\]
+For the inner $r$-integral, substitute $u=1+4r^2$, so $\dd u=8r\,\dd r
+\implies r\,\dd r=\frac{1}{8}\dd u$. When $r=0$, $u=1$; when $r=3$, $u=37$:
+\[
+  \int_0^3 r\sqrt{1+4r^2}\,\dd r
+  = \frac{1}{8}\int_1^{37} u^{1/2}\,\dd u
+  = \frac{1}{8}\cdot\frac{2}{3}\Big[u^{3/2}\Big]_1^{37}
+  = \frac{1}{12}\left(37\sqrt{37}-1\right).
+\]
+Integrating in $\theta$ multiplies by $\int_0^{2\pi}\dd\theta = 2\pi$:
+\[
+  A(S) = 2\pi\cdot\frac{1}{12}\left(37\sqrt{37}-1\right)
+       = \frac{\pi}{6}\left(37\sqrt{37}-1\right).
+\]
+\finalans{$\dfrac{\pi}{6}\left(37\sqrt{37}-1\right)$.}
+\end{solution}
+
+\subsection{Scalar surface integrals}
+
+Instead of merely summing patch areas $\Delta S_{ij}$, suppose each point
+$(x,y,z)$ on $S$ carries a scalar quantity $f(x,y,z)$---such as mass
+density ($\text{kg/m}^2$), temperature, or charge density. Weighting each
+patch by $f(P_{ij}^*)$ gives $\sum\sum f(P_{ij}^*)\Delta S_{ij}$, whose
+limit is the \emph{scalar surface integral}.
+
+\begin{definition}[Scalar surface integral; Slides Example 6.4.3]\label{def:scalar-surf}
+Let $S$ be parametrized by $\vr(u,v)$, $(u,v)\in D$. Then
+\[
+  \iint_S f(x,y,z)\dS
+  = \lim_{m,n\to\infty}\sum_{i=1}^m\sum_{j=1}^n f(P_{ij}^*)\,\Delta S_{ij}
+  = \iint_D f(\vr(u,v))\,\norm{\vr_u\times\vr_v}\dA .
+\]
+In the special case where $S$ is the graph $z=g(x,y)$ over $D$:
+\[
+  \iint_S f(x,y,z)\dS
+  = \iint_D f(x,y,g(x,y))\,\sqrt{1+\left(\pd{z}{x}\right)^2+\left(\pd{z}{y}\right)^2}\dA .
+\]
+\end{definition}
+
+\begin{warning}[Two common traps]
+\begin{enumerate}
+  \item \textbf{Do not forget to substitute $z=g(x,y)$ into $f(x,y,z)$!}
+        A double integral over $D$ in the $xy$-plane can only contain $x$
+        and $y$ (or $r$ and $\theta$), never a leftover $z$.
+  \item \textbf{Do not forget the magnitude $\norm{\vr_u\times\vr_v}$.}
+        Leaving $\vr_u\times\vr_v$ as a vector inside a scalar surface
+        integral is a type mismatch: $\dS$ is a scalar area element.
+\end{enumerate}
+\end{warning}
+
+\begin{example}[Slides Example 6.4.4]\label{ex:6.4.4}
+Evaluate $\displaystyle\iint_S y\dS$, where $S$ is the surface $z=x+y^2$
+for $0\le x\le 1$, $0\le y\le 2$.
+\end{example}
+\begin{solution}
+\step{1}{Compute $\dS$.}
+Here $S$ is the graph $z=g(x,y)=x+y^2$ over the rectangle
+$D=[0,1]\times[0,2]$. Since $z_x=1$ and $z_y=2y$,
+\[
+  \dS = \sqrt{1 + 1^2 + (2y)^2}\dA = \sqrt{2+4y^2}\dA .
+\]
+\step{2}{Set up and evaluate the double integral.}
+The integrand $f(x,y,z)=y$ already involves no $z$, so:
+\[
+  \iint_S y\dS
+  = \int_0^1\int_0^2 y\sqrt{2+4y^2}\,\dd y\,\dd x .
+\]
+Substitute $u=2+4y^2$, so $\dd u=8y\,\dd y \implies y\,\dd y=\frac{1}{8}\dd u$.
+When $y=0$, $u=2$; when $y=2$, $u=18$:
+\[
+  \int_0^2 y\sqrt{2+4y^2}\,\dd y
+  = \frac{1}{8}\int_2^{18} u^{1/2}\,\dd u
+  = \frac{1}{12}\Big[u^{3/2}\Big]_2^{18}
+  = \frac{1}{12}\left(18\sqrt{18}-2\sqrt{2}\right)
+  = \frac{1}{12}\left(54\sqrt{2}-2\sqrt{2}\right)
+  = \frac{52\sqrt{2}}{12}
+  = \frac{13\sqrt{2}}{3}.
+\]
+Since the integrand is independent of $x$ and $\int_0^1 1\,\dd x = 1$,
+\[
+  \iint_S y\dS = 1\cdot\frac{13\sqrt{2}}{3} = \frac{13\sqrt{2}}{3}.
+\]
+\finalans{$\dfrac{13\sqrt{2}}{3}$.}
+\end{solution}
+
+\begin{exercise}[Slides Practice Problem]\label{ex:surf-prac}
+Evaluate $\displaystyle\iint_S (z+3y-x^2)\dS$, where $S$ is the portion of
+$z=2-3y+x^2$ that lies over the triangle in the $xy$-plane with vertices
+$(0,0)$, $(2,0)$, and $(2,-4)$.
+\end{exercise}
+\begin{solution}
+\step{1}{Substitute $z=g(x,y)=2-3y+x^2$ into the integrand.}
+On $S$, the integrand simplifies dramatically:
+\[
+  z+3y-x^2 = (2-3y+x^2)+3y-x^2 = 2 .
+\]
+\step{2}{Compute $\dS$.}
+From $z=2-3y+x^2$, we have $z_x=2x$ and $z_y=-3$, so
+\[
+  \dS = \sqrt{1 + (2x)^2 + (-3)^2}\dA = \sqrt{4x^2+10}\dA .
+\]
+\step{3}{Describe the triangular domain $D$.}
+The vertices are $(0,0)$, $(2,0)$, and $(2,-4)$. The top edge is $y=0$, the
+right edge is $x=2$, and the slanted edge joining $(0,0)$ to $(2,-4)$ has
+slope $-2$, hence $y=-2x$. Thus
+\[
+  D = \{(x,y)\mid 0\le x\le 2,\; -2x\le y\le 0\}.
+\]
+\step{4}{Integrate.}
+\begin{align*}
+  \iint_S (z+3y-x^2)\dS
+  &= \int_0^2\int_{-2x}^0 2\sqrt{4x^2+10}\,\dd y\,\dd x \\
+  &= \int_0^2 \Big[2y\sqrt{4x^2+10}\Big]_{y=-2x}^{y=0}\,\dd x
+   = \int_0^2 4x\sqrt{4x^2+10}\,\dd x .
+\end{align*}
+Let $u=4x^2+10$, so $\dd u=8x\,\dd x \implies 4x\,\dd x = \frac12\dd u$:
+\[
+  \int_0^2 4x\sqrt{4x^2+10}\,\dd x
+  = \frac{1}{2}\int_{10}^{26} u^{1/2}\,\dd u
+  = \frac{1}{3}\Big[(4x^2+10)^{3/2}\Big]_0^2
+  = \frac{1}{3}\left(26^{3/2}-10^{3/2}\right) \approx 33.6506 .
+\]
+\finalans{$\dfrac{1}{3}\left(26^{3/2}-10^{3/2}\right) \approx 33.6506$.}
+\end{solution}
+
+\subsection{Oriented surfaces and vector surface integrals (flux)}\label{sec:flux}
+
+Both Stokes' Theorem (Chapter~\ref{ch:stokes}) and the Divergence Theorem
+(Chapter~\ref{ch:divergence}) integrate a \emph{vector field} across an
+\emph{oriented surface}. This subsection bridges scalar surface integrals
+to vector flux integrals.
+
+\begin{definition}[Oriented surface]\label{def:orient-surf}
+A smooth surface $S$ is \emph{orientable} if it is possible to choose a unit
+normal vector $\vn$ at every point of $S$ so that $\vn$ varies continuously
+over $S$. There are two opposite choices of orientation (e.g.\ \emph{upward}
+vs.\ \emph{downward} for a graph $z=g(x,y)$, or \emph{outward} vs.\
+\emph{inward} for a closed surface like a sphere). A \emph{M\"obius strip}
+is non-orientable (it has only one side).
+\end{definition}
+
+\begin{definition}[Surface integral of a vector field (flux)]\label{def:flux}
+Let $\vF$ be a continuous vector field defined on an oriented surface $S$
+with unit normal $\vn$. The \emph{flux} (or vector surface integral) of
+$\vF$ across $S$ is
+\[
+  \iint_S \vF\cdot\dvS = \iint_S \vF\cdot\vn\dS .
+\]
+Notice that $\vF\cdot\vn$ is the normal component of $\vF$---positive where
+$\vF$ points in the same general direction as $\vn$, and negative where it
+points opposite.
+\end{definition}
+
+\textbf{How to compute flux without square roots!}
+If $S$ is parametrized by $\vr(u,v)$ over $D$ so that $\vr_u\times\vr_v$
+points in the \emph{chosen} orientation $\vn$, then
+$\vn = \dfrac{\vr_u\times\vr_v}{\norm{\vr_u\times\vr_v}}$ and
+$\dS = \norm{\vr_u\times\vr_v}\dA$. Multiplying them cancels the norm
+completely!
+\begin{keybox}{Flux Formulas (the square roots cancel!)}
+\begin{enumerate}
+  \item \textbf{Parametric surface $\vr(u,v)$ over $D$:}
+        \[
+          \iint_S \vF\cdot\dvS
+          = \iint_D \vF(\vr(u,v))\cdot(\vr_u\times\vr_v)\dA
+        \]
+        (negate if $\vr_u\times\vr_v$ points opposite to the specified
+        normal $\vn$).
+  \item \textbf{Graph $z=g(x,y)$ over $D$:} since $\vr_x\times\vr_y = \ip{-g_x,-g_y,1}$
+        has positive $\vk$-component ($+1$),
+        \[
+          \dvS = \vn\dS =
+          \begin{cases}
+            \ip{-g_x,\,-g_y,\,1}\dA & \text{(upward orientation)},\\[4pt]
+            \ip{g_x,\,g_y,\,-1}\dA & \text{(downward orientation)}.
+          \end{cases}
+        \]
+\end{enumerate}
+\end{keybox}
+
+\begin{example}[Flux through a paraboloid cap]\label{ex:flux-bridge}
+Find the upward flux $\iint_S \vF\cdot\dvS$ of $\vF(x,y,z)=\ip{x,y,z}$ across
+the paraboloid $S$: $z=4-x^2-y^2$ above the $xy$-plane ($z\ge 0$).
+\end{example}
+\begin{solution}
+Here $S$ is $z=g(x,y)=4-x^2-y^2$ over the disk $D:\, x^2+y^2\le 4$. Since
+$g_x=-2x$ and $g_y=-2y$, the upward vector surface element is
+\[
+  \dvS = \ip{-g_x,-g_y,1}\dA = \ip{2x,\,2y,\,1}\dA .
+\]
+Substitute $z=4-x^2-y^2$ into $\vF$ and take the dot product:
+\[
+  \vF\cdot\dvS
+  = \ip{x,\,y,\,4-x^2-y^2}\cdot\ip{2x,\,2y,\,1}\dA
+  = \bigl(2x^2+2y^2 + 4 - x^2 - y^2\bigr)\dA
+  = (4+x^2+y^2)\dA .
+\]
+Switching to polar coordinates ($0\le r\le 2$, $0\le\theta\le 2\pi$):
+\[
+  \iint_S \vF\cdot\dvS
+  = \int_0^{2\pi}\int_0^2 (4+r^2)\,r\,\dd r\,\dd\theta
+  = 2\pi\left[2r^2+\frac{r^4}{4}\right]_0^2
+  = 2\pi(8+4) = 24\pi .
+\]
+\finalans{$24\pi$.}
+\end{solution}
