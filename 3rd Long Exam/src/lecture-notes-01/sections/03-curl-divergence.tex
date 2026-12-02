@@ -1,0 +1,384 @@
+% =====================================================================
+\section{Curl and Divergence}\label{ch:curldiv}
+% =====================================================================
+
+Green's Theorem in the plane relies on the quantity $Q_x-P_y$, which measures
+local spinning in the $xy$-plane. In three dimensions, a vector field can
+spin around \emph{any} axis in space and can also spread out or compress at
+a point. The two differential operators of this chapter---\textbf{curl} and
+\textbf{divergence}---capture those two behaviors precisely (Group~3 Slides)
+and form the foundation for Stokes' Theorem and the Divergence Theorem.
+
+\subsection{The del operator $\nabla$}
+
+\begin{definition}[The del operator]\label{def:del}
+In $\R^3$, the \emph{del} (or \emph{nabla}) differential operator is the
+formal vector of partial derivative operators
+\[
+  \nabla
+  = \ip{\pd{}{x},\;\pd{}{y},\;\pd{}{z}}
+  = \pd{}{x}\,\vi + \pd{}{y}\,\vj + \pd{}{z}\,\vk .
+\]
+\end{definition}
+
+When $\nabla$ acts on a scalar function $f(x,y,z)$ by scalar-like
+multiplication, it produces the \emph{gradient} vector field
+$\nabla f=\ip{f_x,f_y,f_z}$. When it acts on a vector field
+$\vF=\ip{P,Q,R}=P\,\vi+Q\,\vj+R\,\vk$ via the cross product or dot product,
+it produces \textbf{curl} and \textbf{divergence}:
+\[
+  \curl\vF = \nabla\times\vF \quad (\text{a vector field}),
+  \qquad\qquad
+  \divg\vF = \nabla\cdot\vF \quad (\text{a scalar field}).
+\]
+
+\subsection{Curl}
+
+\begin{definition}[Curl of a vector field; Group 3 Slides]\label{def:curl}
+Let $\vF(x,y,z)=P\,\vi+Q\,\vj+R\,\vk$ be a vector field on $\R^3$ whose
+components have partial derivatives. The \emph{curl} of $\vF$ is the vector
+field $\curl\vF=\nabla\times\vF$ computed by the formal $3\times 3$
+determinant
+\[
+  \curl\vF = \nabla\times\vF
+  = \begin{vmatrix}
+      \vi & \vj & \vk \\
+      \pd{}{x} & \pd{}{y} & \pd{}{z} \\
+      P & Q & R
+    \end{vmatrix}
+  = \left(\pd{R}{y}-\pd{Q}{z}\right)\vi
+  + \left(\pd{P}{z}-\pd{R}{x}\right)\vj
+  + \left(\pd{Q}{x}-\pd{P}{y}\right)\vk .
+\]
+In angle-bracket notation,
+$\curl\vF = \ip{R_y - Q_z,\; P_z - R_x,\; Q_x - P_y}$.
+\end{definition}
+
+\begin{warning}[The $\vj$-component sign trap]
+When expanding the $3\times 3$ determinant by cofactors along the top row,
+the $\vj$-term carries a \textbf{minus sign}:
+\[
+  -\left(\pd{R}{x}-\pd{P}{z}\right)\vj
+  = +\left(\pd{P}{z}-\pd{R}{x}\right)\vj .
+\]
+Mixing up the order $P_z-R_x$ with $R_x-P_z$ is one of the most frequent
+errors in curl computations. A quick mnemonic is \emph{cyclic order}:
+$x\to y\to z\to x$:
+\[
+  \vi\text{-entry: } (y,z)\mapsto R_y-Q_z,\qquad
+  \vj\text{-entry: } (z,x)\mapsto P_z-R_x,\qquad
+  \vk\text{-entry: } (x,y)\mapsto Q_x-P_y .
+\]
+\end{warning}
+
+\textbf{Geometric and physical interpretation.}
+Imagine placing a tiny paddle wheel in a fluid with velocity field $\vF$:
+\begin{itemize}
+  \item The wheel spins fastest when its axle points in the direction of
+        $\curl\vF$.
+  \item By the right-hand rule, if your right thumb points along $\curl\vF$,
+        your fingers curl in the direction the fluid rotates around that
+        axis.
+  \item In weather maps (e.g.\ cyclones and typhoons), strong swirling wind
+        around a low-pressure center indicates large nonzero curl; in
+        contrast, uniform wind has $\curl\vF=\vzero$.
+  \item If $\vF=\ip{P(x,y),Q(x,y),0}$ is a 2D field in the $xy$-plane, then
+        $R=0$ and $P_z=Q_z=0$, so $\curl\vF=\ip{0,\,0,\,Q_x-P_y}$. That
+        $z$-component is precisely the integrand of Green's Theorem!
+\end{itemize}
+
+\begin{example}[Slides Curl Example 1]\label{ex:curl1}
+If $\vF(x,y,z)=xz\,\vi + xyz\,\vj - y^2\,\vk$, find $\curl\vF$.
+\end{example}
+\begin{solution}
+Identify $P=xz$, $Q=xyz$, $R=-y^2$, and compute the six mixed partials:
+\[
+  R_y=-2y,\quad Q_z=xy,\qquad
+  P_z=x,\quad R_x=0,\qquad
+  Q_x=yz,\quad P_y=0.
+\]
+Substitute into $\curl\vF=\ip{R_y-Q_z,\; P_z-R_x,\; Q_x-P_y}$:
+\[
+  \curl\vF = \ip{-2y-xy,\; x-0,\; yz-0} = (-2y-xy)\,\vi + x\,\vj + yz\,\vk.
+\]
+\finalans{$\ip{-2y-xy,\; x,\; yz}$.}
+\end{solution}
+
+\begin{problem}[Slides Curl Problem 1]\label{ex:curl-prob1}
+Find $\nabla\times\vF$ where $\vF(x,y,z)=\ip{x^2y,\; y^2z,\; z^2x}$.
+\end{problem}
+\begin{solution}
+Here $P=x^2y$, $Q=y^2z$, $R=z^2x$. Computing the partials:
+\[
+  R_y=0,\quad Q_z=y^2,\qquad
+  P_z=0,\quad R_x=z^2,\qquad
+  Q_x=0,\quad P_y=x^2.
+\]
+Therefore:
+\[
+  \nabla\times\vF
+  = \ip{0-y^2,\; 0-z^2,\; 0-x^2}
+  = \ip{-y^2,\; -z^2,\; -x^2}.
+\]
+\finalans{$\ip{-y^2,\; -z^2,\; -x^2}$.}
+\end{solution}
+
+\subsection{Curl and conservative vector fields}
+
+\begin{theorem}[Curl of a gradient field; Slides, Curl Theorem 1]\label{thm:curl-grad}
+If $f(x,y,z)$ has continuous second-order partial derivatives, then
+\[
+  \curl(\nabla f) = \vzero .
+\]
+Equivalently, if $\vF=\nabla f$ is a conservative vector field (with $C^1$
+components), then $\curl\vF=\vzero$ (i.e.\ $\vF$ is \emph{irrotational}).
+\end{theorem}
+\begin{proof}
+Since $\nabla f = f_x\,\vi + f_y\,\vj + f_z\,\vk$,
+\[
+  \nabla\times(\nabla f)
+  = \begin{vmatrix}
+      \vi & \vj & \vk \\
+      \partial_x & \partial_y & \partial_z \\
+      f_x & f_y & f_z
+    \end{vmatrix}
+  = \left(\frac{\partial^2 f}{\partial y\partial z}-\frac{\partial^2 f}{\partial z\partial y}\right)\vi
+  + \left(\frac{\partial^2 f}{\partial z\partial x}-\frac{\partial^2 f}{\partial x\partial z}\right)\vj
+  + \left(\frac{\partial^2 f}{\partial x\partial y}-\frac{\partial^2 f}{\partial y\partial x}\right)\vk .
+\]
+By Clairaut's Theorem (Theorem~\ref{thm:clairaut}), every pair of mixed
+second partials cancels, giving $0\,\vi+0\,\vj+0\,\vk=\vzero$.
+\end{proof}
+
+\begin{theorem}[Converse test for conservative fields; Slides, Curl Theorem 2]\label{thm:curl-conv}
+If $\vF$ is a vector field defined on all of $\R^3$ (or more generally, on
+any \emph{simply connected} open region in $\R^3$) whose component functions
+have continuous partial derivatives and $\curl\vF=\vzero$, then $\vF$ is a
+conservative vector field.
+\end{theorem}
+
+Notice that $\curl\vF=\vzero$ gives the exact three component-test
+equations from the Second Long Examination:
+$R_y=Q_z$, $P_z=R_x$, $Q_x=P_y$!
+
+\begin{example}[Slides Curl Theorem 2 Example]\label{ex:curl-cons}
+Show that $\vF(x,y,z)=y^2z^3\,\vi + 2xyz^3\,\vj + 3xy^2z^2\,\vk$ is
+conservative (and find a potential function $f$).
+\end{example}
+\begin{solution}
+\step{1}{Compute $\curl\vF$.}
+With $P=y^2z^3$, $Q=2xyz^3$, $R=3xy^2z^2$:
+\begin{align*}
+  \curl\vF
+  &= \begin{vmatrix}
+       \vi & \vj & \vk \\
+       \partial_x & \partial_y & \partial_z \\
+       y^2z^3 & 2xyz^3 & 3xy^2z^2
+     \end{vmatrix} \\
+  &= (6xyz^2 - 6xyz^2)\,\vi - (3y^2z^2 - 3y^2z^2)\,\vj + (2yz^3 - 2yz^3)\,\vk
+   = \vzero .
+\end{align*}
+\step{2}{Check the domain.}
+Since $P,Q,R$ are polynomials, they have continuous partial derivatives on
+all of $\R^3$ (no holes!). By Theorem~\ref{thm:curl-conv}, $\vF$ is
+conservative.
+
+\step{3}{Bonus: recover the potential $f$.}
+Integrating $f_x=y^2z^3$ in $x$ gives $f(x,y,z)=xy^2z^3 + g(y,z)$.
+Differentiating gives $f_y=2xyz^3+g_y=2xyz^3\implies g_y=0$, and
+$f_z=3xy^2z^2+g_z=3xy^2z^2\implies g_z=0$. Hence $f(x,y,z)=xy^2z^3+C$.\checkok
+\end{solution}
+
+\begin{warning}[``No holes'' caveat for $\curl\vF=\vzero$]
+In 2D or 3D, $\curl\vF=\vzero$ only guarantees conservativeness when the
+domain is \emph{simply connected} (roughly, every closed loop can shrink to
+a point without leaving the domain). For instance, the vortex field
+$\vF=\ip{-y/(x^2+y^2),\,x/(x^2+y^2),\,0}$ on $\R^3\setminus\{\text{$z$-axis}\}$
+has $\curl\vF=\vzero$, yet its circulation around the unit circle is $2\pi\ne 0$
+(Example~\ref{ex:vortex-trap}), so it is \emph{not} conservative!
+\end{warning}
+
+\subsection{Divergence}
+
+\begin{definition}[Divergence of a vector field; Slides]\label{def:div}
+Let $\vF(x,y,z)=P\,\vi+Q\,\vj+R\,\vk$ have partial derivatives. The
+\emph{divergence} of $\vF$ is the \textbf{scalar} function
+\[
+  \divg\vF = \nabla\cdot\vF
+  = \pd{P}{x} + \pd{Q}{y} + \pd{R}{z} .
+\]
+In $\R^2$ with $\vF(x,y)=\ip{P,Q}$, $\divg\vF = \pd{P}{x}+\pd{Q}{y}$.
+\end{definition}
+
+\textbf{Physical meaning (source, sink, solenoidal).}
+Divergence measures the net rate at which fluid (or flux) expands outward
+from a point per unit volume:
+\begin{itemize}
+  \item $\divg\vF > 0$ (\textbf{source}): more flow leaves a small region
+        around the point than enters (expanding gas, high-pressure outflow).
+  \item $\divg\vF < 0$ (\textbf{sink}): more flow enters than leaves
+        (draining fluid, converging air).
+  \item $\divg\vF = 0$ (\textbf{solenoidal / incompressible}): inflow
+        equals outflow everywhere. A solenoidal field can still swirl (e.g.\
+        $\ip{-y,x,0}$ has $\divg=0$ but $\curl=\ip{0,0,2}$), and conversely a
+        radial field can have $\curl=\vzero$ but $\divg\ne 0$
+        (Figure~\ref{fig:curl-vs-div}).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{curl_vs_div}
+  \caption{Canonical 2D fields: pure rotation ($\curl\ne\vzero, \divg=0$),
+  radial source ($\curl=\vzero, \divg>0$), radial sink ($\curl=\vzero,
+  \divg<0$), and the punctured vortex field ($\curl=\vzero$ away from $0$,
+  yet not conservative).}
+  \label{fig:curl-vs-div}
+\end{figure}
+
+\begin{example}[Slides Example 6.2.3]\label{ex:6.2.3}
+If $\vF(x,y,z)=xz\,\vi + xyz\,\vj - y^2\,\vk$, find $\divg\vF$.
+\end{example}
+\begin{solution}
+Match $P=xz$, $Q=xyz$, $R=-y^2$:
+\[
+  \pd{P}{x} = \pd{}{x}(xz) = z,\qquad
+  \pd{Q}{y} = \pd{}{y}(xyz) = xz,\qquad
+  \pd{R}{z} = \pd{}{z}(-y^2) = 0.
+\]
+Adding the three partials gives $\divg\vF = z + xz + 0 = z(1+x)$. Notice
+this is a scalar function: it is positive where $z(1+x)>0$ (net outflow),
+negative where $z(1+x)<0$ (net inflow), and zero along $z=0$ or $x=-1$.
+\finalans{$z(1+x)$.}
+\end{solution}
+
+\begin{theorem}[Divergence of a curl]\label{thm:div-curl}
+If $\vF=P\,\vi+Q\,\vj+R\,\vk$ has continuous second-order partial
+derivatives, then
+\[
+  \divg(\curl\vF) = \nabla\cdot(\nabla\times\vF) = 0 .
+\]
+\end{theorem}
+\begin{proof}
+Compute directly and group by Clairaut's Theorem:
+\begin{align*}
+  \divg(\curl\vF)
+  &= \pd{}{x}\left(\pd{R}{y}-\pd{Q}{z}\right)
+   + \pd{}{y}\left(\pd{P}{z}-\pd{R}{x}\right)
+   + \pd{}{z}\left(\pd{Q}{x}-\pd{P}{y}\right) \\
+  &= \left(\frac{\partial^2 R}{\partial x\partial y}-\frac{\partial^2 R}{\partial y\partial x}\right)
+   + \left(\frac{\partial^2 P}{\partial y\partial z}-\frac{\partial^2 P}{\partial z\partial y}\right)
+   + \left(\frac{\partial^2 Q}{\partial z\partial x}-\frac{\partial^2 Q}{\partial x\partial z}\right)
+   = 0.
+\end{align*}
+\end{proof}
+
+\subsection{Two vector forms of Green's Theorem}
+
+Viewing a planar vector field $\vF(x,y)=P\,\vi+Q\,\vj$ as
+$P\,\vi+Q\,\vj+0\,\vk$ lets us rewrite Green's Theorem in two vector forms
+that foreshadow Stokes' Theorem and the Divergence Theorem.
+
+\subsubsection*{1. Tangential (Curl) Form}
+Since $\dr=\ip{\dd x,\dd y}$ and $(\curl\vF)\cdot\vk = Q_x-P_y$, Green's
+Theorem becomes:
+\[
+  \oint_C \vF\cdot\dr
+  = \oint_C \vF\cdot\vT\ds
+  = \iint_D (\curl\vF)\cdot\vk\dA .
+\]
+
+\begin{example}[Slides Curl/Divergence Connection Example]\label{ex:curldiv-slide22}
+Find $\displaystyle\oint_C \vF\cdot\dr$, where
+$\vF(x,y)=\ip{e^x-y^3,\; \cos(y)+x^3}$ and $C$ is the unit circle oriented
+counterclockwise.
+\end{example}
+\begin{solution}
+Identify $P=e^x-y^3$ and $Q=\cos(y)+x^3$, both $C^1$ on $\R^2$. Compute the
+$2\text{D}$ curl:
+\[
+  \pd{Q}{x}-\pd{P}{y} = 3x^2 - (-3y^2) = 3(x^2+y^2).
+\]
+By Green's Theorem over the unit disk $D: x^2+y^2\le 1$, using polar
+coordinates ($0\le r\le 1$, $0\le\theta\le 2\pi$, $\dA=r\,\dd r\,\dd\theta$):
+\[
+  \oint_C \vF\cdot\dr
+  = \iint_D 3(x^2+y^2)\dA
+  = \int_0^{2\pi}\int_0^1 (3r^2)\,r\,\dd r\,\dd\theta
+  = \int_0^{2\pi}\left[\frac{3r^4}{4}\right]_0^1\dd\theta
+  = \int_0^{2\pi}\frac{3}{4}\,\dd\theta
+  = \frac{3\pi}{2}.
+\]
+\finalans{$\dfrac{3\pi}{2}$.}
+\end{solution}
+
+\subsubsection*{2. Normal (Flux / Divergence) Form}
+Suppose $C$ is positively oriented (CCW) by $\vr(t)=\ip{x(t),y(t)}$,
+$a\le t\le b$. Its unit tangent vector is
+$\vT(t)=\dfrac{x'(t)}{\norm{\vr'(t)}}\vi+\dfrac{y'(t)}{\norm{\vr'(t)}}\vj$.
+Rotating $\vT$ clockwise by $90^\circ$ (i.e.\ $\ip{a,b}\mapsto\ip{b,-a}$)
+gives the \textbf{outward unit normal} to $C$:
+\[
+  \vn(t) = \frac{y'(t)}{\norm{\vr'(t)}}\vi - \frac{x'(t)}{\norm{\vr'(t)}}\vj .
+\]
+(Check: $\vT\cdot\vn=0$, and at $(1,0)$ on the unit circle, $\vT=\vj$ so
+$\vn=\vi$, pointing outward.) Then the outward 2D flux across $C$ is:
+\begin{align*}
+  \oint_C \vF\cdot\vn\ds
+  &= \int_a^b \left[\frac{P(x,y)y'(t)-Q(x,y)x'(t)}{\norm{\vr'(t)}}\right]\norm{\vr'(t)}\,\dd t \\
+  &= \oint_C (-Q)\,\dd x + P\,\dd y
+   = \iint_D \left(\pd{P}{x}-\pd{(-Q)}{y}\right)\dA
+   = \iint_D \divg\vF(x,y)\dA .
+\end{align*}
+Thus:
+\[
+  \oint_C \vF\cdot\vn\ds = \iint_D \divg\vF\dA .
+\]
+
+\subsection{Comparison, practice problem, and common mistakes}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}X}
+\toprule
+ & \textbf{Curl ($\nabla\times\vF$)} & \textbf{Divergence ($\nabla\cdot\vF$)}\\
+\midrule
+Measures & Local rotation / spin around a point & Local expansion (outflow) or compression (inflow)\\
+Output type & Vector field & Scalar field\\
+Formula & $\ip{R_y-Q_z,\; P_z-R_x,\; Q_x-P_y}$ & $P_x + Q_y + R_z$\\
+Sign / direction & Direction of spin axis (right-hand rule) & $>0$ source; $<0$ sink\\
+If $=0$ & Irrotational (conservative on $\R^3$ / simply connected domains) & Solenoidal (incompressible)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{exercise}[Slides Practice Problem]\label{ex:curldiv-prac}
+For $\vF(x,y,z)=x^2y\,\vi - (z^3-3x)\,\vj + 4y^2\,\vk$, find both
+$\curl\vF$ and $\divg\vF$.
+\end{exercise}
+\begin{solution}
+First write the components clearly, distributing the minus sign in $\vj$:
+\[
+  P = x^2y,\qquad Q = -(z^3-3x) = 3x-z^3,\qquad R = 4y^2 .
+\]
+\step{1}{Curl.}
+Compute the determinant:
+\begin{align*}
+  \curl\vF
+  &= \begin{vmatrix}
+       \vi & \vj & \vk \\
+       \partial_x & \partial_y & \partial_z \\
+       x^2y & 3x-z^3 & 4y^2
+     \end{vmatrix} \\
+  &= \left(\pd{}{y}(4y^2)-\pd{}{z}(3x-z^3)\right)\vi
+   + \left(\pd{}{z}(x^2y)-\pd{}{x}(4y^2)\right)\vj
+   + \left(\pd{}{x}(3x-z^3)-\pd{}{y}(x^2y)\right)\vk \\
+  &= (8y - (-3z^2))\,\vi + (0 - 0)\,\vj + (3 - x^2)\,\vk \\
+  &= (8y+3z^2)\,\vi + (3-x^2)\,\vk .
+\end{align*}
+\step{2}{Divergence.}
+\[
+  \divg\vF = \pd{}{x}(x^2y) + \pd{}{y}(3x-z^3) + \pd{}{z}(4y^2) = 2xy + 0 + 0 = 2xy .
+\]
+\emph{Quick sanity check:} $\divg(\curl\vF) = \partial_x(8y+3z^2) + \partial_y(0) + \partial_z(3-x^2) = 0 + 0 + 0 = 0$.\checkok
+\finalans{$\curl\vF = \ip{8y+3z^2,\, 0,\, 3-x^2}$; \quad $\divg\vF = 2xy$.}
+\end{solution}
