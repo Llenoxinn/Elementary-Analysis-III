@@ -49,7 +49,7 @@ reverses:
 
 \begin{remark}[Notation for positive orientation]
 Authors sometimes write $\partial D$ for the positively oriented boundary of
-$D$, and $\oint_C$ (or $\ointctrclockwise$) to emphasize that $C$ is closed.
+$D$, and $\oint_C$ (or $\int_{\partial D}$) to emphasize that $C$ is closed.
 The integrand $Q_x - P_y$ is the scalar $2\text{D}$ \emph{curl} (also called
 the local \emph{spin} or \emph{twist} density of $\vF$).
 \end{remark}
@@ -298,13 +298,13 @@ sign}.
 
 \step{2}{Compute the spin and integrate with the negative sign.}
 $P_y=3$ and $Q_x=2x$, so $Q_x-P_y=2x-3$:
-\[
+\begin{align*}
   \oint_{C_{\mathrm{CW}}} 3y\,\dd x + x^2\,\dd y
-  = -\int_0^3\int_0^4 (2x-3)\,\dd x\,\dd y
-  = -\int_0^3 \Big[x^2-3x\Big]_0^4\,\dd y
-  = -\int_0^3 (16-12)\,\dd y
-  = -\int_0^3 4\,\dd y = -12.
-\]
+  &= -\int_0^3\int_0^4 (2x-3)\,\dd x\,\dd y
+   = -\int_0^3 \Big[x^2-3x\Big]_0^4\,\dd y \\
+  &= -\int_0^3 (16-12)\,\dd y
+   = -\int_0^3 4\,\dd y = -12.
+\end{align*}
 \finalans{$-12$.}
 \end{solution}
 
@@ -315,13 +315,13 @@ $\vF=\ip{5y,\,x^2}$. Find $\oint_{C_{\mathrm{CW}}} 5y\,\dd x + x^2\,\dd y$.
 \begin{solution}
 Here $P=5y$ and $Q=x^2$, so $Q_x-P_y=2x-5$. Again applying the clockwise
 minus sign:
-\[
+\begin{align*}
   \oint_{C_{\mathrm{CW}}} 5y\,\dd x + x^2\,\dd y
-  = -\int_0^3\int_0^4 (2x-5)\,\dd x\,\dd y
-  = -\int_0^3 \Big[x^2-5x\Big]_0^4\,\dd y
-  = -\int_0^3 (16-20)\,\dd y
-  = -\int_0^3 (-4)\,\dd y = -(-12) = 12.
-\]
+  &= -\int_0^3\int_0^4 (2x-5)\,\dd x\,\dd y
+   = -\int_0^3 \Big[x^2-5x\Big]_0^4\,\dd y \\
+  &= -\int_0^3 (16-20)\,\dd y
+   = -\int_0^3 (-4)\,\dd y = -(-12) = 12.
+\end{align*}
 Even though $C$ is clockwise, the counterclockwise spin $2x-5$ is mostly
 negative on $[0,4]$, so reversing orientation yields a \emph{positive}
 number!
@@ -385,13 +385,13 @@ $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ ($a,b>0$).
 Parametrize the ellipse counterclockwise by $x=a\cos t$, $y=b\sin t$ for
 $0\le t\le 2\pi$, so $\dd x = -a\sin t\,\dd t$ and $\dd y = b\cos t\,\dd t$.
 Using the symmetric formula $A=\frac{1}{2}\oint_C (x\,\dd y - y\,\dd x)$:
-\[
-  A = \frac{1}{2}\int_0^{2\pi}\bigl[(a\cos t)(b\cos t) - (b\sin t)(-a\sin t)\bigr]\,\dd t
-    = \frac{1}{2}\int_0^{2\pi} ab(\cos^2 t+\sin^2 t)\,\dd t
-    = \frac{1}{2}\int_0^{2\pi} ab\,\dd t = \pi ab.
-\]
+\begin{align*}
+  A &= \frac{1}{2}\int_0^{2\pi}\bigl[(a\cos t)(b\cos t) - (b\sin t)(-a\sin t)\bigr]\,\dd t \\
+    &= \frac{1}{2}\int_0^{2\pi} ab(\cos^2 t+\sin^2 t)\,\dd t
+     = \frac{1}{2}\int_0^{2\pi} ab\,\dd t = \pi ab.
+\end{align*}
 \finalans{$\pi ab$.}
-\end{example}
+\end{solution}
 
 \subsection{Regions with holes and the singularity trap}\label{sec:greens-holes}
 

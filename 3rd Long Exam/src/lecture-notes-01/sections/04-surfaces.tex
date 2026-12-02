@@ -238,15 +238,15 @@ The integrand $f(x,y,z)=y$ already involves no $z$, so:
 \]
 Substitute $u=2+4y^2$, so $\dd u=8y\,\dd y \implies y\,\dd y=\frac{1}{8}\dd u$.
 When $y=0$, $u=2$; when $y=2$, $u=18$:
-\[
+\begin{align*}
   \int_0^2 y\sqrt{2+4y^2}\,\dd y
-  = \frac{1}{8}\int_2^{18} u^{1/2}\,\dd u
-  = \frac{1}{12}\Big[u^{3/2}\Big]_2^{18}
-  = \frac{1}{12}\left(18\sqrt{18}-2\sqrt{2}\right)
-  = \frac{1}{12}\left(54\sqrt{2}-2\sqrt{2}\right)
-  = \frac{52\sqrt{2}}{12}
-  = \frac{13\sqrt{2}}{3}.
-\]
+  &= \frac{1}{8}\int_2^{18} u^{1/2}\,\dd u
+   = \frac{1}{12}\Big[u^{3/2}\Big]_2^{18} \\
+  &= \frac{1}{12}\left(18\sqrt{18}-2\sqrt{2}\right)
+   = \frac{1}{12}\left(54\sqrt{2}-2\sqrt{2}\right)
+   = \frac{52\sqrt{2}}{12}
+   = \frac{13\sqrt{2}}{3}.
+\end{align*}
 Since the integrand is independent of $x$ and $\int_0^1 1\,\dd x = 1$,
 \[
   \iint_S y\dS = 1\cdot\frac{13\sqrt{2}}{3} = \frac{13\sqrt{2}}{3}.
