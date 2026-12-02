@@ -1,0 +1,55 @@
+% =====================================================================
+%  MATH 55 -- Lecture Notes & Reviewer No. 1 (Third Long Examination)
+%  Vector Calculus II: Green's Theorem, Curl & Divergence, Surfaces,
+%  Stokes' Theorem, and the Divergence Theorem
+%  Build: latexmk -pdf -outdir=build lecture-notes-01.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\newcommand{\NotesNumber}{1}
+\newcommand{\NotesKind}{Lecture Notes \& Reviewer No.~1}
+\newcommand{\NotesShortTitle}{Vector Calculus II}
+\newcommand{\NotesPdfTitle}{MATH 55 Lecture Notes 1 (3rd Long Exam): Vector Calculus II}
+\input{../shared/preamble.tex}
+\graphicspath{{figures/}}
+
+\begin{document}
+\pagenumbering{roman}
+
+\makenotestitle{Vector Calculus II}
+  {Green's Theorem, Curl and Divergence, Parametric Surfaces and Surface Integrals, Stokes' Theorem, and the Divergence Theorem}
+  {MATH 55: Elementary Analysis III -- Third Long Examination}
+  {\textbf{About these notes.} These notes synthesize and expand all five
+   student group reporting slide decks for the Third Long Examination
+   (\emph{Green's Theorem}, \emph{Curl and Divergence}, \emph{Surface Area and
+   Surface Integrals}, \emph{Stokes' Theorem}, and \emph{The Divergence
+   Theorem}) into a single, comprehensive, self-contained written treatment.
+   Every definition, theorem, geometric derivation, activity, worked example,
+   exercise and common pitfall from the five decks is reproduced and explained
+   in full step-by-step detail---including problems that appeared unsolved on
+   the slides, missing intermediate calculations, and the bridge from scalar
+   surface integrals to vector flux integrals. Chapter~7 adds a graded bank of
+   exam-style practice problems with complete solutions, and Chapter~8
+   provides a master formula sheet and theorem-selection guide.\par\medskip
+   \textbf{How to use.} Read Chapter~1 to see how all four integral theorems
+   fit together as higher-dimensional versions of the Fundamental Theorem of
+   Calculus. In Chapters~2--6, cover each solution and attempt the problem
+   before reading the steps. Every numerical answer and symbolic identity in
+   these notes has been verified with a computer algebra system.}
+
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/01-preliminaries}
+\input{sections/02-greens-theorem}
+\input{sections/03-curl-divergence}
+\input{sections/04-surfaces}
+\input{sections/05-stokes-theorem}
+\input{sections/06-divergence-theorem}
+\input{sections/07-practice}
+\input{sections/08-summary}
+\startappendix
+\input{sections/a-interactive}
+
+\end{document}

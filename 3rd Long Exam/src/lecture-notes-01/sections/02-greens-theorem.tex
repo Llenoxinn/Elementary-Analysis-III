@@ -1,0 +1,437 @@
+% =====================================================================
+\section{Green's Theorem}\label{ch:greens}
+% =====================================================================
+
+Green's Theorem is the bridge between a \emph{1D line integral} around a
+closed loop $C$ in the $xy$-plane and a \emph{2D double integral} over the
+flat region $D$ that $C$ encloses (Group~4 Slides). Instead of parametrizing
+a complicated or multi-piece boundary curve, we integrate the local
+``spin'' of the vector field over the inside of the region.
+
+\subsection{Setup, conditions, and statement}
+
+\begin{definition}[CSPO checklist and positive orientation]\label{def:cspo}
+To apply Green's Theorem to a curve $C$ enclosing a planar region $D$, we
+check four geometric conditions (\textbf{CSPO}):
+\begin{enumerate}
+  \item \textbf{Closed:} $C$ starts and ends at the same point.
+  \item \textbf{Simple:} $C$ does not cross or intersect itself anywhere
+        between its endpoints (no figure-eights).
+  \item \textbf{Piecewise smooth:} $C$ consists of finitely many smooth arcs
+        (corners, polygon edges, and cusps are allowed).
+  \item \textbf{Orientation:} \emph{Positive orientation} means $C$ is
+        traversed \emph{counterclockwise} (CCW), so that as you walk along
+        $C$, the enclosed region $D$ always lies on your \emph{left}.
+        Clockwise (CW) traversal is \emph{negative orientation}.
+\end{enumerate}
+In addition, the component functions $P(x,y)$ and $Q(x,y)$ of
+$\vF=\ip{P,Q}$ must have \emph{continuous first partial derivatives} on an
+open region containing $D$ (in particular, no division-by-zero singularities
+inside $D$ or on $C$).
+\end{definition}
+
+\begin{theorem}[Green's Theorem; Slides, Theorem 6.1.1]\label{thm:greens}
+Let $C$ be a positively oriented (counterclockwise), piecewise-smooth, simple
+closed curve in the plane, and let $D$ be the region bounded by $C$. If $P$
+and $Q$ have continuous partial derivatives on an open region that contains
+$D$, then
+\[
+  \oint_C P\,\dd x + Q\,\dd y
+  = \iint_D \left(\pd{Q}{x} - \pd{P}{y}\right)\dA .
+\]
+If $C$ is traversed \emph{clockwise} (negatively oriented), the sign
+reverses:
+\[
+  \oint_{C_{\mathrm{CW}}} P\,\dd x + Q\,\dd y
+  = -\iint_D \left(\pd{Q}{x} - \pd{P}{y}\right)\dA .
+\]
+\end{theorem}
+
+\begin{remark}[Notation for positive orientation]
+Authors sometimes write $\partial D$ for the positively oriented boundary of
+$D$, and $\oint_C$ (or $\ointctrclockwise$) to emphasize that $C$ is closed.
+The integrand $Q_x - P_y$ is the scalar $2\text{D}$ \emph{curl} (also called
+the local \emph{spin} or \emph{twist} density of $\vF$).
+\end{remark}
+
+\subsection{Why Green's Theorem works}
+
+\subsubsection*{1. Conceptual explanation: tiling and cancellation}
+Walking all the way around a curved boundary $C$ directly can be tedious.
+Instead, slice the interior region $D$ into a grid of tiny squares (or
+rectangles), each oriented \emph{counterclockwise} (Figure~\ref{fig:greens-cancel}).
+\begin{itemize}
+  \item Around a tiny cell of size $\Delta x\times\Delta y$ centered at
+        $(x,y)$, the net circulation is approximately
+        $\bigl(Q_x(x,y)-P_y(x,y)\bigr)\,\Delta x\,\Delta y$:
+        specifically, the vertical edges contribute
+        $[Q(x+\Delta x,y)-Q(x,y)]\Delta y \approx Q_x\,\Delta x\,\Delta y$,
+        and the horizontal edges (traversed rightward at the bottom and
+        leftward at the top) contribute
+        $[P(x,y)-P(x,y+\Delta y)]\Delta x \approx -P_y\,\Delta x\,\Delta y$.
+  \item Every \emph{shared interior edge} between two adjacent cells is
+        traversed once upward (or rightward) by one cell and once downward
+        (or leftward) by its neighbor. Those two line integrals are equal in
+        magnitude and opposite in sign, so they cancel out identically.
+  \item Only the edges lying on the \emph{outer boundary} $C$ have no
+        partner to cancel with. Summing all local spins inside $D$ therefore
+        leaves the exact circulation around $C$.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{greens_cancellation}
+  \caption{Subdividing $D$ into small counterclockwise cells cancels every
+  shared interior edge (red pairs), leaving only the outer boundary $C$.}
+  \label{fig:greens-cancel}
+\end{figure}
+
+\subsubsection*{2. Proof on a rectangle (making the cancellation exact)}
+Suppose $D = [a,b]\times[c,d]$ is a rectangle. We want to show
+$\oint_C P\,\dd x + Q\,\dd y = \iint_D (Q_x-P_y)\dA$ by splitting into the
+$P\,\dd x$ part and the $Q\,\dd y$ part:
+\begin{itemize}
+  \item On the left ($x=a$) and right ($x=b$) vertical sides, $\dd x=0$, so
+        $\oint_C P\,\dd x$ comes only from the bottom ($y=c$, $x:a\to b$)
+        and top ($y=d$, $x:b\to a$):
+        \[
+          \oint_C P\,\dd x
+          = \int_a^b P(x,c)\,\dd x - \int_a^b P(x,d)\,\dd x
+          = -\int_a^b \bigl[P(x,d)-P(x,c)\bigr]\,\dd x
+          = -\int_a^b\int_c^d \pd{P}{y}\,\dd y\,\dd x .
+        \]
+  \item Similarly, on the top and bottom horizontal sides $\dd y=0$, so
+        $\oint_C Q\,\dd y$ comes only from the right ($x=b$, $y:c\to d$) and
+        left ($x=a$, $y:d\to c$):
+        \[
+          \oint_C Q\,\dd y
+          = \int_c^d Q(b,y)\,\dd y - \int_c^d Q(a,y)\,\dd y
+          = \int_c^d\int_a^b \pd{Q}{x}\,\dd x\,\dd y .
+        \]
+\end{itemize}
+Adding the two equations gives $\oint_C P\,\dd x + Q\,\dd y = \iint_D (Q_x-P_y)\dA$.
+General regions $D$ are proved by decomposing $D$ into regions that are
+simultaneously Type~I ($g_1(x)\le y\le g_2(x)$) and Type~II
+($h_1(y)\le x\le h_2(y)$), where the same Fundamental Theorem of Calculus step
+applies to each half.
+
+\subsection{Decision flowchart and curve-classification activity}
+
+Before applying Theorem~\ref{thm:greens}, always run the following check:
+
+\begin{strategy}{Strategy (Green's Theorem decision workflow).}
+\begin{enumerate}
+  \item \textbf{Closed and simple?} If $C$ is an open arc or crosses itself,
+        stop---Green's Theorem does not apply directly.
+  \item \textbf{Continuous partials inside $D$?} Check for denominators
+        vanishing anywhere inside $D$ or on $C$ (the \emph{singularity trap}).
+        If there is a singularity inside $D$, do not apply Green's Theorem
+        across it; integrate directly or excise a small circle around the
+        hole (Section~\ref{sec:greens-holes}).
+  \item \textbf{Compute the spin $Q_x - P_y$.}
+        \begin{itemize}
+          \item If $Q_x - P_y = k$ is a \emph{constant}, use the shortcut
+                $\pm\, k \cdot \operatorname{Area}(D)$ whenever $\operatorname{Area}(D)$ is
+                elementary (circle, triangle, rectangle, ellipse).
+          \item If $Q_x - P_y$ depends on $x$ or $y$, set up $\iint_D (Q_x-P_y)\dA$
+                in Cartesian or polar coordinates (remembering $\dA = r\,\dd r\,\dd\theta$).
+        \end{itemize}
+  \item \textbf{Check orientation.} Keep $+$ for counterclockwise; multiply by
+        $-$ for clockwise.
+\end{enumerate}
+\end{strategy}
+
+\begin{exercise}[Slides Short Activity: curve classification]\label{ex:greens-activity}
+For each curve below (shown in Figure~\ref{fig:greens-curves}), decide
+whether it satisfies the curve conditions (closed, simple, piecewise smooth)
+for Green's Theorem:
+\begin{enumerate}[label=(\alph*)]
+  \item $x^2+y^2=9$
+  \item Boundary of the triangle $y=0$, $x=2$, $y=x$
+  \item $y=\sqrt{4-x^2}$ for $-2\le x\le 2$
+  \item $(x^2+y^2)^2 = x^2-y^2$ (lemniscate)
+  \item $x^{2/3}+y^{2/3}=2$ (astroid)
+  \item $r=\theta$ for $0\le\theta\le 4\pi$ (Archimedean spiral)
+\end{enumerate}
+\end{exercise}
+\begin{solution}
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Valid.} Circle of radius $3$: closed, simple, and smooth
+        everywhere.
+  \item \textbf{Valid.} Triangle with vertices $(0,0)$, $(2,0)$, $(2,2)$:
+        closed, simple, and piecewise smooth (three line segments meeting at
+        corners). \emph{(Note: the slide picture showed a triangle with vertices
+        $(0,0),(1,0),(0,1)$, which is likewise valid.)}
+  \item \textbf{Invalid.} This is only the upper semicircle from $(2,0)$ to
+        $(-2,0)$. It is \emph{not closed}.
+  \item \textbf{Invalid.} The lemniscate (figure-eight) is closed, but it
+        crosses itself at the origin $(0,0)$, so it is \emph{not simple}.
+  \item \textbf{Valid.} The astroid is closed and simple; although it has four
+        sharp cusps on the axes, it consists of four smooth pieces, so it is
+        \emph{piecewise smooth}.
+  \item \textbf{Invalid.} The spiral starts at $(0,0)$ and ends at $(4\pi,0)$,
+        so it is \emph{not closed}.
+\end{enumerate}
+\end{solution}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{greens_curves_activity}
+  \caption{The six curves of Exercise~\ref{ex:greens-activity}. Green curves
+  satisfy the CSPO curve conditions; red curves fail either closedness or
+  simplicity.}
+  \label{fig:greens-curves}
+\end{figure}
+
+\subsection{Worked examples and orientation traps}
+
+\begin{example}[Slides Worked Example 1: polygon]\label{ex:greens-poly}
+Evaluate $\displaystyle\oint_C x^4\,\dd x + xy\,\dd y$, where $C$ is the
+triangular path from $(0,0)$ to $(1,0)$, $(1,0)$ to $(0,1)$, and $(0,1)$ back
+to $(0,0)$.
+\end{example}
+\begin{solution}
+\step{1}{Check CSPO and smoothness.}
+$C$ is a triangle, so it is closed, simple, and piecewise smooth. Tracing
+$(0,0)\to(1,0)\to(0,1)\to(0,0)$ keeps the interior $D$ on our left, so $C$
+is \emph{counterclockwise} ($+$). $P(x,y)=x^4$ and $Q(x,y)=xy$ are
+polynomials, hence have continuous partial derivatives everywhere.
+
+\step{2}{Compute the spin $Q_x - P_y$.}
+\[
+  P(x,y)=x^4 \implies \pd{P}{y}=0,\qquad
+  Q(x,y)=xy  \implies \pd{Q}{x}=y.
+\]
+Thus $\pd{Q}{x}-\pd{P}{y}=y-0=y$. Since the spin depends on $y$, we must
+integrate over $D$ (Figure~\ref{fig:greens-examples}, left).
+
+\step{3}{Set bounds for $D$ and integrate.}
+The hypotenuse joins $(1,0)$ and $(0,1)$ along $y=1-x$, so
+$D=\{(x,y)\mid 0\le x\le 1,\; 0\le y\le 1-x\}$:
+\[
+  \oint_C x^4\,\dd x + xy\,\dd y
+  = \int_0^1\int_0^{1-x} y\,\dd y\,\dd x
+  = \int_0^1 \left[\frac{y^2}{2}\right]_{0}^{1-x}\dd x
+  = \frac{1}{2}\int_0^1 (1-x)^2\,\dd x .
+\]
+Using $u=1-x$ ($\dd u=-\dd x$):
+\[
+  \frac{1}{2}\left[-\frac{(1-x)^3}{3}\right]_0^1
+  = \left[-\frac{1}{6}(1-x)^3\right]_0^1
+  = 0 - \left(-\frac{1}{6}\right)
+  = \frac{1}{6}.
+\]
+\emph{Quick check along the three edges:} on $(0,0)\to(1,0)$, $y=0$,
+$\int_0^1 x^4\,\dd x = \frac15$; on $(1,0)\to(0,1)$, $x=1-t, y=t$,
+$\int_0^1 [-(1-t)^4 + (1-t)t]\,\dd t = -\frac15 + \frac16$; on
+$(0,1)\to(0,0)$, $x=0$, integral is $0$. Total: $\frac15 - \frac15 + \frac16
+= \frac16$.\checkok
+\finalans{$\dfrac{1}{6}$.}
+\end{solution}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\linewidth]{greens_examples}
+  \caption{Regions and orientations for Example~\ref{ex:greens-poly} (left,
+  CCW) and Examples~\ref{ex:greens-cw1}--\ref{ex:greens-cw2} (right, CW).}
+  \label{fig:greens-examples}
+\end{figure}
+
+\begin{example}[Slides Example 6.1.3: messy integrand on a circle]\label{ex:6.1.3}
+Evaluate $\displaystyle\oint_C (3y - e^{\sin x})\,\dd x + (7x + \sqrt{y^4+1})\,\dd y$,
+where $C$ is the circle $x^2+y^2=9$ oriented counterclockwise.
+\end{example}
+\begin{solution}
+Notice that $e^{\sin x}$ and $\sqrt{y^4+1}$ have no elementary
+antiderivatives, so direct parametrization would be hopeless.
+
+\step{1}{Check conditions.}
+$C$ is a smooth, simple, closed circle traversed counterclockwise ($+$), and
+the region $D$ inside $C$ is the closed disk $x^2+y^2\le 9$. Both
+$P(x,y)=3y-e^{\sin x}$ and $Q(x,y)=7x+\sqrt{y^4+1}$ have continuous partial
+derivatives on all of $\R^2$ (since $y^4+1\ge 1 > 0$).
+
+\step{2}{Compute the spin.}
+Because $e^{\sin x}$ depends only on $x$ and $\sqrt{y^4+1}$ depends only on $y$:
+\[
+  \pd{P}{y} = 3 - 0 = 3,\qquad
+  \pd{Q}{x} = 7 + 0 = 7
+  \implies \pd{Q}{x}-\pd{P}{y} = 7 - 3 = 4.
+\]
+All the messy single-variable terms vanish!
+
+\step{3}{Evaluate via polar coordinates.}
+In polar coordinates, $D$ is $0\le r\le 3$, $0\le\theta\le 2\pi$, and
+$\dA = r\,\dd r\,\dd\theta$:
+\[
+  \iint_D 4\dA
+  = \int_0^{2\pi}\int_0^3 4r\,\dd r\,\dd\theta
+  = 4\left(\int_0^{2\pi}\dd\theta\right)\left(\int_0^3 r\,\dd r\right)
+  = 4\cdot(2\pi)\cdot\left[\frac{r^2}{2}\right]_0^3
+  = 4(2\pi)\left(\frac{9}{2}\right) = 36\pi.
+\]
+\begin{altmethod}
+Because the spin is the constant $k=4$, we can skip integrating:
+\[
+  \iint_D 4\dA = 4\cdot\operatorname{Area}(D) = 4\cdot\pi(3)^2 = 36\pi.
+\]
+\end{altmethod}
+\finalans{$36\pi$.}
+\end{solution}
+
+Now we address a classic exam misconception: \emph{if the path is clockwise,
+is the final answer always negative?} The next two examples show why the
+answer is \textbf{no}. Clockwise orientation negates the \emph{double
+integral}, not necessarily the sign of the final number!
+
+\begin{example}[Slides Clockwise Example 1]\label{ex:greens-cw1}
+A rectangular park spans $0\le x\le 4$, $0\le y\le 3$, with wind field
+$\vF=\ip{3y,\,x^2}$. A runner jogs \emph{clockwise} once around the border,
+$(0,0)\to(0,3)\to(4,3)\to(4,0)\to(0,0)$. Find $\oint_C 3y\,\dd x + x^2\,\dd y$.
+\end{example}
+\begin{solution}
+\step{1}{Check conditions and orientation.}
+The rectangle boundary is closed, simple, and piecewise smooth, and $P=3y$,
+$Q=x^2$ are polynomials. Because the path goes clockwise
+(Figure~\ref{fig:greens-examples}, right), Green's Theorem gets a \textbf{minus
+sign}.
+
+\step{2}{Compute the spin and integrate with the negative sign.}
+$P_y=3$ and $Q_x=2x$, so $Q_x-P_y=2x-3$:
+\[
+  \oint_{C_{\mathrm{CW}}} 3y\,\dd x + x^2\,\dd y
+  = -\int_0^3\int_0^4 (2x-3)\,\dd x\,\dd y
+  = -\int_0^3 \Big[x^2-3x\Big]_0^4\,\dd y
+  = -\int_0^3 (16-12)\,\dd y
+  = -\int_0^3 4\,\dd y = -12.
+\]
+\finalans{$-12$.}
+\end{solution}
+
+\begin{example}[Slides Clockwise Example 2]\label{ex:greens-cw2}
+Repeat Example~\ref{ex:greens-cw1} on the same clockwise rectangle with
+$\vF=\ip{5y,\,x^2}$. Find $\oint_{C_{\mathrm{CW}}} 5y\,\dd x + x^2\,\dd y$.
+\end{example}
+\begin{solution}
+Here $P=5y$ and $Q=x^2$, so $Q_x-P_y=2x-5$. Again applying the clockwise
+minus sign:
+\[
+  \oint_{C_{\mathrm{CW}}} 5y\,\dd x + x^2\,\dd y
+  = -\int_0^3\int_0^4 (2x-5)\,\dd x\,\dd y
+  = -\int_0^3 \Big[x^2-5x\Big]_0^4\,\dd y
+  = -\int_0^3 (16-20)\,\dd y
+  = -\int_0^3 (-4)\,\dd y = -(-12) = 12.
+\]
+Even though $C$ is clockwise, the counterclockwise spin $2x-5$ is mostly
+negative on $[0,4]$, so reversing orientation yields a \emph{positive}
+number!
+\finalans{$12$.}
+\end{solution}
+
+\begin{exercise}[Slides Exercise]\label{ex:greens-ex}
+Evaluate $\displaystyle\oint_C (-y^3+2x)\,\dd x + (x^3+5y)\,\dd y$, where $C$
+is the circle $x^2+y^2=4$ traversed: \textbf{(a)} counterclockwise,
+\textbf{(b)} clockwise.
+\end{exercise}
+\begin{solution}
+\textbf{(a)} $C$ is closed, simple, smooth, and counterclockwise; $D$ is the
+disk $x^2+y^2\le 4$. With $P=-y^3+2x$ and $Q=x^3+5y$:
+\[
+  \pd{P}{y} = -3y^2,\qquad \pd{Q}{x} = 3x^2
+  \implies \pd{Q}{x}-\pd{P}{y} = 3x^2 - (-3y^2) = 3(x^2+y^2).
+\]
+In polar coordinates ($0\le r\le 2$, $0\le\theta\le 2\pi$, $x^2+y^2=r^2$,
+$\dA=r\,\dd r\,\dd\theta$):
+\[
+  \iint_D 3(x^2+y^2)\dA
+  = \int_0^{2\pi}\int_0^2 (3r^2)\,r\,\dd r\,\dd\theta
+  = \int_0^{2\pi}\left[\frac{3r^4}{4}\right]_0^2\dd\theta
+  = \int_0^{2\pi} 12\,\dd\theta = 24\pi.
+\]
+\textbf{(b)} Reversing the orientation to clockwise simply negates the result:
+\[
+  \oint_{C_{\mathrm{CW}}} (-y^3+2x)\,\dd x + (x^3+5y)\,\dd y = -24\pi.
+\]
+\finalans{(a) $24\pi$; \quad (b) $-24\pi$.}
+\end{solution}
+
+\subsection{Using Green's Theorem in reverse: computing area}\label{sec:greens-area}
+
+Objective~4 of the Green's Theorem slides notes that we can run Green's
+Theorem \emph{in reverse}---turning a hard 2D area integral $\iint_D 1\dA$
+into an easy 1D line integral! If we choose $P$ and $Q$ so that
+$\pd{Q}{x}-\pd{P}{y}=1$, then $\operatorname{Area}(D)=\iint_D 1\dA=\oint_C P\,\dd x+Q\,\dd y$.
+Three standard choices give $Q_x-P_y=1$:
+\begin{itemize}
+  \item $P=0,\; Q=x$ $\implies Q_x-P_y=1-0=1$;
+  \item $P=-y,\; Q=0$ $\implies Q_x-P_y=0-(-1)=1$;
+  \item $P=-\frac12 y,\; Q=\frac12 x$ $\implies Q_x-P_y=\frac12-(-\frac12)=1$.
+\end{itemize}
+
+\begin{keybox}{Area Formulas via Green's Theorem (CCW boundary $C=\partial D$)}
+\[
+  \operatorname{Area}(D)
+  = \oint_C x\,\dd y
+  = -\oint_C y\,\dd x
+  = \frac{1}{2}\oint_C (x\,\dd y - y\,\dd x).
+\]
+\end{keybox}
+
+\begin{example}[Area of an ellipse]\label{ex:greens-area}
+Use Green's Theorem to find the area enclosed by the ellipse
+$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ ($a,b>0$).
+\end{example}
+\begin{solution}
+Parametrize the ellipse counterclockwise by $x=a\cos t$, $y=b\sin t$ for
+$0\le t\le 2\pi$, so $\dd x = -a\sin t\,\dd t$ and $\dd y = b\cos t\,\dd t$.
+Using the symmetric formula $A=\frac{1}{2}\oint_C (x\,\dd y - y\,\dd x)$:
+\[
+  A = \frac{1}{2}\int_0^{2\pi}\bigl[(a\cos t)(b\cos t) - (b\sin t)(-a\sin t)\bigr]\,\dd t
+    = \frac{1}{2}\int_0^{2\pi} ab(\cos^2 t+\sin^2 t)\,\dd t
+    = \frac{1}{2}\int_0^{2\pi} ab\,\dd t = \pi ab.
+\]
+\finalans{$\pi ab$.}
+\end{example}
+
+\subsection{Regions with holes and the singularity trap}\label{sec:greens-holes}
+
+What if $D$ has a hole, or $P,Q$ fail to have continuous partial derivatives
+at a single point inside $D$?
+
+\begin{example}[The vortex / singularity trap]\label{ex:vortex-trap}
+Let $\vF(x,y)=\ip{\dfrac{-y}{x^2+y^2},\;\dfrac{x}{x^2+y^2}}$, defined on
+$\R^2\setminus\{(0,0)\}$. Compute $\pd{Q}{x}-\pd{P}{y}$ and compare it with
+$\oint_C \vF\cdot\dr$ where $C$ is the unit circle $x^2+y^2=1$ (CCW).
+\end{example}
+\begin{solution}
+Away from $(0,0)$, using the quotient rule:
+\[
+  \pd{Q}{x} = \frac{(x^2+y^2)(1)-x(2x)}{(x^2+y^2)^2} = \frac{y^2-x^2}{(x^2+y^2)^2},\qquad
+  \pd{P}{y} = \frac{(x^2+y^2)(-1)-(-y)(2y)}{(x^2+y^2)^2} = \frac{y^2-x^2}{(x^2+y^2)^2}.
+\]
+Hence $Q_x-P_y = 0$ everywhere $\vF$ is defined! Yet if we evaluate the line
+integral directly on $\vr(t)=\ip{\cos t,\sin t}$ ($0\le t\le 2\pi$):
+\[
+  \oint_C \vF\cdot\dr
+  = \int_0^{2\pi} \ip{-\sin t,\cos t}\cdot\ip{-\sin t,\cos t}\,\dd t
+  = \int_0^{2\pi} (\sin^2 t+\cos^2 t)\,\dd t = 2\pi \neq 0!
+\]
+Why didn't Green's Theorem give $0$? Because $\vF$ is \emph{undefined at
+$(0,0)$}, which lies \emph{inside} the disk bounded by $C$. The hypothesis
+that $P,Q$ have continuous partials on an open set containing \emph{all} of
+$D$ failed!
+\end{solution}
+
+\begin{remark}[Extended Green's Theorem on a region with a hole]\label{rem:greens-hole}
+If $D$ is an annular region bounded by an outer CCW curve $C_1$ and an inner
+CW curve $C_2$ (keeping $D$ on your left along both!), and $P,Q$ are $C^1$ on
+$D$ (even if singular inside the hole), then cutting $D$ into two simply
+connected pieces shows
+\[
+  \oint_{C_1} \vF\cdot\dr + \oint_{C_2} \vF\cdot\dr = \iint_D (Q_x-P_y)\dA .
+\]
+In particular, if $Q_x-P_y=0$ on $D$, then for \emph{any} CCW curve $C_1$
+enclosing the origin and a smaller CCW circle $C_r$ inside it,
+$\oint_{C_1}\vF\cdot\dr = \oint_{C_r}\vF\cdot\dr = 2\pi$ (since reversing
+the inner CW curve $C_2$ gives $-C_r$).
+\end{remark}

@@ -1,0 +1,151 @@
+% =====================================================================
+\section{Preliminaries and the Big Picture}\label{ch:prelim}
+% =====================================================================
+
+Everything in the Third Long Examination belongs to one coherent story:
+relating an integral on the \emph{boundary} of a geometric object (a curve, a
+surface, or a solid) to an integral of a \emph{derivative} over the
+\emph{interior} of that object. Before diving into the five topics from the
+group reports, we review the tools from earlier chapters and lay out the
+unifying map.
+
+\subsection{The unifying thread: generalized Fundamental Theorems}
+
+In single-variable calculus, the Fundamental Theorem of Calculus (FTC) says
+that integrating a derivative $F'(x)$ over an interval $[a,b]$ reduces to
+evaluating $F$ at the two boundary points $\{a,b\}$:
+\[
+  \int_a^b F'(x)\,\dd x = F(b)-F(a).
+\]
+In the Second Long Examination, the Fundamental Theorem for Line Integrals
+(FTLI) extended this to a curve $C$ from $A$ to $B$ in $\R^2$ or $\R^3$:
+\[
+  \int_C \grad f\cdot\dr = f(B)-f(A).
+\]
+The three major theorems of Vector Calculus~II extend the very same idea up
+one dimension at a time:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}X}
+\toprule
+\textbf{Theorem} & \textbf{Interior} & \textbf{Boundary} & \textbf{Core equation}\\
+\midrule
+FTC (1D) & Interval $[a,b]$ & Endpoints $\{a,b\}$ & $\int_a^b f'\,\dd x = f(b)-f(a)$\\
+FTLI & Curve $C$ & Endpoints $A,B$ & $\int_C \grad f\cdot\dr = f(B)-f(A)$\\
+Green's Theorem & Plane region $D\subset\R^2$ & Closed curve $C=\partial D$ & $\oint_C P\,\dd x+Q\,\dd y = \iint_D (Q_x-P_y)\dA$\\
+Stokes' Theorem & Surface $S\subset\R^3$ & Closed curve $C=\partial S$ & $\oint_C \vF\cdot\dr = \iint_S (\curl\vF)\cdot\dvS$\\
+Divergence Theorem & Solid $V\subset\R^3$ & Closed surface $S=\partial V$ & $\iint_S \vF\cdot\vn\dS = \iiint_V (\divg\vF)\dV$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Notice the pattern:
+\begin{itemize}
+  \item \textbf{Green's Theorem} is the flat 2D special case of
+        \textbf{Stokes' Theorem} (when $S$ lies in the $xy$-plane with upward
+        normal $\vn=\vk$).
+  \item \textbf{Stokes' Theorem} lifts Green's Theorem onto curved 3D surfaces
+        $S$, replacing scalar $2\text{D}$ spin $Q_x-P_y$ with the normal
+        component of the $3\text{D}$ vector $(\nabla\times\vF)\cdot\vn$.
+  \item \textbf{The Divergence Theorem} lifts the normal (flux) form of
+        Green's Theorem from $2\text{D}$ regions to $3\text{D}$ solids,
+        replacing the boundary loop $C$ with a closed boundary surface $S$.
+\end{itemize}
+
+\subsection{Vector fields and line integrals (quick review)}
+
+A vector field assigns a vector to each point of its domain:
+\[
+  \vF(x,y)=\ip{P(x,y),Q(x,y)}=P\,\vi+Q\,\vj
+  \qquad\text{or}\qquad
+  \vF(x,y,z)=\ip{P,Q,R}=P\,\vi+Q\,\vj+R\,\vk .
+\]
+(Earlier notes wrote $M,N,P$; the group reporting decks uniformly write
+$P,Q,R$, so we adopt $P,Q,R$ throughout these notes.)
+
+\begin{definition}[Line integrals of scalar and vector functions]\label{def:lineint}
+Let $C$ be a smooth curve parametrized by $\vr(t)=\ip{x(t),y(t),z(t)}$ for
+$a\le t\le b$, with $\dr=\vr'(t)\,\dd t=\ip{\dd x,\dd y,\dd z}$ and arc-length
+element $\ds=\norm{\vr'(t)}\,\dd t$.
+\begin{enumerate}
+  \item \textbf{Scalar line integral:}
+        $\displaystyle \int_C f\ds = \int_a^b f(\vr(t))\,\norm{\vr'(t)}\,\dd t$.
+  \item \textbf{Vector line integral (work / circulation):}
+        \[
+          \int_C \vF\cdot\dr
+          = \int_C P\,\dd x + Q\,\dd y + R\,\dd z
+          = \int_a^b \vF(\vr(t))\cdot\vr'(t)\,\dd t .
+        \]
+\end{enumerate}
+When $C$ is a \emph{closed} curve (ending where it starts), we often write
+$\oint_C$ instead of $\int_C$. Reversing the orientation of $C$ (denoted $-C$)
+negates the vector line integral: $\int_{-C}\vF\cdot\dr = -\int_C\vF\cdot\dr$.
+\end{definition}
+
+\subsection{Partial derivatives, Clairaut's theorem, and cross products}
+
+\begin{theorem}[Clairaut's theorem]\label{thm:clairaut}
+If $f$ has continuous second partial derivatives on an open set, then mixed
+partial derivatives commute:
+\[
+  f_{xy}=f_{yx},\qquad f_{yz}=f_{zy},\qquad f_{xz}=f_{zx}.
+\]
+\end{theorem}
+
+\begin{definition}[Cross product and determinant]\label{def:cross}
+For $\mathbf{a}=\ip{a_1,a_2,a_3}$ and $\mathbf{b}=\ip{b_1,b_2,b_3}$ in $\R^3$,
+\[
+  \mathbf{a}\times\mathbf{b}
+  = \begin{vmatrix}
+      \vi & \vj & \vk \\
+      a_1 & a_2 & a_3 \\
+      b_1 & b_2 & b_3
+    \end{vmatrix}
+  = (a_2b_3-a_3b_2)\,\vi - (a_1b_3-a_3b_1)\,\vj + (a_1b_2-a_2b_1)\,\vk .
+\]
+Two properties used constantly in Chapter~\ref{ch:surfaces} are:
+\begin{enumerate}
+  \item $\mathbf{a}\times\mathbf{b}$ is \emph{orthogonal} to both $\mathbf{a}$
+        and $\mathbf{b}$, oriented by the right-hand rule;
+  \item $\norm{\mathbf{a}\times\mathbf{b}}$ equals the \emph{area of the
+        parallelogram} spanned by $\mathbf{a}$ and $\mathbf{b}$.
+\end{enumerate}
+\end{definition}
+
+\subsection{Coordinate systems and area/volume elements}
+
+Many regions and solids have circular, cylindrical, or spherical symmetry.
+Never forget the Jacobian scaling factor when changing variables!
+
+\begin{keybox}{Coordinate Conversions and Integration Elements}
+\textbf{Polar coordinates (2D):} $x=r\cos\theta,\; y=r\sin\theta,\; x^2+y^2=r^2$,
+\[
+  \dA = r\,\dd r\,\dd\theta .
+\]
+\textbf{Cylindrical coordinates (3D):} $x=r\cos\theta,\; y=r\sin\theta,\; z=z,\; x^2+y^2=r^2$,
+\[
+  \dV = r\,\dd z\,\dd r\,\dd\theta .
+\]
+\textbf{Spherical coordinates (3D):}
+$x=\rho\sin\phi\cos\theta,\; y=\rho\sin\phi\sin\theta,\; z=\rho\cos\phi$,
+where $\rho=\sqrt{x^2+y^2+z^2}\ge 0$ is distance from the origin,
+$\phi\in[0,\pi]$ is the angle down from the $+z$-axis, and
+$\theta\in[0,2\pi]$ is the azimuthal angle in the $xy$-plane:
+\[
+  \dV = \rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta .
+\]
+\end{keybox}
+
+\begin{remark}[Useful trigonometric integrals over {$[0,2\pi]$}]\label{rem:trig}
+These appear repeatedly in Green's, Stokes', and Divergence calculations:
+\[
+  \int_0^{2\pi}\sin t\,\dd t = \int_0^{2\pi}\cos t\,\dd t
+  = \int_0^{2\pi}\sin^3 t\,\dd t = \int_0^{2\pi}\sin t\cos t\,\dd t = 0,
+\]
+\[
+  \int_0^{2\pi}\sin^2 t\,\dd t = \int_0^{2\pi}\cos^2 t\,\dd t = \pi,\qquad
+  \int_0^{2\pi}\cos^4 t\,\dd t = \frac{3\pi}{4},\qquad
+  \int_0^{2\pi}\sin^2 t\cos^2 t\,\dd t = \frac{\pi}{4}.
+\]
+\end{remark}
