@@ -1,0 +1,74 @@
+% =====================================================================
+\section{Master Summary and Decision Guide}\label{ch:summary}
+% =====================================================================
+
+\subsection{Formula sheet}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.28\linewidth}X}
+\toprule
+\textbf{Concept} & \textbf{Formula / key fact}\\
+\midrule
+Green's Theorem (CCW) & $\displaystyle\oint_C P\,\dd x+Q\,\dd y = \iint_D \left(\pd{Q}{x}-\pd{P}{y}\right)\dA$ \quad (negate if CW)\\
+Area via Green's & $\displaystyle\operatorname{Area}(D) = \oint_C x\,\dd y = -\oint_C y\,\dd x = \frac{1}{2}\oint_C (x\,\dd y-y\,\dd x)$\\
+Curl ($\nabla\times\vF$) & $\ip{R_y-Q_z,\; P_z-R_x,\; Q_x-P_y}$; \quad $\curl(\nabla f)=\vzero$; \quad $\curl\vF=\vzero$ on $\R^3 \Rightarrow$ conservative\\
+Divergence ($\nabla\cdot\vF$) & $P_x+Q_y+R_z$ (scalar); \quad $>0$ source, $<0$ sink, $=0$ solenoidal; \quad $\divg(\curl\vF)=0$\\
+Vector Green's (tangential / normal) & $\displaystyle\oint_C \vF\cdot\dr = \iint_D (\curl\vF)\cdot\vk\dA$; \qquad $\displaystyle\oint_C \vF\cdot\vn\ds = \iint_D \divg\vF\dA$\\
+Surface area (parametric) & $\displaystyle A(S) = \iint_D \norm{\vr_u\times\vr_v}\,\dd u\,\dd v$\\
+Surface area ($z=g(x,y)$) & $\displaystyle A(S) = \iint_D \sqrt{1+\left(\pd{z}{x}\right)^2+\left(\pd{z}{y}\right)^2}\dA$\\
+Scalar surface integral & $\displaystyle\iint_S f\dS = \iint_D f(\vr(u,v))\,\norm{\vr_u\times\vr_v}\dA = \iint_D f(x,y,g(x,y))\sqrt{1+g_x^2+g_y^2}\dA$\\
+Vector flux integral & $\displaystyle\iint_S \vF\cdot\dvS = \iint_D \vF\cdot(\vr_u\times\vr_v)\dA$; \quad upward graph: $\dvS=\ip{-g_x,-g_y,1}\dA$\\
+Stokes' Theorem & $\displaystyle\oint_C \vF\cdot\dr = \iint_S \curl\vF\cdot\dvS$ \quad (right-hand rule: thumb $\vn$, fingers $C$)\\
+Divergence Theorem & $\displaystyle\iint_{\partial V} \vF\cdot\vn\dS = \iiint_V (\nabla\cdot\vF)\dV$ \quad ($\vn$ outward; negate if inward)\\
+Open-surface capping & $\Phi_{\mathrm{side}} = \Phi_{\mathrm{closed}} - \Phi_{\mathrm{lid}} = \iiint_V (\nabla\cdot\vF)\dV - \iint_{\mathrm{lid}}\vF\cdot\vn\dS$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{``Which theorem should I use?'' --- quick decision table}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}X}
+\toprule
+\textbf{You are asked to evaluate\dots} & \textbf{Check first\dots} & \textbf{Best tool}\\
+\midrule
+$\oint_C P\,\dd x+Q\,\dd y$ in $\R^2$ & Closed, simple, $C^1$ inside $D$? & \textbf{Green's Theorem} (watch CW sign and origin holes!)\\
+$\oint_C \vF\cdot\dr$ in $\R^3$ & Is $\curl\vF=\vzero$ on a simply connected domain? & If yes, answer is \textbf{$0$}! Otherwise use \textbf{Stokes' Theorem} (or parametrize if $C$ is one easy loop).\\
+$\iint_S \curl\vF\cdot\dvS$ & Does $S$ have a simple planar edge $C$? & \textbf{Stokes' Theorem}: switch to $\oint_C\vF\cdot\dr$ or swap $S$ for the flat disk inside $C$. (If $S$ is closed, answer is $0$!)\\
+$\iint_S f(x,y,z)\dS$ (scalar) & Graph $z=g(x,y)$ or parametric $\vr(u,v)$? & \textbf{Scalar surface integral} (keep $\sqrt{1+g_x^2+g_y^2}$ or $\norm{\vr_u\times\vr_v}$!).\\
+$\iint_S \vF\cdot\dvS$ (closed surface) & $C^1$ field throughout interior $V$? & \textbf{Divergence Theorem} $\pm\iiint_V (\divg\vF)\dV$ ($+$ outward, $-$ inward).\\
+$\iint_S \vF\cdot\dvS$ (open surface) & Easy flat lid closes $V$, and $\divg\vF$ is simple? & \textbf{Capping trick} $\Phi_{\mathrm{closed}}-\Phi_{\mathrm{lid}}$, or compute directly via $\ip{-g_x,-g_y,1}$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Common mistakes to avoid (consolidated from all 5 decks)}
+
+\begin{enumerate}
+  \item \textbf{Backwards spin in Green's Theorem:} writing $P_y - Q_x$ instead of $Q_x - P_y$.
+  \item \textbf{Clockwise misconception:} forgetting to negate the double
+        integral for a clockwise loop, or mistakenly thinking a clockwise
+        loop must always yield a negative numerical answer.
+  \item \textbf{Singularity / open / figure-eight traps:} applying Green's,
+        Stokes', or Divergence Theorem across an open curve/surface, a
+        self-intersecting curve, or a domain containing a singularity (like
+        $(0,0)$ in $1/(x^2+y^2)$ or $1/\rho^3$).
+  \item \textbf{Forgetting the $-\vj$ sign in curl:} remember the cyclic
+        order $(R_y-Q_z)\,\vi + (P_z-R_x)\,\vj + (Q_x-P_y)\,\vk$.
+  \item \textbf{Type errors (scalar vs.\ vector):} $\curl\vF$ is a
+        \emph{vector}, $\divg\vF$ is a \emph{scalar}; in scalar surface
+        integrals you need the \emph{magnitude} $\norm{\vr_u\times\vr_v}$,
+        whereas in flux integrals you dot $\vF$ with the \emph{vector}
+        $\vr_u\times\vr_v$.
+  \item \textbf{Forgetting to substitute $z=g(x,y)$:} never leave $z$ inside
+        a $\dA$ double integral over the $xy$-shadow $D$.
+  \item \textbf{Wrong orientation in Stokes' or Divergence:} check the
+        right-hand rule (Stokes') and outward vs.\ inward normal
+        (Divergence). When capping an open surface, make sure the lid's
+        normal points \emph{outward} from the enclosed solid!
+  \item \textbf{Dropping coordinate Jacobians:} never omit $r$ in polar
+        ($r\,\dd r\,\dd\theta$) or cylindrical ($r\,\dd z\,\dd r\,\dd\theta$),
+        or $\rho^2\sin\phi$ in spherical coordinates.
+\end{enumerate}

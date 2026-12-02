@@ -1,0 +1,466 @@
+% =====================================================================
+\section{Exam-Style Practice Problems with Complete Solutions}\label{ch:practice}
+% =====================================================================
+
+These 18 problems span all five topics of the Third Long Examination and
+target the exact patterns and traps tested in exams: polygons and polar
+disks, clockwise and inward orientations, area via Green's Theorem, curl and
+divergence identities, parametric and graph surface areas, scalar and flux
+surface integrals, surface-swapping in Stokes' Theorem, open-surface capping
+in the Divergence Theorem, and singularity traps. Problems marked $(*)$
+combine multiple ideas. Every answer has been verified with a computer
+algebra system.
+
+% ---------------------------------------------------------------------
+\subsection{Green's Theorem}
+
+\begin{problem}\label{p:g1}
+Evaluate $\displaystyle\oint_C y^2\,\dd x + 3xy\,\dd y$, where $C$ is the
+triangle with vertices $(0,0)$, $(2,0)$, and $(2,4)$, traversed
+counterclockwise.
+\end{problem}
+\begin{solution}
+\step{1}{Verify conditions.}
+$C$ is closed, simple, piecewise smooth, and positively oriented (CCW);
+$P=y^2$ and $Q=3xy$ have continuous partials on $\R^2$.
+\step{2}{Compute spin.}
+$P_y = 2y$, $Q_x = 3y$, so $Q_x - P_y = 3y - 2y = y$.
+\step{3}{Describe $D$ and integrate.}
+The slanted side connects $(0,0)$ to $(2,4)$ along $y=2x$, so
+$D=\{(x,y)\mid 0\le x\le 2,\; 0\le y\le 2x\}$:
+\[
+  \oint_C y^2\,\dd x + 3xy\,\dd y
+  = \int_0^2\int_0^{2x} y\,\dd y\,\dd x
+  = \int_0^2 \left[\frac{y^2}{2}\right]_0^{2x}\dd x
+  = \int_0^2 2x^2\,\dd x
+  = \left[\frac{2x^3}{3}\right]_0^2 = \frac{16}{3}.
+\]
+\finalans{$\dfrac{16}{3}$.}
+\end{solution}
+
+\begin{problem}\label{p:g2}
+Evaluate $\displaystyle\oint_C \bigl(4y+\cos(x^2)\bigr)\,\dd x + \bigl(x^3+e^y\bigr)\,\dd y$,
+where $C$ is the circle $x^2+y^2=4$ traversed \textbf{clockwise}.
+\end{problem}
+\begin{solution}
+\step{1}{Check conditions and orientation.}
+$C$ is closed, simple, and smooth, and $P,Q$ are $C^1$ everywhere. Because
+$C$ is \emph{clockwise}, Green's Theorem carries a minus sign.
+\step{2}{Spin.}
+$P_y = 4$ and $Q_x = 3x^2$ (the $\cos(x^2)$ and $e^y$ terms vanish), so
+$Q_x - P_y = 3x^2 - 4$.
+\step{3}{Polar integration ($0\le r\le 2$, $0\le\theta\le 2\pi$).}
+\begin{align*}
+  \oint_{C_{\mathrm{CW}}} P\,\dd x + Q\,\dd y
+  &= -\int_0^{2\pi}\int_0^2 (3r^2\cos^2\theta - 4)\,r\,\dd r\,\dd\theta \\
+  &= -\int_0^{2\pi} \left[\frac{3r^4}{4}\cos^2\theta - 2r^2\right]_0^2\dd\theta \\
+  &= -\int_0^{2\pi} (12\cos^2\theta - 8)\,\dd\theta
+   = -\bigl(12\pi - 16\pi\bigr) = 4\pi .
+\end{align*}
+\finalans{$4\pi$.}
+\end{solution}
+
+\begin{problem}\label{p:g3}
+Use Green's Theorem to find the area enclosed by the astroid
+$\vr(t)=\ip{a\cos^3 t,\, a\sin^3 t}$ ($0\le t\le 2\pi$, $a>0$).
+\end{problem}
+\begin{solution}
+The curve closes once counterclockwise as $t$ goes from $0$ to $2\pi$.
+With $x=a\cos^3 t$ and $y=a\sin^3 t$, we have
+$\dd x = -3a\cos^2 t\sin t\,\dd t$ and $\dd y = 3a\sin^2 t\cos t\,\dd t$.
+Using $A=\frac{1}{2}\oint_C (x\,\dd y - y\,\dd x)$:
+\begin{align*}
+  A &= \frac{1}{2}\int_0^{2\pi} \Big[(a\cos^3 t)(3a\sin^2 t\cos t) - (a\sin^3 t)(-3a\cos^2 t\sin t)\Big]\,\dd t \\
+    &= \frac{3a^2}{2}\int_0^{2\pi} \sin^2 t\cos^2 t(\cos^2 t+\sin^2 t)\,\dd t
+     = \frac{3a^2}{2}\int_0^{2\pi} \sin^2 t\cos^2 t\,\dd t .
+\end{align*}
+By Remark~\ref{rem:trig}, $\int_0^{2\pi}\sin^2 t\cos^2 t\,\dd t = \frac{\pi}{4}$
+(or use $\sin^2 t\cos^2 t = \frac{1}{4}\sin^2(2t) = \frac{1-\cos 4t}{8}$):
+\[
+  A = \frac{3a^2}{2}\cdot\frac{\pi}{4} = \frac{3\pi a^2}{8}.
+\]
+\finalans{$\dfrac{3\pi a^2}{8}$.}
+\end{solution}
+
+\begin{problem}[*]\label{p:g4}
+Let $\vF(x,y)=\ip{\dfrac{-y}{x^2+y^2}-y^3,\;\dfrac{x}{x^2+y^2}+x^3}$, and let
+$C$ be the circle $x^2+y^2=4$ oriented counterclockwise. Evaluate
+$\displaystyle\oint_C \vF\cdot\dr$.
+\end{problem}
+\begin{solution}
+Notice the singularity at $(0,0)$ inside $C$, so we cannot apply Green's
+Theorem on the entire disk $x^2+y^2\le 4$. Instead, split $\vF=\vF_1+\vF_2$:
+\[
+  \vF_1=\ip{\frac{-y}{x^2+y^2},\;\frac{x}{x^2+y^2}},\qquad
+  \vF_2=\ip{-y^3,\; x^3}.
+\]
+\begin{itemize}
+  \item For $\vF_1$, on $x^2+y^2=4$ we parametrize $\vr(t)=\ip{2\cos t,2\sin t}$
+        ($0\le t\le 2\pi$): $\vF_1(\vr(t))=\ip{-\frac12\sin t,\frac12\cos t}$
+        and $\vr'(t)=\ip{-2\sin t,2\cos t}$, so $\vF_1\cdot\vr'=1$ and
+        $\oint_C \vF_1\cdot\dr = 2\pi$.
+  \item For $\vF_2$, there is \emph{no} singularity, and $Q_x-P_y=3x^2+3y^2$,
+        so Green's Theorem gives
+        $\int_0^{2\pi}\int_0^2 3r^2\cdot r\,\dd r\,\dd\theta = 24\pi$.
+\end{itemize}
+Adding both parts gives $2\pi + 24\pi = 26\pi$. (Equivalently, apply
+Remark~\ref{rem:greens-hole} on the annulus $1\le r\le 2$!)
+\finalans{$26\pi$.}
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Curl, Divergence, and Vector Forms of Green's Theorem}
+
+\begin{problem}\label{p:cd1}
+Let $\vF(x,y,z)=\ip{2xy+z^3,\; x^2+2yz,\; 3xz^2+y^2}$.
+\textbf{(a)} Find $\curl\vF$ and $\divg\vF$.
+\textbf{(b)} Determine whether $\vF$ is conservative; if so, find a potential
+function $f$.
+\end{problem}
+\begin{solution}
+\textbf{(a)} With $P=2xy+z^3$, $Q=x^2+2yz$, $R=3xz^2+y^2$:
+\[
+  R_y=2y,\quad Q_z=2y,\qquad P_z=3z^2,\quad R_x=3z^2,\qquad Q_x=2x,\quad P_y=2x,
+\]
+so $\curl\vF = \ip{2y-2y,\; 3z^2-3z^2,\; 2x-2x} = \vzero$. Meanwhile,
+\[
+  \divg\vF = \pd{P}{x}+\pd{Q}{y}+\pd{R}{z} = 2y + 2z + 6xz .
+\]
+\textbf{(b)} Because $\vF$ has continuous partials on all of $\R^3$ and
+$\curl\vF=\vzero$, Theorem~\ref{thm:curl-conv} guarantees $\vF$ is
+conservative. Integrating $f_x = 2xy+z^3$ in $x$ gives
+$f(x,y,z)=x^2y+xz^3+g(y,z)$. Then $f_y=x^2+g_y=x^2+2yz \implies g_y=2yz
+\implies g(y,z)=y^2z+h(z)$, and $f_z=3xz^2+y^2+h'(z)=3xz^2+y^2 \implies h'(z)=0$.
+Thus $f(x,y,z)=x^2y+y^2z+xz^3+C$.\checkok
+\finalans{(a) $\curl\vF=\vzero$, $\divg\vF=2y+2z+6xz$; (b) conservative with $f=x^2y+y^2z+xz^3+C$.}
+\end{solution}
+
+\begin{problem}\label{p:cd2}
+Use the normal (flux) form of Green's Theorem to find the outward flux
+$\displaystyle\oint_C \vF\cdot\vn\ds$ of $\vF(x,y)=\ip{x^3+y^2,\; y^3-x^2}$
+across the circle $C:\, x^2+y^2=9$.
+\end{problem}
+\begin{solution}
+Here $\divg\vF = \pd{}{x}(x^3+y^2)+\pd{}{y}(y^3-x^2) = 3x^2+3y^2$. By the
+normal form of Green's Theorem over the disk $D:\, x^2+y^2\le 9$:
+\[
+  \oint_C \vF\cdot\vn\ds
+  = \iint_D 3(x^2+y^2)\dA
+  = \int_0^{2\pi}\int_0^3 (3r^2)\,r\,\dd r\,\dd\theta
+  = 2\pi\left[\frac{3r^4}{4}\right]_0^3
+  = 2\pi\cdot\frac{243}{4} = \frac{243\pi}{2}.
+\]
+\finalans{$\dfrac{243\pi}{2}$.}
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Parametric Surfaces, Surface Area, and Surface Integrals}
+
+\begin{problem}\label{p:s1}
+Find the surface area of the portion of the cone $z=\sqrt{x^2+y^2}$ that
+lies between the planes $z=1$ and $z=4$.
+\end{problem}
+\begin{solution}
+On $z=g(x,y)=\sqrt{x^2+y^2}$ (where $1\le r\le 4$, away from the cone tip
+at $0$), we have $z_x = x/\sqrt{x^2+y^2}$ and $z_y = y/\sqrt{x^2+y^2}$, so
+\[
+  \dS = \sqrt{1 + \frac{x^2}{x^2+y^2} + \frac{y^2}{x^2+y^2}}\dA = \sqrt{1+1}\dA = \sqrt{2}\dA .
+\]
+The shadow $D$ is the annulus $1\le x^2+y^2\le 16$ ($1\le r\le 4$, $0\le\theta\le 2\pi$):
+\[
+  A(S) = \int_0^{2\pi}\int_1^4 \sqrt{2}\,r\,\dd r\,\dd\theta
+       = 2\pi\sqrt{2}\left[\frac{r^2}{2}\right]_1^4
+       = 2\pi\sqrt{2}\cdot\frac{15}{2} = 15\sqrt{2}\,\pi .
+\]
+\finalans{$15\sqrt{2}\,\pi$.}
+\end{solution}
+
+\begin{problem}\label{p:s2}
+Find the area of the helicoid $\vr(u,v)=\ip{u\cos v,\, u\sin v,\, v}$ for
+$0\le u\le 1$, $0\le v\le \pi$.
+\end{problem}
+\begin{solution}
+This surface is \emph{not} a graph $z=f(x,y)$ in general, so we use
+Definition~\ref{def:surfarea}:
+\[
+  \vr_u = \ip{\cos v,\; \sin v,\; 0},\qquad
+  \vr_v = \ip{-u\sin v,\; u\cos v,\; 1}.
+\]
+Computing the cross product:
+\[
+  \vr_u\times\vr_v
+  = \begin{vmatrix}
+      \vi & \vj & \vk \\
+      \cos v & \sin v & 0 \\
+      -u\sin v & u\cos v & 1
+    \end{vmatrix}
+  = \ip{\sin v,\; -\cos v,\; u(\cos^2 v+\sin^2 v)}
+  = \ip{\sin v,\; -\cos v,\; u}.
+\]
+Hence $\norm{\vr_u\times\vr_v} = \sqrt{\sin^2 v+\cos^2 v+u^2} = \sqrt{1+u^2}$.
+Integrating over $0\le u\le 1$, $0\le v\le \pi$ (using
+$\int\sqrt{1+u^2}\,\dd u = \frac12\bigl[u\sqrt{1+u^2}+\ln(u+\sqrt{1+u^2})\bigr]$):
+\[
+  A(S) = \int_0^\pi\int_0^1 \sqrt{1+u^2}\,\dd u\,\dd v
+       = \pi\cdot\frac{1}{2}\Big[u\sqrt{1+u^2}+\ln(u+\sqrt{1+u^2})\Big]_0^1
+       = \frac{\pi}{2}\bigl(\sqrt{2}+\ln(1+\sqrt{2})\bigr).
+\]
+\finalans{$\dfrac{\pi}{2}\bigl(\sqrt{2}+\ln(1+\sqrt{2})\bigr)$.}
+\end{solution}
+
+\begin{problem}\label{p:s3}
+Evaluate the scalar surface integral $\displaystyle\iint_S xz\dS$, where
+$S$ is the part of the plane $2x+2y+z=4$ in the first octant.
+\end{problem}
+\begin{solution}
+Write $S$ as $z=4-2x-2y$ over the first-octant triangle $D$: $0\le x\le 2$,
+$0\le y\le 2-x$. Since $z_x=-2$ and $z_y=-2$,
+$\dS = \sqrt{1+(-2)^2+(-2)^2}\dA = \sqrt{9}\dA = 3\dA$. Substituting
+$z=4-2x-2y$:
+\begin{align*}
+  \iint_S xz\dS
+  &= \int_0^2\int_0^{2-x} 3x(4-2x-2y)\,\dd y\,\dd x \\
+  &= \int_0^2 3x\Big[(4-2x)y - y^2\Big]_{y=0}^{y=2-x}\,\dd x \\
+  &= \int_0^2 3x\bigl[2(2-x)^2 - (2-x)^2\bigr]\,\dd x
+   = \int_0^2 3x(2-x)^2\,\dd x \\
+  &= 3\int_0^2 (4x - 4x^2 + x^3)\,\dd x
+   = 3\left[2x^2 - \frac{4}{3}x^3 + \frac{x^4}{4}\right]_0^2
+   = 3\left(8 - \frac{32}{3} + 4\right) = 4.
+\end{align*}
+\finalans{$4$.}
+\end{solution}
+
+\begin{problem}\label{p:s4}
+Evaluate the upward flux $\displaystyle\iint_S \vF\cdot\dvS$ of
+$\vF(x,y,z)=\ip{y,\, -x,\, z}$ across the paraboloid $S$: $z=x^2+y^2$
+below $z=4$.
+\end{problem}
+\begin{solution}
+$S$ is $z=g(x,y)=x^2+y^2$ over $D:\, x^2+y^2\le 4$. For upward orientation,
+$\dvS = \ip{-g_x,-g_y,1}\dA = \ip{-2x,-2y,1}\dA$. Substituting $z=x^2+y^2$:
+\[
+  \vF\cdot\dvS = \ip{y,-x,x^2+y^2}\cdot\ip{-2x,-2y,1}\dA = (-2xy+2xy+x^2+y^2)\dA = (x^2+y^2)\dA .
+\]
+In polar coordinates ($0\le r\le 2$, $0\le\theta\le 2\pi$):
+\[
+  \iint_S \vF\cdot\dvS
+  = \int_0^{2\pi}\int_0^2 r^2\cdot r\,\dd r\,\dd\theta
+  = 2\pi\left[\frac{r^4}{4}\right]_0^2 = 8\pi .
+\]
+\finalans{$8\pi$.}
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Stokes' Theorem}
+
+\begin{problem}\label{p:st1}
+Evaluate $\displaystyle\oint_C \vF\cdot\dr$, where $\vF=\ip{-y,\, z,\, x}$
+and $C$ is the triangle with vertices $(1,0,0)$, $(0,1,0)$, and $(0,0,1)$,
+traversed counterclockwise as viewed from above.
+\end{problem}
+\begin{solution}
+\step{1}{Compute $\curl\vF$.}
+With $P=-y$, $Q=z$, $R=x$: $R_y=0$, $Q_z=1$, $P_z=0$, $R_x=1$, $Q_x=0$,
+$P_y=-1$, so
+\[
+  \curl\vF = \ip{0-1,\; 0-1,\; 0-(-1)} = \ip{-1,\; -1,\; 1}.
+\]
+\step{2}{Apply Stokes' Theorem.}
+The vertices lie on the plane $z=g(x,y)=1-x-y$ over
+$D=\{(x,y)\mid x\ge 0, y\ge 0, x+y\le 1\}$ (area $\frac12$). Upward
+$\dvS=\ip{1,1,1}\dA$ matches CCW $C$, so
+\[
+  \oint_C \vF\cdot\dr = \iint_D \ip{-1,-1,1}\cdot\ip{1,1,1}\dA = \iint_D (-1)\dA = -\frac{1}{2}.
+\]
+\emph{Edge check:} the three segments $(1,0,0)\to(0,1,0)\to(0,0,1)\to(1,0,0)$
+integrate to $\frac12$, $-\frac12$, and $-\frac12$, summing to $-\frac12$.\checkok
+\finalans{$-\dfrac{1}{2}$.}
+\end{solution}
+
+\begin{problem}\label{p:st2}
+Let $S$ be the upper hemisphere $x^2+y^2+z^2=9$, $z\ge 0$, oriented upward,
+and let $\vF=\ip{-y+z^2,\; x+e^y,\; x^2+y^2}$. Find
+$\displaystyle\iint_S \curl\vF\cdot\dvS$.
+\end{problem}
+\begin{solution}
+The boundary of $S$ is the circle $C:\, x^2+y^2=9$ at $z=0$. Instead of
+integrating over the curved hemisphere, swap $S$ for the flat disk
+$S_2:\, x^2+y^2\le 9$ in $z=0$ with upward normal $\vn=\vk=\ip{0,0,1}$:
+\[
+  (\curl\vF)\cdot\vk = \pd{Q}{x}-\pd{P}{y} = \pd{}{x}(x+e^y) - \pd{}{y}(-y+z^2) = 1 - (-1) = 2 .
+\]
+Hence
+\[
+  \iint_S \curl\vF\cdot\dvS = \iint_{S_2} 2\dA = 2\cdot\pi(3)^2 = 18\pi .
+\]
+\begin{altmethod}
+On $C$ ($\vr(t)=\ip{3\cos t,3\sin t,0}$), $z=0$, so
+$\vF\cdot\vr' = (-3\sin t)(-3\sin t) + (3\cos t+e^{3\sin t})(3\cos t)$.
+Notice $\int_0^{2\pi} e^{3\sin t}\cos t\,\dd t = \frac{1}{3}[e^{3\sin t}]_0^{2\pi}=0$,
+leaving $\int_0^{2\pi} 9\,\dd t = 18\pi$.\checkok
+\end{altmethod}
+\finalans{$18\pi$.}
+\end{solution}
+
+\begin{problem}\label{p:st3}
+Evaluate $\displaystyle\oint_C \vF\cdot\dr$, where $\vF=\ip{y^2,\, z,\, x}$
+and $C$ is the ellipse of intersection of the plane $x+z=4$ and the
+cylinder $x^2+y^2=4$, oriented counterclockwise from above.
+\end{problem}
+\begin{solution}
+\step{1}{Curl.}
+$P=y^2, Q=z, R=x \implies \curl\vF = \ip{0-1,\; 0-1,\; 0-2y} = \ip{-1,\; -1,\; -2y}$.
+\step{2}{Surface and normal.}
+Take $S$ to be the planar ellipse $z=g(x,y)=4-x$ inside $D:\, x^2+y^2\le 4$.
+Since $g_x=-1, g_y=0$, upward $\dvS=\ip{1,0,1}\dA$, matching CCW $C$.
+\step{3}{Dot product and polar integration ($0\le r\le 2$, $0\le\theta\le 2\pi$).}
+$\curl\vF\cdot\dvS = (-1+0-2y)\dA = (-1-2y)\dA$, so
+\[
+  \oint_C \vF\cdot\dr
+  = \int_0^{2\pi}\int_0^2 (-1 - 2r\sin\theta)\,r\,\dd r\,\dd\theta
+  = \int_0^{2\pi}\left[-\frac{r^2}{2} - \frac{2r^3}{3}\sin\theta\right]_0^2\dd\theta
+  = \int_0^{2\pi}(-2)\,\dd\theta = -4\pi .
+\]
+\finalans{$-4\pi$.}
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{The Divergence Theorem and Capstone Synthesis}
+
+\begin{problem}\label{p:d1}
+Find the outward flux of $\vF(x,y,z)=\ip{x^2,\, 2xy,\, 3xz}$ across the
+closed boundary of the tetrahedron bounded by $x+y+z=2$ and the three
+coordinate planes $x=0$, $y=0$, $z=0$.
+\end{problem}
+\begin{solution}
+Compute $\divg\vF = 2x + 2x + 3x = 7x$. Over the tetrahedron
+$0\le x\le 2,\; 0\le y\le 2-x,\; 0\le z\le 2-x-y$:
+\begin{align*}
+  \Phi
+  &= \int_0^2\int_0^{2-x}\int_0^{2-x-y} 7x\,\dd z\,\dd y\,\dd x
+   = \int_0^2\int_0^{2-x} 7x(2-x-y)\,\dd y\,\dd x \\
+  &= \int_0^2 7x\cdot\frac{(2-x)^2}{2}\,\dd x
+   = \frac{7}{2}\int_0^2 (4x - 4x^2 + x^3)\,\dd x \\
+  &= \frac{7}{2}\left[2x^2 - \frac{4}{3}x^3 + \frac{x^4}{4}\right]_0^2
+   = \frac{7}{2}\left(8 - \frac{32}{3} + 4\right) = \frac{14}{3}.
+\end{align*}
+\finalans{$\dfrac{14}{3}$.}
+\end{solution}
+
+\begin{problem}\label{p:d2}
+Find the outward flux of $\vF(x,y,z)=\ip{x^3,\, x^2y,\, x^2z}$ across the
+entire closed boundary of the cylinder $x^2+y^2\le 4$, $0\le z\le 5$.
+\end{problem}
+\begin{solution}
+Compute $\divg\vF = 3x^2 + x^2 + x^2 = 5x^2$. In cylindrical coordinates
+($0\le\theta\le 2\pi$, $0\le r\le 2$, $0\le z\le 5$, $x^2=r^2\cos^2\theta$,
+$\dV=r\,\dd z\,\dd r\,\dd\theta$):
+\begin{align*}
+  \Phi
+  &= \int_0^{2\pi}\int_0^2\int_0^5 5r^2\cos^2\theta \cdot r\,\dd z\,\dd r\,\dd\theta \\
+  &= 5\left(\int_0^{2\pi}\cos^2\theta\,\dd\theta\right)
+     \left(\int_0^2 r^3\,\dd r\right)
+     \left(\int_0^5 \dd z\right)
+   = 5(\pi)(4)(5) = 100\pi .
+\end{align*}
+\finalans{$100\pi$.}
+\end{solution}
+
+\begin{problem}\label{p:d3}
+Find the \textbf{inward} flux $\displaystyle\iint_S \vF\cdot\vn\dS$ of
+$\vF(x,y,z)=(x^2+y^2+z^2)\ip{x,y,z}$ across the sphere $x^2+y^2+z^2=4$
+($R=2$).
+\end{problem}
+\begin{solution}
+Write $\rho^2 = x^2+y^2+z^2$, so $P=x\rho^2$, $Q=y\rho^2$, $R=z\rho^2$.
+By the product rule, $P_x = \rho^2 + x(2x) = \rho^2+2x^2$, and similarly
+$Q_y = \rho^2+2y^2$, $R_z = \rho^2+2z^2$. Adding:
+\[
+  \divg\vF = 3\rho^2 + 2(x^2+y^2+z^2) = 5\rho^2 .
+\]
+Notice the problem asks for the \textbf{inward} normal, which is opposite
+to the outward normal of Theorem~\ref{thm:div}, so we negate the volume
+integral! Over the solid ball $0\le\rho\le 2$, $0\le\phi\le\pi$,
+$0\le\theta\le 2\pi$:
+\[
+  \Phi_{\mathrm{in}}
+  = -\int_0^{2\pi}\int_0^\pi\int_0^2 (5\rho^2)\,\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta
+  = -(2\pi)(2)\Big[\rho^5\Big]_0^2
+  = -4\pi(32) = -128\pi .
+\]
+\finalans{$-128\pi$.}
+\end{solution}
+
+\begin{problem}[*]\label{p:d4}
+Use the Divergence Theorem (capping trick) to find the \textbf{upward}
+flux of $\vF(x,y,z)=\ip{x,\, 2y,\, z^2+3}$ across the \textbf{open}
+paraboloid $S_{\mathrm{side}}:\, z=4-x^2-y^2$, $z\ge 0$.
+\end{problem}
+\begin{solution}
+\step{1}{Close $S_{\mathrm{side}}$ with the bottom disk.}
+Add the bottom disk $S_{\mathrm{bot}}:\, x^2+y^2\le 4$ in $z=0$. Notice the
+\emph{outward} normal of the closed solid $V$ points \emph{upward} on
+$S_{\mathrm{side}}$ (matching what we want!) and \emph{downward}
+($\vn_{\mathrm{bot}}=\ip{0,0,-1}$) on $S_{\mathrm{bot}}$.
+\step{2}{Compute $\Phi_{\mathrm{closed}}$ over $V:\, 0\le r\le 2,\; 0\le z\le 4-r^2$.}
+Here $\divg\vF = 1 + 2 + 2z = 3+2z$, so in cylindrical coordinates:
+\begin{align*}
+  \Phi_{\mathrm{closed}}
+  &= \int_0^{2\pi}\int_0^2\int_0^{4-r^2} (3+2z)\,r\,\dd z\,\dd r\,\dd\theta
+   = 2\pi \int_0^2 \Big[3z+z^2\Big]_0^{4-r^2} r\,\dd r \\
+  &= 2\pi \int_0^2 \bigl[3(4-r^2)+(4-r^2)^2\bigr]r\,\dd r .
+\end{align*}
+Let $u=4-r^2$, $\dd u=-2r\,\dd r \implies r\,\dd r=-\frac12\dd u$ ($r=0\mapsto u=4$, $r=2\mapsto u=0$):
+\[
+  \Phi_{\mathrm{closed}}
+  = 2\pi\cdot\frac{1}{2}\int_0^4 (3u+u^2)\,\dd u
+  = \pi\left[\frac{3u^2}{2}+\frac{u^3}{3}\right]_0^4
+  = \pi\left(24+\frac{64}{3}\right) = \frac{136\pi}{3}.
+\]
+\step{3}{Compute $\Phi_{\mathrm{bot}}$ and subtract.}
+On $S_{\mathrm{bot}}$, $z=0$ and outward $\vn_{\mathrm{bot}}=\ip{0,0,-1}$,
+so $\vF\cdot\vn_{\mathrm{bot}} = -(0+3) = -3$, giving
+\[
+  \Phi_{\mathrm{bot}} = \iint_{x^2+y^2\le 4} (-3)\dA = -3\cdot\pi(2)^2 = -12\pi .
+\]
+Therefore
+\[
+  \Phi_{\mathrm{side}} = \Phi_{\mathrm{closed}} - \Phi_{\mathrm{bot}}
+  = \frac{136\pi}{3} - (-12\pi) = \frac{172\pi}{3}.
+\]
+(Notice how subtracting $-12\pi$ \emph{adds} $12\pi$, because $\Phi_{\mathrm{bot}}<0$
+represents upward inflow through the floor!)
+\finalans{$\dfrac{172\pi}{3}$.}
+\end{solution}
+
+\begin{problem}[*: Divergence singularity trap]\label{p:d5}
+Let $\vF(x,y,z)=\dfrac{\ip{x,y,z}}{(x^2+y^2+z^2)^{3/2}}$ on
+$\R^3\setminus\{(0,0,0)\}$ (the inverse-square point-charge field). Show
+that $\divg\vF=0$ everywhere $\vF$ is defined, yet the outward flux across
+the sphere $S:\, x^2+y^2+z^2=4$ is $4\pi\ne 0$. Explain why this does not
+contradict Theorem~\ref{thm:div}.
+\end{problem}
+\begin{solution}
+\step{1}{Compute $\divg\vF$ for $\rho=\sqrt{x^2+y^2+z^2}>0$.}
+By the quotient rule on $P=x\rho^{-3}$ (since $\partial_x\rho = x/\rho$):
+\[
+  \pd{P}{x} = \rho^{-3} + x(-3\rho^{-4})\frac{x}{\rho} = \frac{\rho^2-3x^2}{\rho^5}.
+\]
+By symmetry, $Q_y = (\rho^2-3y^2)/\rho^5$ and $R_z = (\rho^2-3z^2)/\rho^5$, so
+\[
+  \divg\vF = \frac{3\rho^2 - 3(x^2+y^2+z^2)}{\rho^5} = 0 \qquad (\rho>0).
+\]
+\step{2}{Compute the flux directly on $S$ ($\rho=2$).}
+On the sphere of radius $2$, the outward unit normal is $\vn = \frac{\ip{x,y,z}}{2} = \frac{\ip{x,y,z}}{\rho}$, so
+\[
+  \vF\cdot\vn = \frac{x^2+y^2+z^2}{\rho^4} = \frac{1}{\rho^2} = \frac{1}{4}.
+\]
+Since the surface area of the sphere of radius $2$ is $4\pi(2^2)=16\pi$,
+\[
+  \iint_S \vF\cdot\vn\dS = \frac{1}{4}\cdot 16\pi = 4\pi .
+\]
+\step{3}{Why there is no contradiction.}
+$\vF$ is undefined at the origin $(0,0,0)$, which lies \emph{inside} the
+ball $x^2+y^2+z^2\le 4$. Therefore the hypothesis that $\vF$ has continuous
+first partials throughout the entire enclosed solid $V$ fails!
+\end{solution}
