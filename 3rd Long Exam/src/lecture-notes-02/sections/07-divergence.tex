@@ -1,0 +1,131 @@
+% =====================================================================
+\section{The Divergence Theorem}\label{ch:div}
+% =====================================================================
+
+\begin{theorem}[Divergence Theorem]\label{thm:div}
+Let $E$ be a simple solid region and let $S$ be the boundary surface of $E$,
+with positive (outward) orientation. Let $\vF$ be a vector field whose
+component functions have continuous partial derivatives on an open region
+that contains $E$. Then
+\[
+  \oiint_S\vF\cdot\dvS=\iiint_E\divg\vF\dV .
+\]
+\end{theorem}
+
+\begin{keybox}{What to check}
+\begin{itemize}
+  \item $S$ is \textbf{closed} and is the whole boundary of a solid $E$.
+  \item $S$ is oriented \textbf{outward} (if inward, put a minus sign).
+  \item $\vF$ is smooth on all of $E$ (no singularity inside).
+\end{itemize}
+Then compute $\divg\vF$ and set up a triple integral in the coordinates that
+fit $E$: rectangular for boxes, cylindrical for cylinders (around whichever
+axis is the cylinder's axis), spherical for balls.
+\end{keybox}
+
+\subsection{Green, Stokes and Divergence side by side}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}l X X X@{}}
+\toprule
+& \textbf{Green} & \textbf{Stokes} & \textbf{Divergence}\\
+\midrule
+boundary & closed plane curve $C$ & closed space curve $C$ & closed surface $S$\\
+inside & plane region $D$ & oriented surface $S$ & solid region $E$\\
+field & $\ip{P,Q}$ & $\ip{P,Q,R}$ & $\ip{P,Q,R}$\\
+converts & line $\to$ double & line $\to$ surface & flux $\to$ triple\\
+orientation & CCW & right-hand rule & outward\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{example}[Official example]\label{ex:div-1}
+Evaluate $\iint_S\vF\cdot\dvS$ for $\vF=\ip{3xy^2,\,xe^z,\,z^3}$,
+where $S$ is the surface of the solid bounded by the cylinder $y^2+z^2=1$ and
+the planes $x=-1$ and $x=2$.
+\end{example}
+\begin{solution}
+\step{1}{Conditions.}
+Let $E$ be the solid enclosed by $S$. $E$ is a simple solid (a piece of a
+cylinder lying along the $x$-axis) and $S$ is closed and piecewise smooth (the
+curved wall plus two disks). Take $S$ outward. The components $3xy^2$,
+$xe^z$, $z^3$ have continuous partials on $\R^3$. The Divergence Theorem
+applies:
+\[
+  \iint_S\vF\cdot\dvS=\iiint_E\divg\vF\dV .
+\]
+
+\step{2}{Divergence.}
+\[
+  \divg\vF=\pd{}{x}(3xy^2)+\pd{}{y}(xe^z)+\pd{}{z}(z^3)=3y^2+0+3z^2=3(y^2+z^2).
+\]
+
+\step{3}{Describe $E$.}
+$E=\{(x,y,z):-1\le x\le2,\ y^2+z^2\le1\}$. The cylinder's axis is the
+$x$-axis, so use polar coordinates in the $yz$-plane:
+$y=r\cos\theta$, $z=r\sin\theta$, $x=x$, with $dV=r\,\dd r\,\dd\theta\,\dd x$ and
+\[
+  -1\le x\le2,\qquad 0\le r\le1,\qquad 0\le\theta\le2\pi .
+\]
+In these coordinates $\divg\vF=3(r^2\cos^2\theta+r^2\sin^2\theta)=3r^2$.
+
+\step{4}{Integrate.}
+\[
+  \iiint_E3r^2\,r\,\dd r\,\dd\theta\,\dd x
+  =\int_{-1}^{2}\!\dd x\int_0^{2\pi}\!\dd\theta\int_0^1 3r^3\,\dd r
+  =3\cdot2\pi\cdot\frac34=\frac{9\pi}{2}.
+\]
+\finalans{$\dfrac{9\pi}{2}$.}
+\end{solution}
+
+\begin{warning}[Two typos on the slide]
+The slide writes $E=\{0\le x\le1,\ y^2+z^2\le1\}$ and integrates $x$ from $0$
+to $1$, but the planes are $x=-1$ and $x=2$, so $-1\le x\le2$ (length $3$).
+With $0\le x\le1$ the integral would be $\frac{3\pi}{2}$, not the stated
+$\frac{9\pi}{2}$; the stated answer is correct for $-1\le x\le2$. The slide
+also writes $3(r^2\sin^2\theta+r^2\cos\theta)$; it should be
+$3(r^2\cos^2\theta+r^2\sin^2\theta)=3r^2$.
+\end{warning}
+
+\begin{remark}[Why not compute the flux directly?]
+Direct evaluation needs three surface integrals: the curved wall
+($\vr=\ip{x,\cos\theta,\sin\theta}$) and the disks at $x=-1$ and $x=2$
+(normals $-\vi$ and $+\vi$). The $xe^z$ term makes the wall integral messy.
+The divergence turns everything into one radial polynomial.
+\end{remark}
+
+\subsection{When \emph{not} to use the Divergence Theorem}
+
+\begin{example}[Official convenience question]\label{ex:div-2}
+Consider $\iint_S\vF\cdot\dvS$ with $\vF=\ip{xy,\,yz,\,zx}$ and $S$ the part of
+the paraboloid $z=4-x^2-y^2$ above the square $0\le x\le1$, $0\le y\le1$,
+oriented upward. Is it more convenient to evaluate the integral directly or
+to use the Divergence Theorem?
+\end{example}
+\begin{solution}
+$S$ is \emph{not} a closed surface, so the Divergence Theorem cannot be
+applied to it directly. We could close it up by adding five surfaces (the
+bottom square on $z=0$ and four vertical sides $x=0$, $x=1$, $y=0$, $y=1$),
+apply the theorem to the box-like solid, and subtract the five extra
+fluxes. That means one triple integral plus five more surface integrals.
+Direct evaluation needs only one double integral (Example~\ref{ex:4-4},
+value $\frac{713}{180}$).
+\finalans{Direct evaluation is more convenient.}
+\end{solution}
+
+\begin{strategy}{When capping \emph{is} worth it}
+Capping an open surface pays off when the cap is a single flat disk on which
+$\vF\cdot\vn$ is simple (often $0$), and $\divg\vF$ is simple. Example:
+the paraboloid $z=1-x^2-y^2$, $z\ge0$, with $\vF=\ip{x,y,z}$ (Drill~\ref{d:capping}).
+\end{strategy}
+
+\subsection{Exam notes for the Divergence Theorem}
+\begin{itemize}
+  \item ``Surface of the solid bounded by \ldots'' means a \emph{closed}
+        surface: think Divergence Theorem first.
+  \item Read the cylinder's axis from the equation: $y^2+z^2=1$ is along the
+        $x$-axis; use polar in $y,z$.
+  \item If $\divg\vF$ is a constant $k$, the flux is $k\cdot\mathrm{Vol}(E)$.
+  \item For a ball, $\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$; do not
+        forget $\rho^2\sin\phi$.
+\end{itemize}
