@@ -1,0 +1,66 @@
+% =====================================================================
+%  MATH 55 -- Lecture Notes & Reviewer No. 2 (Third Long Examination)
+%  Official Synthesis Review: "8 Vector Calculus: Synthesis and
+%  Problem-Solving Review" + the "Which method should we use?" set.
+%  Build: latexmk -pdf -outdir=build lecture-notes-02.tex
+%  Check: python verify.py   (SymPy check of every numerical answer)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\newcommand{\NotesNumber}{2}
+\newcommand{\NotesKind}{Lecture Notes \& Reviewer No.~2}
+\newcommand{\NotesShortTitle}{Official Synthesis Review}
+\newcommand{\NotesPdfTitle}{MATH 55 Lecture Notes 2 (3rd Long Exam): Official Synthesis and Problem-Solving Review}
+\input{../shared/preamble.tex}
+\usepackage{esint}   % \oiint for flux through a closed surface
+
+% A "method card" used in the Which-method chapters
+\newtcolorbox{methodcard}[1]{%
+  enhanced,breakable,colback=black!3,colframe=black!60,boxrule=0.5pt,
+  sharp corners,left=10pt,right=10pt,top=6pt,bottom=6pt,
+  before upper={\textbf{Method:}\ #1\par\smallskip}}
+\newcommand{\why}{\par\noindent\textbf{Justification.}\ }
+\newcommand{\alts}{\par\smallskip\noindent\textbf{Other valid methods.}\ }
+\newcommand{\setup}{\par\smallskip\noindent\textbf{Set-up.}\ }
+
+\begin{document}
+\pagenumbering{roman}
+
+\makenotestitle{Synthesis and Problem-Solving Review}
+  {Line Integrals, Green's Theorem, Curl and Divergence, Parametric Surfaces, Stokes' Theorem, and the Divergence Theorem}
+  {MATH 55: Elementary Analysis III -- Third Long Examination}
+  {\textbf{About these notes.} These notes follow the \emph{official}
+   review deck from the Mathematics Program, \emph{8 Vector Calculus:
+   Synthesis and Problem-Solving Review}, and the official problem set
+   \emph{Which method should we use?} Every example on the slides is worked
+   again in full, with the steps the slides skip written out, and the few
+   typographical errors on the slides are corrected (Chapter~10). The ten
+   official \emph{Which method} problems get a full method analysis
+   \emph{and} a complete evaluation, and Chapter~9 adds thirteen more drills
+   in the same format so that every topic is covered.\par\medskip
+   \textbf{Scope.} The official deck lists six topics: (I)~Line Integrals,
+   (II)~Green's Theorem, (III)~Curl \& Divergence, (IV)~Parametric
+   Surfaces, (V)~Stokes' Theorem, and (VI)~the Divergence Theorem.
+   \emph{Line integrals and the Fundamental Theorem for Line Integrals are
+   part of this exam.}\par\medskip
+   \textbf{How to use.} Chapter~1 is a one-page map of the whole exam.
+   Chapters~2--7 follow the deck topic by topic. For Chapters~8--9, cover
+   the solution, decide the method yourself, then compare. Every numerical
+   answer is checked by \texttt{verify.py} (SymPy) in the source folder.}
+
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/01-overview}
+\input{sections/02-line-integrals}
+\input{sections/03-greens-theorem}
+\input{sections/04-curl-divergence}
+\input{sections/05-surfaces}
+\input{sections/06-stokes}
+\input{sections/07-divergence}
+\input{sections/08-which-method}
+\input{sections/09-drills}
+\input{sections/10-errata-checklist}
+
+\end{document}
