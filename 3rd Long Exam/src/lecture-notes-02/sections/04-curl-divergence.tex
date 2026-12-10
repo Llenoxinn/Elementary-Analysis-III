@@ -1,0 +1,217 @@
+% =====================================================================
+\section{Curl and Divergence}\label{ch:curldiv}
+% =====================================================================
+
+\begin{definition}
+Let $\vF=\ip{P,Q,R}$ be a vector field on $\R^3$ whose partial derivatives
+exist, and let $\grad=\ip{\pd{}{x},\pd{}{y},\pd{}{z}}$. Then
+\[
+  \curl\vF=\grad\times\vF=
+  \begin{vmatrix}\vi&\vj&\vk\\ \pd{}{x}&\pd{}{y}&\pd{}{z}\\ P&Q&R\end{vmatrix}
+  =\ip{\pd{R}{y}-\pd{Q}{z},\ \pd{P}{z}-\pd{R}{x},\ \pd{Q}{x}-\pd{P}{y}},
+\]
+\[
+  \divg\vF=\grad\cdot\vF=\pd{P}{x}+\pd{Q}{y}+\pd{R}{z}.
+\]
+The curl is a \textbf{vector}; the divergence is a \textbf{scalar}.
+\end{definition}
+
+\begin{warning}
+In the determinant expansion the middle ($\vj$) component carries a minus
+sign: $-\bigl(R_x-P_z\bigr)=P_z-R_x$. Forgetting it is the most common
+curl error.
+\end{warning}
+
+\subsection{What the curl measures: rotation}
+
+Put a tiny paddle wheel in the flow, with its axle along $\vk$ (rotation in
+the $xy$-plane).
+\begin{itemize}
+  \item $\pd{Q}{x}>0$: the upward flow gets stronger as $x$ increases, so the
+        right side of the wheel is pushed up harder: a
+        \emph{counterclockwise} push.
+  \item $\pd{P}{y}>0$: the rightward flow gets stronger as $y$ increases, so
+        the top is pushed right harder: a \emph{clockwise} push.
+\end{itemize}
+The two effects oppose, so the net spin about the $z$-axis is
+$Q_x-P_y$. The same reasoning in the other two coordinate planes gives
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lll}
+\toprule
+Plane of rotation & Axis & Net rotation\\
+\midrule
+$yz$-plane & $x$-axis & $R_y-Q_z$\\
+$zx$-plane & $y$-axis & $P_z-R_x$\\
+$xy$-plane & $z$-axis & $Q_x-P_y$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Combining the three components gives exactly $\curl\vF$. The curl vector
+tells us two things at a point:
+\begin{itemize}
+  \item \textbf{Direction}: the axis of the local rotation, by the right-hand
+        rule (curl the fingers with the flow; the thumb is $\curl\vF$). The curl
+        is \emph{perpendicular} to the plane of rotation; it does not point
+        where the particles move.
+  \item \textbf{Magnitude}: how strong the rotation is (circulation per unit
+        area).
+\end{itemize}
+
+\begin{example}[Reading a curl vector]
+Suppose $\curl\vF=\ip{2,3,6}$ at a point. Its magnitude is
+$\sqrt{4+9+36}=\sqrt{49}=7$, and the axis of rotation is along the unit
+vector $\ip{\frac27,\frac37,\frac67}$. The local rotation is about this
+tilted axis, not about any single coordinate axis. Likewise
+$\ip{2,0,0}$, $\ip{0,2,0}$, $\ip{0,0,2}$ are rotations in the $yz$-, $zx$-
+and $xy$-planes respectively.
+\end{example}
+
+\subsection{What the divergence measures: spreading}
+
+Put a tiny box in the flow. $P_x$ measures the net outflow in the
+$x$-direction (more horizontal flow leaves than enters if $P_x>0$), and
+likewise $Q_y$ and $R_z$. Adding all three gives the net outward flow per
+unit volume, $\divg\vF$.
+\begin{itemize}
+  \item $\divg\vF>0$ at a point: a \emph{source} (fluid spreads out).
+  \item $\divg\vF<0$: a \emph{sink} (fluid converges).
+  \item $\divg\vF=0$ everywhere: \emph{incompressible} (solenoidal).
+\end{itemize}
+
+\subsection{Two key facts}
+
+\begin{theorem}\label{thm:curlcons}
+\begin{enumerate}
+  \item If $\vF$ is conservative ($\vF=\grad f$ with $f$ having continuous
+        second partials), then $\curl\vF=\vzero$.
+  \item If $\vF$ is defined on all of $\R^3$, its components have continuous
+        partial derivatives, and $\curl\vF=\vzero$, then $\vF$ is
+        conservative.
+\end{enumerate}
+\end{theorem}
+
+Also, for $\vG$ with continuous second partials, $\divg(\curl\vG)=0$. So a
+field with nonzero divergence cannot be the curl of anything (Drill~\ref{d:notcurl}).
+
+\subsection{Reading curl and divergence from a picture}
+
+\begin{example}[Official Example 3.1]\label{ex:3-1}
+Each vector field $\vF$ below is drawn in the $xy$-plane and looks the same in
+every horizontal plane ($\vF$ is independent of $z$ and its $z$-component is
+$0$). For each:
+(a) is $\divg\vF$ positive, negative, or zero?
+(b) is $\curl\vF=\vzero$? If not, which way does it point?
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.62]
+  % (i) uniform upward field
+  \begin{scope}
+    \draw[->] (0,0)--(4.6,0) node[right]{$x$};
+    \draw[->] (0,0)--(0,4.6) node[above]{$y$};
+    \foreach \i in {1,2,3,4}{\foreach \j in {0.6,1.6,2.6,3.6}{
+      \draw[->,thick] (\i-0.1,\j)--(\i-0.1,\j+0.7);}}
+    \node at (2.3,-0.7){(i)};
+  \end{scope}
+  % (ii) <1, y>-like field
+  \begin{scope}[xshift=6.2cm]
+    \draw[->] (0,0)--(4.6,0) node[right]{$x$};
+    \draw[->] (0,0)--(0,4.6) node[above]{$y$};
+    \foreach \i in {0.6,1.6,2.6,3.6}{\foreach \j/\k in {0.5/0,1.5/0.3,2.5/0.6,3.5/0.9}{
+      \draw[->,thick] (\i,\j)--(\i+0.7,\j+\k);}}
+    \node at (2.3,-0.7){(ii)};
+  \end{scope}
+  % (iii) shear field <y - c, 0>
+  \begin{scope}[xshift=12.4cm]
+    \draw[->] (0,0)--(4.6,0) node[right]{$x$};
+    \draw[->] (0,0)--(0,4.6) node[above]{$y$};
+    \foreach \i in {0.6,1.6,2.6,3.6}{
+      \draw[->,thick] (\i+0.8,0.7)--(\i,0.7);
+      \draw[->,thick] (\i+0.5,1.6)--(\i+0.1,1.6);
+      \draw[->,thick] (\i+0.1,2.5)--(\i+0.5,2.5);
+      \draw[->,thick] (\i,3.4)--(\i+0.8,3.4);}
+    \node at (2.3,-0.7){(iii)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Sketches of the three fields of Example~\ref{ex:3-1} (redrawn).}
+\end{figure}
+
+\begin{solution}
+Think of $\vF=\ip{P,Q,0}$ with $P,Q$ depending only on $x,y$. Then
+$\divg\vF=P_x+Q_y$ and $\curl\vF=\ip{0,0,Q_x-P_y}$, so the curl can only
+point along $\pm\vk$.
+
+\textbf{(i) Uniform upward arrows.} All arrows are the same, so $\vF$ is
+constant: $P_x=Q_y=0$ and $Q_x=P_y=0$.
+\[
+  \divg\vF=0,\qquad\curl\vF=\vzero .
+\]
+
+\textbf{(ii) Arrows that tilt up and grow as $y$ increases.} The horizontal
+part of each arrow stays the same everywhere ($P$ constant), while the
+vertical part grows with $y$ and does not change along a row ($Q$ increases
+with $y$, independent of $x$). A model is $\vF=\ip{1,\,y}$. So $Q_y>0$ and
+$P_x=0$:
+\[
+  \divg\vF>0 .
+\]
+There is no shear: $Q_x=0$ and $P_y=0$, so $\curl\vF=\vzero$ (a paddle
+wheel moves along without spinning).
+
+\textbf{(iii) Rightward on top, leftward on the bottom.} Arrows are
+horizontal ($Q=0$) and do not change along a row ($P_x=0$), so
+\[
+  \divg\vF=0 .
+\]
+But $P$ increases as $y$ increases (from negative at the bottom to positive at
+the top), so $P_y>0$ and
+\[
+  \curl\vF=\ip{0,0,Q_x-P_y}=\ip{0,0,-P_y},
+\]
+which points in the \textbf{negative $z$-direction} (into the page). A paddle
+wheel turns \emph{clockwise}: its top is pushed right, its bottom left. A
+model is $\vF=\ip{y-c,\,0}$, with $\curl\vF=\ip{0,0,-1}$.
+\finalans{(i) $\divg=0$, $\curl=\vzero$;\quad (ii) $\divg>0$, $\curl=\vzero$;\quad
+(iii) $\divg=0$, $\curl\ne\vzero$, pointing along $-\vk$.}
+\end{solution}
+
+\subsection{Testing for a conservative field}
+
+\begin{example}[Official Example 3.2]\label{ex:3-2}
+Determine whether $\vF=\ip{y^2z^3,\,2xyz^3,\,3xy^2z^2}$ is conservative.
+\end{example}
+\begin{solution}
+\step{1}{Domain.} The components are polynomials, so $\vF$ is defined on
+all of $\R^3$ with continuous partial derivatives. Theorem~\ref{thm:curlcons}(2)
+applies once we know the curl.
+
+\step{2}{Curl, component by component.}
+\begin{align*}
+  R_y-Q_z&=\pd{}{y}(3xy^2z^2)-\pd{}{z}(2xyz^3)=6xyz^2-6xyz^2=0,\\
+  P_z-R_x&=\pd{}{z}(y^2z^3)-\pd{}{x}(3xy^2z^2)=3y^2z^2-3y^2z^2=0,\\
+  Q_x-P_y&=\pd{}{x}(2xyz^3)-\pd{}{y}(y^2z^3)=2yz^3-2yz^3=0.
+\end{align*}
+So $\curl\vF=\ip{0,0,0}=\vzero$.
+\finalans{$\vF$ is conservative.}
+\end{solution}
+
+\begin{remark}[Going further: the potential]
+Integrating $f_x=y^2z^3$ gives $f=xy^2z^3+g(y,z)$; then $f_y=2xyz^3+g_y$
+forces $g_y=0$, and $f_z=3xy^2z^2+g_z$ forces $g_z=0$. So
+$f(x,y,z)=xy^2z^3$, and for example $\int_C\vF\cdot\dr$ from $(0,0,0)$ to
+$(1,1,1)$ along \emph{any} path equals $f(1,1,1)-f(0,0,0)=1$.
+\end{remark}
+
+\subsection{Exam notes for curl and divergence}
+\begin{itemize}
+  \item Write all nine partial derivatives first, then assemble; this avoids
+        sign slips in the $\vj$-component.
+  \item $\curl\vF=\vzero$ on all of $\R^3$ (with continuous partials) means
+        conservative; one nonzero component means not conservative.
+  \item For 2D pictures: divergence asks ``does the arrow length change in
+        its own direction?''; curl asks ``does the arrow change as I move
+        sideways to it?''.
+  \item $\divg(\curl\vG)=0$ always and $\curl(\grad f)=\vzero$ always.
+\end{itemize}
