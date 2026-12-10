@@ -1,0 +1,136 @@
+% =====================================================================
+\section{Stokes' Theorem}\label{ch:stokes}
+% =====================================================================
+
+\begin{theorem}[Stokes' Theorem]\label{thm:stokes}
+Let $S$ be an oriented piecewise-smooth surface bounded by a simple, closed,
+piecewise-smooth boundary curve $C$ with positive orientation. Let $\vF$ be a
+vector field whose components have continuous partial derivatives on an open
+region of $\R^3$ that contains $S$. Then
+\[
+  \oint_C\vF\cdot\dr=\iint_S\curl\vF\cdot\dvS .
+\]
+\end{theorem}
+
+\begin{keybox}{Positive orientation (right-hand rule)}
+Point the thumb of your right hand along the chosen normal $\vn$ of $S$.
+Your fingers curl in the positive direction of $C$. Equivalently: walking
+along $C$ with your head pointing along $\vn$, the surface is on your left.
+\begin{itemize}
+  \item $C$ counterclockwise as viewed from above $\Leftrightarrow$
+        \textbf{upward} normal.
+  \item $C$ clockwise as viewed from above $\Leftrightarrow$
+        \textbf{downward} normal.
+\end{itemize}
+\end{keybox}
+
+\subsection{Green versus Stokes}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\toprule
+\textbf{Green's Theorem} & \textbf{Stokes' Theorem}\\
+\midrule
+$\displaystyle\oint_C P\,\dd x+Q\,\dd y=\iint_D(Q_x-P_y)\dA$ &
+$\displaystyle\oint_C\vF\cdot\dr=\iint_S\curl\vF\cdot\dvS$\\
+simple closed \emph{plane} curve $C$ in $\R^2$ & simple closed \emph{space} curve $C$ in $\R^3$\\
+planar region $D$ bounded by $C$ & oriented surface $S$ bounded by $C$\\
+$\vF=\ip{P,Q}$ & $\vF=\ip{P,Q,R}$\\
+line integral $\to$ double integral & line integral $\to$ surface integral\\
+$C$ positively oriented (CCW) & $C$ positively oriented \emph{relative to} $S$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{strategy}{Recipe for $\oint_C\vF\cdot\dr$ with Stokes}
+\begin{enumerate}
+  \item Pick the simplest surface $S$ whose boundary is $C$ (usually the flat
+        piece of the plane inside the curve).
+  \item Choose the normal of $S$ that matches the direction of $C$ (right-hand
+        rule).
+  \item Compute $\curl\vF$.
+  \item Parametrize $S$, compute $\vr_u\times\vr_v$, flip it if it points the
+        wrong way, and integrate $\curl\vF\cdot(\vr_u\times\vr_v)$ over $D$.
+\end{enumerate}
+\end{strategy}
+
+\begin{example}[Official Example 5.1]\label{ex:5-1}
+Evaluate $\displaystyle\oint_C\vF\cdot\dr$, where
+$\vF(x,y,z)=\ip{2y,\,xz,\,x+y}$ and $C$ is the curve of intersection of the
+plane $z=y+2$ and the cylinder $x^2+y^2=1$, oriented \textbf{clockwise} as
+viewed from above.
+\end{example}
+\begin{solution}
+\step{1}{Conditions.}
+Let $S$ be the part of the plane $z=y+2$ inside the cylinder. $S$ is a smooth,
+orientable surface (a tilted elliptical disk) whose boundary is the simple,
+closed, smooth curve $C$, and $\vF$ has polynomial components, so its partials
+are continuous on $\R^3$. Stokes applies once the orientations agree.
+
+\step{2}{Orientation.}
+$C$ is clockwise from above, so by the right-hand rule $S$ must have the
+\textbf{downward} normal.
+
+\step{3}{Curl.}
+With $P=2y$, $Q=xz$, $R=x+y$:
+\[
+  \curl\vF=\ip{R_y-Q_z,\ P_z-R_x,\ Q_x-P_y}=\ip{1-x,\ 0-1,\ z-2}=\ip{1-x,\,-1,\,z-2}.
+\]
+
+\step{4}{Parametrize $S$ and fix the normal.}
+$\vr(x,y)=\ip{x,\,y,\,y+2}$ over $D=\{(x,y):x^2+y^2\le1\}$.
+$\vr_x=\ip{1,0,0}$, $\vr_y=\ip{0,1,1}$, so
+\[
+  \vr_x\times\vr_y=\begin{vmatrix}\vi&\vj&\vk\\1&0&0\\0&1&1\end{vmatrix}=\ip{0,-1,1}.
+\]
+Its $z$-component is positive (upward), the \emph{wrong} way, so use
+$\vr_y\times\vr_x=\ip{0,1,-1}$.
+
+\step{5}{Dot product on $S$.}
+\[
+  \curl\vF\cdot\ip{0,1,-1}=-1-(z-2)=1-z=1-(y+2)=-y-1,
+\]
+using $z=y+2$ on $S$.
+
+\step{6}{Integrate in polar coordinates.}
+\begin{align*}
+  \oint_C\vF\cdot\dr&=\iint_D(-y-1)\dA=-\int_0^{2\pi}\!\!\int_0^1(r\sin\theta+1)\,r\,\dd r\,\dd\theta\\
+  &=-\int_0^{2\pi}\Bigl(\tfrac13\sin\theta+\tfrac12\Bigr)\dd\theta=-\bigl(0+\pi\bigr)=-\pi .
+\end{align*}
+(Or: $\iint_D y\dA=0$ by symmetry and $\iint_D 1\dA=\pi$.)
+\finalans{$-\pi$.}
+\end{solution}
+
+\begin{altmethod}
+Direct line integral. Clockwise from above:
+$\vr(t)=\ip{\cos t,\,-\sin t,\,2-\sin t}$, $0\le t\le2\pi$, so
+$\vr'(t)=\ip{-\sin t,\,-\cos t,\,-\cos t}$ and
+\[
+  \vF\cdot\vr'=2\sin^2t-2\cos^2t+\sin t\cos^2t-\cos^2t+\sin t\cos t .
+\]
+Over $[0,2\pi]$: $2\pi-2\pi+0-\pi+0=-\pi$. Same answer, more trigonometry.
+\end{altmethod}
+
+\subsection{Stokes in reverse and surface independence}
+
+If you are asked for $\iint_S\curl\vF\cdot\dvS$, Stokes says the answer
+depends only on the boundary $C$ (with matching orientation). So you may
+\begin{enumerate}
+  \item walk the boundary: compute $\oint_C\vF\cdot\dr$ directly; or
+  \item swap $S$ for any simpler surface $S'$ with the same boundary and the
+        same orientation (for a hemisphere, the flat disk underneath).
+\end{enumerate}
+See Problem~4 of the official set (Section~\ref{sec:wm4}) and
+Drill~\ref{d:cap}.
+
+\subsection{Exam notes for Stokes' Theorem}
+\begin{itemize}
+  \item State the orientation pairing explicitly (``clockwise from above,
+        so downward normal'').
+  \item On the plane $z=g(x,y)$, \emph{substitute} $z=g(x,y)$ in the
+        integrand before integrating over $D$.
+  \item If $\curl\vF\cdot\vn$ is constant, the answer is that constant times
+        the area of $D$ (or of $S$, if using the unit normal).
+  \item Conservative field ($\curl\vF=\vzero$): every closed-curve integral is
+        $0$.
+\end{itemize}

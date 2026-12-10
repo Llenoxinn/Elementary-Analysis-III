@@ -10,9 +10,16 @@ Source material (see `Group Reporting Slides/`):
 | D | Stokes' Theorem | `Lecture Notes 01.pdf` (No. 1) | source in `src/lecture-notes-01/` |
 | E | The Divergence Theorem | `Lecture Notes 01.pdf` (No. 1) | source in `src/lecture-notes-01/` |
 
-**Scope note:** Built from the five student group reporting slide decks
-(`Group Reporting Slides/A–E`) while awaiting the professor's official
-lecture slides.
+**Scope (official):** the program's review deck `Official Review/M55 - 8 Practice Problems.pdf`
+lists six topics: Line Integrals (incl. FTLI), Green's Theorem, Curl & Divergence,
+Parametric Surfaces, Stokes' Theorem, Divergence Theorem.
+
+**Start with `Lecture Notes 02.pdf`** (official review): every official example re-solved
+step by step, the 10 official *Which method should we use?* problems (method + set-up +
+full evaluation), 13 extra drills, and a list of slide typos. Answers checked by
+`src/lecture-notes-02/verify.py` (SymPy, 62 checks).
+
+`Lecture Notes 01.pdf` is the longer deep-dive built earlier from the student group slides.
 
 What `Lecture Notes 01.pdf` contains:
 
@@ -32,6 +39,7 @@ src/
 ├── shared/
 │   ├── preamble.tex          # common look (matches 2nd Long Exam reviewers)
 │   └── m55plot.py            # common matplotlib style for figures
+├── lecture-notes-02/          # official review (verify.py = SymPy answer checks)
 └── lecture-notes-01/
     ├── lecture-notes-01.tex  # main file: \input's the sections in order
     ├── sections/             # one .tex file per chapter

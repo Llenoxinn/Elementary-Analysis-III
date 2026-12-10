@@ -1,0 +1,55 @@
+% =====================================================================
+\section{Errata, Common Mistakes, and Checklist}\label{ch:errata}
+% =====================================================================
+
+\subsection{Corrections to the official materials}
+All official \emph{answers} are correct; these are typos (checked by
+\texttt{verify.py}).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+\textbf{Where} & \textbf{Printed} & \textbf{Should read}\\
+\midrule
+Ex.~1.2, $C_2$ & integrand $-5t^2-t^2$ & $-5t-t^2$ (value $-\frac{17}{6}$ is right)\\
+Ex.~2.2 & ``both curves oriented clockwise'' & counterclockwise\\
+Divergence ex. & $0\le x\le1$ & $-1\le x\le2$; only then is the answer $\frac{9\pi}{2}$\\
+Divergence ex. & $3(r^2\sin^2\theta+r^2\cos\theta)$ & $3(r^2\cos^2\theta+r^2\sin^2\theta)=3r^2$\\
+Section VI & ``Example 5.1'', ``Example 4.2'' under ``Parametric Surfaces'' & Divergence Theorem Examples~\ref{ex:div-1} and~\ref{ex:div-2}\\
+Which method, P8 & raw red \texttt{\textbackslash oiint} & $\oiint_S\ip{x^2,y^2,z^2}\cdot\dvS$ (web renderer lacks the symbol)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Common mistakes}
+\begin{enumerate}
+  \item Missing $\norm{\vr'(t)}$ in $\int_C f\ds$, or adding it to $\int_C\vF\cdot\dr$.
+  \item Green on a clockwise curve without the minus sign.
+  \item Green (or ``curl $=\vzero$ so $0$'') with a singularity inside (Drill~\ref{d:vortex}).
+  \item Losing the minus sign in the $\vj$-component of the curl.
+  \item Not checking which way $\vr_u\times\vr_v$ points (Example~\ref{ex:5-1}).
+  \item Not substituting the surface equation into the integrand.
+  \item Divergence Theorem on an open surface (Problem~5).
+  \item Forgetting $r$ or $\rho^2\sin\phi$.
+  \item Using a theorem on a scalar integral ($\int f\ds$, $\iint f\dS$, area).
+  \item Wrong cylinder axis: $y^2+z^2=9$ runs along the $x$-axis.
+\end{enumerate}
+
+\subsection{Exam-day checklist}
+\begin{strategy}{Write these four lines for every problem}
+\begin{enumerate}
+  \item \textbf{Type:} scalar or vector; line, surface or volume; open or closed.
+  \item \textbf{Method} and why.
+  \item \textbf{Conditions:} closed, simple, smooth inside, orientation (or sign flip).
+  \item \textbf{Set-up:} integrand, Jacobian, limits.
+\end{enumerate}
+\end{strategy}
+
+\begin{keybox}{Fast facts}
+Constant integrand $k$: Green $=k\,A(D)$, Divergence $=k\,\mathrm{Vol}(E)$.
+$A=\frac12\oint(x\,\dd y-y\,\dd x)$; ellipse $\pi ab$; ball $\frac43\pi a^3$;
+cylinder wall $2\pi Rh$.
+$\int_0^{2\pi}\sin^2=\int_0^{2\pi}\cos^2=\pi$, $\int_0^{2\pi}\sin\cos=0$,
+$\int_0^\pi\sin\phi=2$. Odd integrand on a symmetric region gives $0$.
+\end{keybox}

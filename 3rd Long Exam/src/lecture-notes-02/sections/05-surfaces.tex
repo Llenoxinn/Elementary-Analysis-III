@@ -1,0 +1,229 @@
+% =====================================================================
+\section{Parametric Surfaces and Surface Integrals}\label{ch:surf}
+% =====================================================================
+
+\subsection{Parametric surfaces}
+
+A space curve uses one parameter $t$; a surface uses two. Let
+\[
+  \vr(u,v)=\ip{x(u,v),\,y(u,v),\,z(u,v)},\qquad (u,v)\in D,
+\]
+where $D$ is a region of the $uv$-plane. The equations $x=x(u,v)$,
+$y=y(u,v)$, $z=z(u,v)$ are the \emph{parametric equations} of the surface $S$.
+
+\begin{keybox}{Standard parametrizations}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Graph $z=g(x,y)$ & $\vr(x,y)=\ip{x,y,g(x,y)}$,\quad $\vr_x\times\vr_y=\ip{-g_x,-g_y,1}$ (upward)\\
+Graph $x=g(y,z)$ & $\vr(y,z)=\ip{g(y,z),y,z}$,\quad $\norm{\vr_y\times\vr_z}=\sqrt{1+g_y^2+g_z^2}$\\
+Cylinder $x^2+y^2=a^2$ & $\vr(u,v)=\ip{a\cos u,a\sin u,v}$,\quad $\norm{\vr_u\times\vr_v}=a$\\
+Sphere $\rho=a$ & $\vr(\phi,\theta)=\ip{a\sin\phi\cos\theta,a\sin\phi\sin\theta,a\cos\phi}$,\quad
+                   $\norm{\vr_\phi\times\vr_\theta}=a^2\sin\phi$ (outward)\\
+Plane through $P_0$ & $\vr(u,v)=P_0+u\,\vv_1+v\,\vv_2$,\quad $\norm{\vr_u\times\vr_v}=\norm{\vv_1\times\vv_2}$\\
+\end{tabularx}
+\end{keybox}
+
+\subsection{Surface area}
+
+\begin{theorem}[Surface area]
+If a smooth surface $S$ is given by $\vr(u,v)$, $(u,v)\in D$, and is covered
+just once, then
+\[
+  A(S)=\iint_D\norm{\vr_u\times\vr_v}\dA,\qquad
+  \vr_u=\pd{\vr}{u},\ \vr_v=\pd{\vr}{v}.
+\]
+\textbf{Special case:} for $z=f(x,y)$ over $D$ in the $xy$-plane,
+\[
+  A(S)=\iint_D\sqrt{1+z_x^2+z_y^2}\dA .
+\]
+\end{theorem}
+
+\begin{example}[Official Example 4.1]\label{ex:4-1}
+Find the area of the part of the plane $3x+2y+z=6$ that lies in the first
+octant.
+\end{example}
+\begin{solution}
+\step{1}{Write $S$ as a graph.} $z=6-3x-2y$, so $z_x=-3$, $z_y=-2$ and
+$\sqrt{1+z_x^2+z_y^2}=\sqrt{1+9+4}=\sqrt{14}$.
+
+\step{2}{Find $D$.} In the first octant $x,y,z\ge0$. Setting $z=0$ gives
+the trace $3x+2y=6$, so $D$ is the triangle bounded by $x=0$, $y=0$ and
+$3x+2y=6$, with vertices $(0,0)$, $(2,0)$, $(0,3)$:
+\[
+  D=\Bigl\{(x,y):0\le x\le2,\ 0\le y\le\frac{6-3x}{2}\Bigr\}.
+\]
+
+\step{3}{Integrate.}
+\[
+  A(S)=\int_0^2\!\!\int_0^{(6-3x)/2}\sqrt{14}\,\dd y\,\dd x
+  =\sqrt{14}\int_0^2\frac{6-3x}{2}\,\dd x
+  =\sqrt{14}\Bigl[3x-\tfrac34x^2\Bigr]_0^2=\sqrt{14}\,(6-3)=3\sqrt{14}.
+\]
+\textbf{Shortcut:} the integrand is constant, so
+$A(S)=\sqrt{14}\cdot A(D)=\sqrt{14}\cdot\frac12(2)(3)=3\sqrt{14}$.
+\finalans{$3\sqrt{14}$.}
+\end{solution}
+
+\begin{example}[Official Example 4.2]\label{ex:4-2}
+Derive the lateral surface area of a right circular cylinder of radius $R$
+and height $h$: $A(S)=2\pi Rh$.
+\end{example}
+\begin{solution}
+\step{1}{Parametrize.} Put the base on $z=0$ centred at the origin and the
+top on $z=h$. Every horizontal cross-section is a circle of radius $R$, so
+with $u$ the angle and $v$ the height,
+\[
+  \vr(u,v)=\ip{R\cos u,\ R\sin u,\ v},\qquad
+  D=\{(u,v):0\le u\le2\pi,\ 0\le v\le h\}.
+\]
+
+\step{2}{Cross product.}
+$\vr_u=\ip{-R\sin u,\,R\cos u,\,0}$ and $\vr_v=\ip{0,0,1}$, so
+\[
+  \vr_u\times\vr_v=
+  \begin{vmatrix}\vi&\vj&\vk\\-R\sin u&R\cos u&0\\0&0&1\end{vmatrix}
+  =\ip{R\cos u,\,R\sin u,\,0},\qquad \norm{\vr_u\times\vr_v}=R .
+\]
+
+\step{3}{Integrate.}
+$A(S)=\int_0^h\!\int_0^{2\pi}R\,\dd u\,\dd v=R\cdot2\pi\cdot h=2\pi Rh$.
+\finalans{$2\pi Rh$.}
+\end{solution}
+
+\subsection{Scalar surface integrals}
+
+An ordinary integral runs over an interval, a double integral over a flat
+region $D$, and a surface integral over a (possibly curved) surface $S$.
+Surface \emph{area} measures how much surface there is; a scalar surface
+integral measures how much of a quantity $f$ is spread over it.
+
+\begin{definition}[Surface integral of a scalar field]
+If $S$ is given by $\vr(u,v)$, $(u,v)\in D$, and $f$ is continuous on $S$,
+\[
+  \iint_S f(x,y,z)\dS=\iint_D f(\vr(u,v))\,\norm{\vr_u\times\vr_v}\dA,
+  \qquad \dS=\norm{\vr_u\times\vr_v}\dA .
+\]
+For a graph $z=g(x,y)$:
+$\displaystyle\iint_S f\dS=\iint_D f\bigl(x,y,g(x,y)\bigr)\sqrt{1+z_x^2+z_y^2}\dA$.
+\end{definition}
+
+\begin{example}[Official Example 4.3]\label{ex:4-3}
+Evaluate $\displaystyle\iint_S xz\dS$, where $S$ is the boundary of the region
+enclosed by the cylinder $y^2+z^2=9$ and the planes $x=0$ and $x+y=5$.
+\end{example}
+\begin{solution}
+The cylinder's axis is the $x$-axis. The closed surface $S$ has three parts:
+\[
+  S_1:\ x=0,\ y^2+z^2\le9;\qquad
+  S_2:\ y^2+z^2=9,\ 0\le x\le5-y;\qquad
+  S_3:\ x=5-y,\ y^2+z^2\le9 .
+\]
+By additivity, $\iint_S=\iint_{S_1}+\iint_{S_2}+\iint_{S_3}$.
+
+\step{1}{$S_1$ (the disk on $x=0$).} $x=0$ on all of $S_1$, so the
+integrand is $0$: $\iint_{S_1}xz\dS=0$.
+
+\step{2}{$S_2$ (the cylinder wall).} Use $x=u$ and the angle $v$ around
+the $x$-axis:
+\[
+  \vr(u,v)=\ip{u,\,3\cos v,\,3\sin v},\qquad 0\le v\le2\pi,\ 0\le u\le5-3\cos v .
+\]
+$\vr_u=\ip{1,0,0}$, $\vr_v=\ip{0,-3\sin v,3\cos v}$, so
+$\vr_u\times\vr_v=\ip{0,-3\cos v,-3\sin v}$ and $\norm{\vr_u\times\vr_v}=3$.
+With $xz=u\cdot3\sin v$:
+\[
+  \iint_{S_2}xz\dS=\int_0^{2\pi}\!\!\int_0^{5-3\cos v}(3u\sin v)(3)\,\dd u\,\dd v
+  =9\int_0^{2\pi}\sin v\cdot\frac{(5-3\cos v)^2}{2}\,\dd v .
+\]
+Substitute $w=5-3\cos v$, $\dd w=3\sin v\,\dd v$: when $v=0$, $w=2$ and when
+$v=2\pi$, $w=2$. The limits are equal, so the integral is $0$.
+
+\step{3}{$S_3$ (the slanted plane).} Write $x=5-y=g(y,z)$ over the disk
+$D=\{(y,z):y^2+z^2\le9\}$ in the $yz$-plane. Then $g_y=-1$, $g_z=0$ and
+$\dS=\sqrt{1+1+0}\dA=\sqrt2\dA$:
+\[
+  \iint_{S_3}xz\dS=\sqrt2\iint_D(5-y)z\dA=\sqrt2\iint_D(5z-yz)\dA .
+\]
+In polar coordinates $y=r\cos\theta$, $z=r\sin\theta$, $0\le r\le3$,
+$0\le\theta\le2\pi$:
+\begin{align*}
+  \sqrt2\int_0^{2\pi}\!\!\int_0^3\bigl(5r^2\sin\theta-r^3\sin\theta\cos\theta\bigr)\dd r\,\dd\theta
+  &=\sqrt2\Bigl[45\int_0^{2\pi}\sin\theta\,\dd\theta-\frac{81}{4}\int_0^{2\pi}\sin\theta\cos\theta\,\dd\theta\Bigr]\\
+  &=0,
+\end{align*}
+since both $\theta$-integrals over a full period are $0$.
+
+\step{4}{Combine.} $\iint_S xz\dS=0+0+0=0$.
+\finalans{$0$.}
+\end{solution}
+
+\begin{remark}[Symmetry check]
+The solid is symmetric under $z\mapsto-z$ and the integrand $xz$ is odd in
+$z$, so the total had to be $0$. Spotting this first saves the whole
+computation, but on an exam show at least the symmetry argument.
+\end{remark}
+
+\subsection{Flux (surface integrals of vector fields)}
+
+\begin{definition}[Flux integral]
+If $\vF$ is continuous on an oriented surface $S$ with unit normal $\vn$,
+\[
+  \iint_S\vF\cdot\dvS=\iint_S\vF\cdot\vn\dS .
+\]
+For $\vr(u,v)$ with $\vn=\dfrac{\vr_u\times\vr_v}{\norm{\vr_u\times\vr_v}}$
+(when this agrees with the given orientation),
+\[
+  \iint_S\vF\cdot\dvS
+  =\iint_D\vF(\vr(u,v))\cdot\frac{\vr_u\times\vr_v}{\norm{\vr_u\times\vr_v}}\,\norm{\vr_u\times\vr_v}\dA
+  =\iint_D\vF(\vr(u,v))\cdot(\vr_u\times\vr_v)\dA .
+\]
+If $\vr_u\times\vr_v$ points the wrong way, use $\vr_v\times\vr_u$ (or put a
+minus sign in front).
+\end{definition}
+
+\begin{example}[Official Example 4.4]\label{ex:4-4}
+Evaluate $\displaystyle\iint_S\vF\cdot\dvS$ for $\vF=\ip{xy,\,yz,\,zx}$, where
+$S$ is the part of the paraboloid $z=4-x^2-y^2$ above the square
+$0\le x\le1$, $0\le y\le1$, with upward orientation.
+\end{example}
+\begin{solution}
+\step{1}{Parametrize.} $\vr(x,y)=\ip{x,\,y,\,4-x^2-y^2}$ over
+$D=[0,1]\times[0,1]$. On $S$,
+$\vF=\ip{xy,\ y(4-x^2-y^2),\ x(4-x^2-y^2)}$.
+
+\step{2}{Normal and orientation.}
+$\vr_x=\ip{1,0,-2x}$, $\vr_y=\ip{0,1,-2y}$, so
+\[
+  \vr_x\times\vr_y=\begin{vmatrix}\vi&\vj&\vk\\1&0&-2x\\0&1&-2y\end{vmatrix}
+  =\ip{2x,\,2y,\,1}.
+\]
+Its $z$-component is $+1>0$, so it points up, as required.
+
+\step{3}{Dot product.}
+\begin{align*}
+  \vF\cdot(\vr_x\times\vr_y)
+  &=2x^2y+2y^2(4-x^2-y^2)+x(4-x^2-y^2)\\
+  &=2x^2y+8y^2-2x^2y^2-2y^4+4x-x^3-xy^2 .
+\end{align*}
+
+\step{4}{Integrate term by term over the unit square.}
+Using $\int_0^1x^n\,\dd x=\frac1{n+1}$ in each variable:
+\[
+  \tfrac13+\tfrac83-\tfrac29-\tfrac25+2-\tfrac14-\tfrac16
+  =5-\Bigl(\tfrac{40+72+45+30}{180}\Bigr)=5-\tfrac{187}{180}=\tfrac{713}{180}.
+\]
+\finalans{$\dfrac{713}{180}$.}
+\end{solution}
+
+\subsection{Exam notes for surfaces}
+\begin{itemize}
+  \item Scalar integrals ($A(S)$, $\iint f\dS$) use the \emph{length}
+        $\norm{\vr_u\times\vr_v}$; flux uses the \emph{vector}
+        $\vr_u\times\vr_v$, with its direction checked.
+  \item For a graph $z=g(x,y)$ the upward normal is $\ip{-g_x,-g_y,1}$
+        (here $\ip{2x,2y,1}$ because $g_x=-2x$).
+  \item When a piece of a closed surface lies in a plane $x=0$ (or $y=0$,
+        $z=0$) and the integrand contains that variable, it contributes $0$.
+  \item Project onto the coordinate plane where the surface is a graph:
+        $x=5-y$ projects onto the $yz$-plane.
+\end{itemize}

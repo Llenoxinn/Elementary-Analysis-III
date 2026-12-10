@@ -1,0 +1,114 @@
+% =====================================================================
+\section{The Exam on One Page}\label{ch:overview}
+% =====================================================================
+
+The official review deck is organized into six topics. They are not six
+separate tricks: each theorem turns an integral over a \emph{boundary} into
+an integral over the \emph{inside}, and each one generalizes the
+Fundamental Theorem of Calculus.
+
+\subsection{The six topics and their core formulas}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Topic} & \textbf{Core formula} \\
+\midrule
+I. Scalar line integral &
+  $\displaystyle\int_C f\ds=\int_a^b f(\vr(t))\,\norm{\vr'(t)}\,\dd t$ \\
+I. Vector line integral &
+  $\displaystyle\int_C\vF\cdot\dr=\int_a^b \vF(\vr(t))\cdot\vr'(t)\,\dd t=\int_C P\,\dd x+Q\,\dd y\,(+R\,\dd z)$ \\
+I. FTLI &
+  $\displaystyle\int_C\grad f\cdot\dr=f(\vr(b))-f(\vr(a))$ \\
+II. Green &
+  $\displaystyle\oint_C P\,\dd x+Q\,\dd y=\iint_D (Q_x-P_y)\dA$ \\
+III. Curl, divergence &
+  $\curl\vF=\grad\times\vF=\ip{R_y-Q_z,\;P_z-R_x,\;Q_x-P_y}$, \quad
+  $\divg\vF=\grad\cdot\vF=P_x+Q_y+R_z$ \\
+IV. Surface area &
+  $\displaystyle A(S)=\iint_D\norm{\vr_u\times\vr_v}\dA$
+  \quad(graph: $\sqrt{1+z_x^2+z_y^2}$) \\
+IV. Scalar surface integral &
+  $\displaystyle\iint_S f\dS=\iint_D f(\vr(u,v))\,\norm{\vr_u\times\vr_v}\dA$ \\
+IV. Flux integral &
+  $\displaystyle\iint_S\vF\cdot\dvS=\iint_D\vF(\vr(u,v))\cdot(\vr_u\times\vr_v)\dA$ \\
+V. Stokes &
+  $\displaystyle\oint_C\vF\cdot\dr=\iint_S\curl\vF\cdot\dvS$ \\
+VI. Divergence &
+  $\displaystyle\oiint_S\vF\cdot\dvS=\iiint_E\divg\vF\dV$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Notation: $\oint_C$ marks a \emph{closed} curve and $\oiint_S$ a
+\emph{closed} surface. The slides often write plain $\int_C$ and $\iint_S$
+even when the curve or surface is closed; the meaning is the same.
+
+\subsection{The decision map}
+
+The official problem set asks one question for every integral: \emph{which
+method should we use?} Read the integral first, then the region.
+
+\begin{strategy}{Step 1 -- What kind of integral is it?}
+\begin{enumerate}[label=(\alph*)]
+  \item $\int_C f\ds$ (scalar, arc length): parametrize and use
+        $\ds=\norm{\vr'(t)}\,\dd t$. \textbf{No theorem applies.}
+  \item $\int_C\vF\cdot\dr$ on an \textbf{open} curve: test whether $\vF$ is
+        conservative. If yes, use the FTLI; if no, parametrize.
+  \item $\oint_C\vF\cdot\dr$ on a \textbf{closed plane} curve: Green's Theorem
+        (check orientation and singularities).
+  \item $\oint_C\vF\cdot\dr$ on a \textbf{closed space} curve: Stokes' Theorem
+        with the simplest surface the curve bounds (often a flat disk).
+  \item $\iint_S f\dS$ (scalar) or $A(S)$: parametrize the surface.
+        \textbf{No theorem applies.}
+  \item $\iint_S\vF\cdot\dvS$ through a \textbf{closed} surface: Divergence
+        Theorem.
+  \item $\iint_S\curl\vF\cdot\dvS$: Stokes' Theorem backwards (walk the
+        boundary) or swap $S$ for a flatter surface with the same boundary.
+  \item $\iint_S\vF\cdot\dvS$ through an \textbf{open} surface with
+        $\vF$ not given as a curl: direct flux, or cap the surface and use
+        the Divergence Theorem if the caps are easy.
+\end{enumerate}
+\end{strategy}
+
+\begin{strategy}{Step 2 -- Check the conditions before using any theorem}
+\begin{itemize}
+  \item \textbf{Smoothness:} components of $\vF$ have continuous first partial
+        derivatives on an open region containing the curve/surface/solid
+        \emph{and its inside}. Look for division by zero (for example
+        $\frac{1}{x^2+y^2}$ at the origin).
+  \item \textbf{Closedness:} Green and Divergence need a closed boundary;
+        Stokes needs $C$ to be exactly the boundary of $S$.
+  \item \textbf{Orientation:} Green needs counterclockwise (region on the
+        left); Stokes needs the right-hand rule between $C$ and the normal of
+        $S$; Divergence needs the \emph{outward} normal. If the given
+        orientation is the opposite one, put a minus sign in front.
+\end{itemize}
+\end{strategy}
+
+\begin{keybox}{The three \emph{scalar} integrals never use a theorem}
+$\int_C f\ds$, $\iint_S f\dS$ and $A(S)=\iint_S 1\dS$ have no vector field
+in them, so FTLI, Green, Stokes and Divergence do not apply. Parametrize
+and compute. This is tested directly in Problems~6, 9 and~10 of the official
+set (Chapter~\ref{ch:which}).
+\end{keybox}
+
+\subsection{How the theorems relate}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule
+\textbf{Theorem} & \textbf{Boundary side} & \textbf{Inside side} & \textbf{Required orientation} \\
+\midrule
+FTLI & $f$ at 2 endpoints & $\int_C\grad f\cdot\dr$ & from $\vr(a)$ to $\vr(b)$ \\
+Green & $\oint_C$ around plane $D$ & $\iint_D(Q_x-P_y)\dA$ & counterclockwise \\
+Stokes & $\oint_C$ around surface $S$ & $\iint_S\curl\vF\cdot\dvS$ & right-hand rule \\
+Divergence & $\oiint_S$ around solid $E$ & $\iiint_E\divg\vF\dV$ & outward \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Green's Theorem is Stokes' Theorem for a flat surface in the $xy$-plane with
+upward normal $\vk$: then $\curl\vF\cdot\vk=Q_x-P_y$ and $\dvS=\vk\dA$.

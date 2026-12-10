@@ -1,0 +1,286 @@
+% =====================================================================
+\section{Line Integrals}\label{ch:line}
+% =====================================================================
+
+An ordinary integral $\int_a^b f(x)\,\dd x$ adds up $f$ along an interval of
+the $x$-axis. A \emph{line integral} adds up $f$ along a curve $C$, using the
+arc-length element $\ds$ instead of $\dd x$. Geometrically, if $f\ge 0$,
+$\int_C f(x,y)\ds$ is the area of a ``curtain'' standing on $C$ with height
+$f(x,y)$.
+
+\subsection{Scalar line integrals}
+
+\begin{definition}[Scalar line integral]
+If $C$ is a smooth curve with parametrization $\vr(t)$, $a\le t\le b$, and
+$f$ is continuous on $C$, then
+\begin{align*}
+  \int_C f(x,y)\ds &= \int_a^b f\bigl(x(t),y(t)\bigr)\sqrt{[x'(t)]^2+[y'(t)]^2}\,\dd t
+  &&\text{(plane curve)},\\
+  \int_C f(x,y,z)\ds &= \int_a^b f\bigl(x(t),y(t),z(t)\bigr)\sqrt{[x'(t)]^2+[y'(t)]^2+[z'(t)]^2}\,\dd t
+  &&\text{(space curve)}.
+\end{align*}
+In both cases $\ds=\norm{\vr'(t)}\,\dd t$.
+\end{definition}
+
+\begin{strategy}{Recipe for $\int_C f\ds$}
+\begin{enumerate}
+  \item Parametrize $C$ with $a\le t\le b$ (direction does not matter for
+        $\ds$ integrals).
+  \item Compute $\vr'(t)$ and the speed $\norm{\vr'(t)}$.
+  \item Substitute $x(t),y(t)(,z(t))$ into $f$, multiply by the speed, and
+        integrate from $a$ to $b$ (always with $a<b$).
+\end{enumerate}
+\end{strategy}
+
+\begin{example}[Official Example 1.1]\label{ex:1-1}
+Evaluate $\displaystyle\int_C xy^4\ds$, where $C$ is the right half of the
+circle $x^2+y^2=16$.
+\end{example}
+\begin{solution}
+\step{1}{Parametrize.}
+The right half of the circle of radius $4$ is swept from the bottom point
+$(0,-4)$ to the top point $(0,4)$ through $(4,0)$:
+\[
+  x=4\cos t,\qquad y=4\sin t,\qquad -\tfrac{\pi}{2}\le t\le\tfrac{\pi}{2}.
+\]
+On this interval $\cos t\ge 0$, so $x\ge 0$: we really get the right half.
+
+\step{2}{Speed.}
+$x'(t)=-4\sin t$ and $y'(t)=4\cos t$, so
+\[
+  \ds=\sqrt{16\sin^2 t+16\cos^2 t}\,\dd t=\sqrt{16}\,\dd t=4\,\dd t .
+\]
+
+\step{3}{Substitute and integrate.}
+\begin{align*}
+  \int_C xy^4\ds&=\int_{-\pi/2}^{\pi/2}(4\cos t)(4\sin t)^4(4\,\dd t)\\
+  &=4096\int_{-\pi/2}^{\pi/2}\sin^4 t\cos t\,\dd t
+   \qquad(4\cdot 256\cdot 4=4096).
+\end{align*}
+Let $w=\sin t$, $\dd w=\cos t\,\dd t$; the limits become $w=-1$ to $w=1$:
+\[
+  4096\int_{-1}^{1}w^4\,\dd w=4096\left[\frac{w^5}{5}\right]_{-1}^{1}
+  =4096\cdot\frac{2}{5}=\frac{8192}{5}.
+\]
+\finalans{$\dfrac{8192}{5}$.}
+\end{solution}
+
+\begin{remark}
+The answer is positive because $x\ge 0$ and $y^4\ge 0$ on the right half.
+On the \emph{left} half the same integrand gives $-\frac{8192}{5}$, and on
+the full circle it gives $0$. Quick sign checks like this catch wrong
+parameter intervals.
+\end{remark}
+
+\subsection{Vector line integrals}
+
+\begin{definition}[Vector line integral (work)]
+If $\vF$ is continuous on a smooth curve $C$ given by $\vr(t)$, $a\le t\le b$,
+\[
+  \int_C\vF\cdot\dr=\int_a^b\vF(\vr(t))\cdot\vr'(t)\,\dd t .
+\]
+Writing $\vF=\ip{P,Q}$ and $\dr=\ip{\dd x,\dd y}$ gives the differential form
+$\int_C P\,\dd x+Q\,\dd y$ (and $+R\,\dd z$ in space).
+\end{definition}
+
+\begin{warning}
+Unlike $\int_C f\ds$, a vector line integral \emph{depends on direction}:
+reversing $C$ changes the sign, $\int_{-C}\vF\cdot\dr=-\int_C\vF\cdot\dr$.
+For a curve made of pieces, $C=C_1\cup C_2\cup\cdots$, add the integrals
+over the pieces, each traced in the direction of $C$.
+\end{warning}
+
+\begin{strategy}{Parametrizing a segment from $P_0$ to $P_1$}
+$\vr(t)=(1-t)P_0+tP_1=P_0+t(P_1-P_0)$, $0\le t\le 1$. This always runs in
+the correct direction and needs no thought about slopes.
+\end{strategy}
+
+\begin{example}[Official Example 1.2]\label{ex:1-2}
+Evaluate $\displaystyle\int_C\vF\cdot\dr$, where $\vF(x,y)=\ip{x+2y,\,x^2}$ and
+$C$ consists of the line segments from $(0,0)$ to $(2,1)$, from $(2,1)$ to
+$(3,0)$, and from $(3,0)$ to $(0,0)$.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.6,>=Stealth]
+  \fill[black!8] (0,0)--(2,1)--(3,0)--cycle;
+  \draw[->] (-0.3,0)--(3.5,0) node[right]{$x$};
+  \draw[->] (0,-0.3)--(0,1.5) node[above]{$y$};
+  \draw[very thick,->] (0,0)--(1.1,0.55);
+  \draw[very thick] (1.1,0.55)--(2,1);
+  \draw[very thick,->] (2,1)--(2.55,0.45);
+  \draw[very thick] (2.55,0.45)--(3,0);
+  \draw[very thick,->] (3,0)--(1.4,0);
+  \draw[very thick] (1.4,0)--(0,0);
+  \node[above left] at (1,0.5){$C_1$};
+  \node[above right] at (2.5,0.5){$C_2$};
+  \node[below] at (1.5,0){$C_3$};
+  \node at (1.7,0.35){$D$};
+  \fill (0,0) circle (1pt) node[below left]{$(0,0)$};
+  \fill (2,1) circle (1pt) node[above]{$(2,1)$};
+  \fill (3,0) circle (1pt) node[below]{$(3,0)$};
+\end{tikzpicture}
+\caption{The triangle of Examples~\ref{ex:1-2} and~\ref{ex:2-1}. It is traced
+\emph{clockwise}: the region $D$ is on the right.}
+\label{fig:triangle}
+\end{figure}
+
+\begin{solution}
+Write the integral as $\int_C (x+2y)\,\dd x+x^2\,\dd y$ and split
+$C=C_1\cup C_2\cup C_3$.
+
+\step{1}{$C_1$: $(0,0)\to(2,1)$.}
+$x=2t$, $y=t$, $0\le t\le1$, so $\dd x=2\,\dd t$, $\dd y=\dd t$:
+\[
+  \int_{C_1}=\int_0^1\bigl[(2t+2t)(2)+(2t)^2\bigr]\dd t
+  =\int_0^1(8t+4t^2)\,\dd t=4+\frac{4}{3}=\frac{16}{3}.
+\]
+
+\step{2}{$C_2$: $(2,1)\to(3,0)$.}
+$x=2+t$, $y=1-t$, $0\le t\le1$, so $\dd x=\dd t$, $\dd y=-\dd t$. Here
+$x+2y=(2+t)+2(1-t)=4-t$ and $x^2=(2+t)^2=4+4t+t^2$:
+\[
+  \int_{C_2}=\int_0^1\bigl[(4-t)-(4+4t+t^2)\bigr]\dd t
+  =\int_0^1(-5t-t^2)\,\dd t=-\frac{5}{2}-\frac{1}{3}=-\frac{17}{6}.
+\]
+The slide prints this integrand as $-5t^2-t^2$; the correct integrand is
+$-5t-t^2$, and the slide's value $-\tfrac{17}{6}$ is correct.
+
+\step{3}{$C_3$: $(3,0)\to(0,0)$.}
+$x=3-3t$, $y=0$, $0\le t\le1$, so $\dd x=-3\,\dd t$, $\dd y=0$:
+\[
+  \int_{C_3}=\int_0^1(3-3t)(-3)\,\dd t=\int_0^1(9t-9)\,\dd t=\frac{9}{2}-9=-\frac{9}{2}.
+\]
+
+\step{4}{Add.}
+\[
+  \int_C\vF\cdot\dr=\frac{16}{3}-\frac{17}{6}-\frac{9}{2}
+  =\frac{32-17-27}{6}=\frac{-12}{6}=-2 .
+\]
+\finalans{$-2$.}
+\end{solution}
+
+\begin{remark}[Can we use the FTLI here?]
+No. With $P=x+2y$ and $Q=x^2$ we get $P_y=2$ but $Q_x=2x$, which are not
+equal, so $\vF$ is \emph{not} conservative. Because $C$ is closed, a
+conservative field would have given $0$; we got $-2$. However, $C$ is a
+simple closed plane curve, so Green's Theorem \emph{does} apply
+(Example~\ref{ex:2-1}).
+\end{remark}
+
+\subsection{The Fundamental Theorem for Line Integrals}
+
+\begin{theorem}[FTLI]\label{thm:ftli}
+Let $C$ be a piecewise smooth curve in an open region $R$, parametrized by
+$\vr(t)$, $a\le t\le b$. If $\vF=\grad f$ is conservative on $R$ and its
+components are continuous on $R$, then
+\[
+  \int_C\vF\cdot\dr=\int_C\grad f\cdot\dr=f(\vr(b))-f(\vr(a)).
+\]
+$f$ is called a \emph{potential function} of $\vF$.
+\end{theorem}
+
+Consequences: the integral is \emph{independent of path} (only the endpoints
+matter), and it is $0$ around every closed curve.
+
+\begin{keybox}{Test for conservative fields}
+\begin{itemize}
+  \item In the plane: if $P,Q$ have continuous first partials on an
+        \emph{open, simply connected} region and $P_y=Q_x$ there, then
+        $\ip{P,Q}$ is conservative.
+  \item In space: if the components have continuous partials on all of
+        $\R^3$ and $\curl\vF=\vzero$, i.e.
+        $P_y=Q_x$, $Q_z=R_y$, $R_x=P_z$, then $\vF$ is conservative.
+  \item If any one of these equalities fails, $\vF$ is \emph{not}
+        conservative.
+\end{itemize}
+\end{keybox}
+
+\begin{strategy}{Finding a potential function (integrate and match)}
+\begin{enumerate}
+  \item Integrate $f_x=P$ with respect to $x$: $f=\int P\,\dd x+g(y,z)$.
+  \item Differentiate in $y$, set equal to $Q$, and solve for $g$ (up to a
+        function of $z$). Repeat with $z$ and $R$.
+  \item Check: $\grad f=\vF$. Any constant may be dropped.
+\end{enumerate}
+\end{strategy}
+
+\begin{example}[Official Example 1.3]\label{ex:1-3}
+Evaluate $\displaystyle\int_C\vF\cdot\dr$, where
+$\vF(x,y,z)=\ip{yz,\,xz,\,xy+2z}$ and $C$ is the line segment from
+$(1,0,-2)$ to $(4,6,3)$.
+\end{example}
+\begin{solution}
+\step{1}{Is $\vF$ conservative?}
+With $P=yz$, $Q=xz$, $R=xy+2z$ (polynomials, so continuous on $\R^3$):
+\[
+  P_y=z=Q_x,\qquad Q_z=x=R_y,\qquad R_x=y=P_z .
+\]
+All three pairs match, so $\curl\vF=\vzero$ and $\vF$ is conservative.
+
+\step{2}{Find $f$ with $\grad f=\vF$.}
+From $f_x=yz$: $f=xyz+g(y,z)$.
+Then $f_y=xz+g_y=xz$ gives $g_y=0$, so $g=h(z)$ and $f=xyz+h(z)$.
+Then $f_z=xy+h'(z)=xy+2z$ gives $h'(z)=2z$, so $h=z^2$. Hence
+\[
+  f(x,y,z)=xyz+z^2 .
+\]
+Check: $\grad f=\ip{yz,\,xz,\,xy+2z}=\vF$\checkok.
+
+\step{3}{Apply the FTLI.}
+\[
+  \int_C\vF\cdot\dr=f(4,6,3)-f(1,0,-2)=(72+9)-(0+4)=81-4=77 .
+\]
+\finalans{$77$.}
+\end{solution}
+
+\begin{altmethod}
+Direct parametrization gives the same value. With
+$\vr(t)=\ip{1+3t,\,6t,\,-2+5t}$, $0\le t\le1$, and $\vr'(t)=\ip{3,6,5}$,
+\[
+  \vF(\vr(t))\cdot\vr'(t)=3(6t)(5t-2)+6(1+3t)(5t-2)+5\bigl[(1+3t)(6t)+2(5t-2)\bigr]
+  =270t^2+38t-32,
+\]
+and $\int_0^1(270t^2+38t-32)\,\dd t=90+19-32=77$. The FTLI needs no
+integral at all.
+\end{altmethod}
+
+\begin{example}[Official Example 1.4]\label{ex:1-4}
+The vector field $\vF(x,y)=\ip{2xy,\,x^2}$ is shown with three different curves
+that start at $(1,2)$ and end at $(3,2)$ (an arc above, a wavy curve, and an
+arc below).
+\begin{enumerate}[label=(\alph*)]
+  \item Does $\int_C\vF\cdot\dr$ have the same value for all three curves?
+  \item What is this common value?
+\end{enumerate}
+\end{example}
+\begin{solution}
+(a) \textbf{Yes.} $P=2xy$ and $Q=x^2$ give $P_y=2x=Q_x$, and $P,Q$ have
+continuous first partials on the open, simply connected domain $\R^2$. So
+$\vF$ is conservative and the line integral is independent of path. All three
+curves share the initial point $(1,2)$ and terminal point $(3,2)$, so they
+give the same value.
+
+(b) A potential: $f_x=2xy\Rightarrow f=x^2y+g(y)$, and $f_y=x^2+g'(y)=x^2$
+gives $g'=0$. So $f=x^2y$ and
+\[
+  \int_C\vF\cdot\dr=f(3,2)-f(1,2)=18-2=16 .
+\]
+\finalans{(a) yes; (b) $16$.}
+\end{solution}
+
+\subsection{Exam notes for line integrals}
+\begin{itemize}
+  \item $\int_C f\ds$: direction does not matter, the speed
+        $\norm{\vr'(t)}$ must appear, and the lower limit is smaller than the
+        upper limit.
+  \item $\int_C\vF\cdot\dr$: direction matters, and there is \emph{no}
+        speed factor; $\vr'(t)$ is already inside the dot product.
+  \item Always test for conservativeness first when the curve is open or
+        when no specific path is given (``any smooth curve from $A$ to $B$''
+        forces the FTLI).
+  \item A field with $P_y=Q_x$ but a singularity inside the curve (for
+        example $\frac{\ip{-y,x}}{x^2+y^2}$ around the origin) need not be
+        conservative there; see Drill~\ref{d:vortex}.
+\end{itemize}
