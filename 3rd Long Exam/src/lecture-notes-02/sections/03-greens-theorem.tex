@@ -1,0 +1,208 @@
+% =====================================================================
+\section{Green's Theorem}\label{ch:green}
+% =====================================================================
+
+\begin{theorem}[Green's Theorem]\label{thm:green}
+Let $C$ be a positively oriented, piecewise-smooth, simple closed curve in
+the plane and let $D$ be the region bounded by $C$. If $P$ and $Q$ have
+continuous partial derivatives on an open region that contains $D$, then
+\[
+  \oint_C P\,\dd x+Q\,\dd y=\iint_D\bigl(Q_x-P_y\bigr)\dA .
+\]
+\end{theorem}
+
+\begin{keybox}{Checklist before using Green (``CSPO'')}
+\begin{enumerate}
+  \item \textbf{C}losed: the curve ends where it starts.
+  \item \textbf{S}imple: it does not cross itself.
+  \item \textbf{P}iecewise smooth, and $P,Q$ have continuous partials on
+        \emph{all} of $D$ (no holes, no division by zero inside).
+  \item \textbf{O}rientation: positive means counterclockwise, region on the
+        left. If $C$ is clockwise, use
+        $\oint_C=-\iint_D(Q_x-P_y)\dA$.
+\end{enumerate}
+\end{keybox}
+
+\subsection{Green's Theorem forward: line integral $\to$ double integral}
+
+\begin{example}[Official Example 2.1]\label{ex:2-1}
+Evaluate $\displaystyle\int_C\vF\cdot\dr$, where $\vF(x,y)=\ip{x+2y,\,x^2}$ and
+$C$ consists of the line segments from $(0,0)$ to $(2,1)$, $(2,1)$ to
+$(3,0)$, and $(3,0)$ to $(0,0)$, using Green's Theorem.
+(This is Example~\ref{ex:1-2} again; see Figure~\ref{fig:triangle}.)
+\end{example}
+\begin{solution}
+\step{1}{Identify $P$, $Q$ and the integrand.}
+$\int_C\vF\cdot\dr=\int_C(x+2y)\,\dd x+x^2\,\dd y$, so $P=x+2y$, $Q=x^2$,
+\[
+  Q_x=2x,\qquad P_y=2,\qquad Q_x-P_y=2x-2 .
+\]
+
+\step{2}{Check the conditions.}
+$C$ is a simple, closed, piecewise smooth curve (a triangle), and $P,Q$ are
+polynomials, so they have continuous partials on $\R^2$. Green applies.
+
+\step{3}{Orientation.}
+Going $(0,0)\to(2,1)\to(3,0)\to(0,0)$, the triangle is on our \emph{right}:
+$C$ is \textbf{clockwise} (negatively oriented). Therefore
+\[
+  \int_C\vF\cdot\dr=-\iint_D(Q_x-P_y)\dA=-\iint_D(2x-2)\dA .
+\]
+
+\step{4}{Describe $D$ with horizontal slices (Type II).}
+The left edge is the line through $(0,0)$ and $(2,1)$: $y=\frac{x}{2}$, i.e.
+$x=2y$. The right edge is the line through $(2,1)$ and $(3,0)$: $y=3-x$, i.e.
+$x=3-y$. With horizontal slices, $x$ always runs from $2y$ to $3-y$:
+\[
+  D=\{(x,y): 2y\le x\le 3-y,\ 0\le y\le 1\}.
+\]
+(Vertical slices would need two pieces, split at $x=2$, because the top
+boundary changes formula there.)
+
+\step{5}{Integrate.}
+\begin{align*}
+  -\int_0^1\!\!\int_{2y}^{3-y}(2x-2)\,\dd x\,\dd y
+  &=-\int_0^1\Bigl[x^2-2x\Bigr]_{x=2y}^{x=3-y}\dd y\\
+  &=-\int_0^1\Bigl[\bigl((3-y)^2-2(3-y)\bigr)-\bigl(4y^2-4y\bigr)\Bigr]\dd y\\
+  &=-\int_0^1\bigl[(3-4y+y^2)-4y^2+4y\bigr]\dd y\\
+  &=-\int_0^1(3-3y^2)\,\dd y=-(3-1)=-2 .
+\end{align*}
+\finalans{$-2$, the same as Example~\ref{ex:1-2}, with one double integral
+instead of three parametrizations.}
+\end{solution}
+
+\subsection{Green's Theorem in reverse: double integral $\to$ line integral}
+
+To evaluate $\iint_D g(x,y)\dA$ with Green's Theorem, choose \emph{any} $P,Q$
+with $Q_x-P_y=g$; then $\iint_D g\dA=\oint_C P\,\dd x+Q\,\dd y$ with $C$
+the positively oriented boundary. This pays off when the boundary is easier
+to parametrize than the region is to describe with bounds.
+
+Conditions: $D$ is a bounded region with piecewise smooth boundary $C$; $C$
+is positively oriented and simple closed; $P,Q$ have continuous first
+partials on an open region containing $D$; and $Q_x-P_y=g$ throughout $D$.
+
+\begin{remark}[The choice of $P$ and $Q$ is not unique]
+For $\iint_D 2xy\dA$ we need $Q_x-P_y=2xy$. Three valid choices:
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{ccc}
+\toprule
+$P$ & $Q$ & line integral \\
+\midrule
+$0$ & $x^2y$ & $\oint_C x^2y\,\dd y$ \\
+$-xy^2$ & $0$ & $-\oint_C xy^2\,\dd x$ \\
+$-\frac12xy^2$ & $\frac12x^2y$ & $\frac12\oint_C(x^2y\,\dd y-xy^2\,\dd x)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+All three give the same number. (Check on the unit square: each equals
+$\iint 2xy\dA=\frac12$.)
+\end{remark}
+
+\begin{keybox}{Area by Green's Theorem}
+With $g=1$ (so $\iint_D 1\dA=A(D)$), any $P,Q$ with $Q_x-P_y=1$ works:
+\[
+  A(D)=\oint_C x\,\dd y=-\oint_C y\,\dd x=\frac12\oint_C(x\,\dd y-y\,\dd x).
+\]
+\end{keybox}
+
+\begin{example}[Official Example 2.2]\label{ex:2-2}
+Find the area between the ellipse $\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$ and the
+circle $x^2+y^2=25$.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.42,>=Stealth]
+  \fill[black!10,even odd rule] (0,0) circle (5) (0,0) ellipse (3 and 2);
+  \draw[->] (-6,0)--(6.3,0) node[right]{$x$};
+  \draw[->] (0,-6)--(0,6.3) node[above]{$y$};
+  \draw[very thick] (0,0) circle (5);
+  \draw[very thick] (0,0) ellipse (3 and 2);
+  \draw[very thick,->] (5,0) arc (0:50:5);
+  \draw[very thick,->] (3,0) arc (0:60:3 and 2);
+  \node at (3.9,3.9) {$C_1$};
+  \node at (2.2,2.1) {$C_2$};
+  \node at (-3.5,-1.2) {$D$};
+\end{tikzpicture}
+\caption{The region $D$ between the ellipse and the circle. Both curves are
+drawn counterclockwise.}
+\end{figure}
+
+\begin{solution}
+\step{1}{Split the area.}
+Let $D_1$ be the disk inside $C_1:x^2+y^2=25$ and $D_2$ the region inside
+$C_2:\frac{x^2}{9}+\frac{y^2}{4}=1$. Since $D_2\subset D_1$,
+\[
+  A(D)=A(D_1)-A(D_2),\qquad
+  A(D_i)=\frac12\oint_{C_i}(x\,\dd y-y\,\dd x),
+\]
+with each $C_i$ traversed counterclockwise.
+
+\step{2}{The circle.}
+$x=5\cos t$, $y=5\sin t$, $0\le t\le2\pi$; $\dd x=-5\sin t\,\dd t$,
+$\dd y=5\cos t\,\dd t$:
+\[
+  A(D_1)=\frac12\int_0^{2\pi}\bigl[5\cos t(5\cos t)-5\sin t(-5\sin t)\bigr]\dd t
+  =\frac12\int_0^{2\pi}25\,\dd t=25\pi .
+\]
+
+\step{3}{The ellipse.}
+$x=3\cos t$, $y=2\sin t$, $0\le t\le2\pi$; $\dd x=-3\sin t\,\dd t$,
+$\dd y=2\cos t\,\dd t$:
+\[
+  A(D_2)=\frac12\int_0^{2\pi}\bigl[3\cos t(2\cos t)-2\sin t(-3\sin t)\bigr]\dd t
+  =\frac12\int_0^{2\pi}6\,\dd t=6\pi .
+\]
+
+\step{4}{Subtract.}
+$A(D)=25\pi-6\pi=19\pi$ square units.
+\finalans{$19\pi$.}
+\end{solution}
+
+\begin{remark}[Orientation of a region with a hole]
+The positively oriented boundary of the ring $D$ is the outer circle
+counterclockwise \emph{together with} the ellipse \emph{clockwise} (the
+region must stay on the left of both). So
+$A(D)=\frac12\oint_{C_1}-\frac12\oint_{C_2}$ with both written CCW, which is
+exactly the subtraction above. (The slide's sentence ``if both curves are
+oriented clockwise'' should read ``counterclockwise''; the computation on the
+slide uses counterclockwise parametrizations.)
+\end{remark}
+
+\begin{remark}[Comparing the three area formulas on the circle]
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{lccc}
+\toprule
+& $\oint x\,\dd y$ & $-\oint y\,\dd x$ & $\frac12\oint(x\,\dd y-y\,\dd x)$\\
+\midrule
+integral & $\int_0^{2\pi}25\cos^2t\,\dd t$ & $\int_0^{2\pi}25\sin^2t\,\dd t$ & $\frac{25}{2}\int_0^{2\pi}\dd t$\\
+needs & power reduction & power reduction & nothing \\
+value & $25\pi$ & $25\pi$ & $25\pi$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three agree; the symmetric formula is fastest for circles and ellipses
+because $\cos^2t+\sin^2t=1$ makes the integrand constant.
+\end{remark}
+
+\begin{altmethod}
+For circles and ellipses you may quote $A=\pi ab$: $A(D_1)=\pi\cdot5\cdot5$
+and $A(D_2)=\pi\cdot3\cdot2$, so $A(D)=19\pi$. On an exam that asks
+``use Green's Theorem'', show the line integral as above.
+\end{altmethod}
+
+\subsection{Exam notes for Green's Theorem}
+\begin{itemize}
+  \item Always state the orientation. A polygon listed as
+        $(0,0)\to(2,1)\to(3,0)$ is clockwise; flip the sign.
+  \item Choose slices that avoid splitting the region (Example~\ref{ex:2-1}
+        uses horizontal slices).
+  \item Disks and annuli: switch to polar, $\dA=r\,\dd r\,\dd\theta$.
+  \item If $Q_x-P_y$ is a constant $k$, the answer is $k\cdot A(D)$; use a
+        geometric area formula.
+  \item Singularity inside $D$ (e.g.\ at the origin): Green does \emph{not}
+        apply directly.
+\end{itemize}
