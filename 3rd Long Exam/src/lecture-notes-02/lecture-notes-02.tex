@@ -23,6 +23,11 @@
 \newcommand{\why}{\par\noindent\textbf{Justification.}\ }
 \newcommand{\alts}{\par\smallskip\noindent\textbf{Other valid methods.}\ }
 \newcommand{\setup}{\par\smallskip\noindent\textbf{Set-up.}\ }
+% "Where the bounds come from" box (thick left rule)
+\newtcolorbox{boundsbox}[1]{%
+  enhanced,breakable,colback=white,colframe=black!80,boxrule=0.5pt,
+  leftrule=4pt,sharp corners,left=10pt,right=10pt,top=6pt,bottom=6pt,
+  before upper={\textbf{#1}\par\smallskip}}
 % Practice problems (end of Chapters 2-7) and their solutions
 \newcommand{\practice}[2]{\par\medskip\noindent\textbf{Practice #1.}\ {\small\textit{[#2]}}\ }
 \newcommand{\soln}[2]{\par\bigskip\noindent\textbf{Solution to Practice #1.}\ {\small\textit{(Method: #2.)}}\par\smallskip\noindent\ignorespaces}
@@ -33,13 +38,16 @@
 \makenotestitle{Synthesis and Problem-Solving Review}
   {Line Integrals, Green's Theorem, Curl and Divergence, Parametric Surfaces, Stokes' Theorem, and the Divergence Theorem}
   {MATH 55: Elementary Analysis III -- Third Long Examination}
-  {\textbf{About these notes.} One reviewer for the whole exam, built from
-   the \emph{official} review deck of the Mathematics Program, \emph{8 Vector
-   Calculus: Synthesis and Problem-Solving Review}. The focus is
-   \textbf{solving}. Every example on the slides is worked again in full, using
-   the same steps and notation as the slides. Each topic then ends with a
-   practice set modelled on those examples (41 problems in all), an answer
-   key, and complete step-by-step solutions.\par\medskip
+  {\textbf{About these notes.} One reviewer for the whole exam. It contains
+   every example of the \emph{official} review deck (\emph{8 Vector Calculus:
+   Synthesis and Problem-Solving Review}) and the worked examples of the
+   \emph{group reporting slides}, all solved with the group slides'
+   numbered step-by-step process. Nothing is skipped: every parametrization
+   and every bound is explained (where it comes from), and every integral is
+   carried out to the end. Each topic ends with a practice set (41 problems),
+   an answer key, and complete solutions. Chapter~1 is a toolkit for
+   bounds, parametrizations, cross products and the standard
+   integrals.\par\medskip
    \textbf{Scope.} The six topics of the deck: (I)~Line Integrals (with the
    FTLI), (II)~Green's Theorem, (III)~Curl \& Divergence, (IV)~Parametric
    Surfaces, (V)~Stokes' Theorem, (VI)~the Divergence Theorem.\par\medskip

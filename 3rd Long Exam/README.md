@@ -4,14 +4,16 @@
 lists six topics: Line Integrals (incl. FTLI), Green's Theorem, Curl & Divergence,
 Parametric Surfaces, Stokes' Theorem, Divergence Theorem.
 
-**Use `Lecture Notes 02.pdf`**, the one reviewer, built from the official review deck.
-It focuses on solving. For each of the six topics: theory, every official example re-solved
-step by step in the slides' own method, then a practice set modelled on those examples
-(41 problems), an answer key, and full solutions. The official *Which method should we use?*
-set (fully evaluated) is a supplement, followed by slide typos and common mistakes.
-Answers checked by `src/lecture-notes-02/verify.py` (`py -3.13 verify.py`, SymPy, 122 checks).
+**Use `Lecture Notes 02.pdf`**, the one reviewer. It opens with a toolkit chapter (how to
+find bounds, parametrize curves and surfaces, take cross products, standard integrals).
+Then, for each of the six topics: theory, the group reporting slides' step-by-step solving
+process, every official example and the group slides' worked examples solved in full (every
+bound and parametrization explained, no skipped integrals), then a practice set (41 problems),
+an answer key, and full solutions. The official *Which method should we use?* set (fully
+evaluated) is a supplement, followed by slide typos and common mistakes.
+Answers checked by `src/lecture-notes-02/verify.py` (`py -3.13 verify.py`, SymPy, 166 checks).
 
-`Group Reporting Slides/` holds the student group slides, kept only as extra reading.
+`Group Reporting Slides/` holds the student group slides the solving process is taken from.
 
 ## Source layout
 
