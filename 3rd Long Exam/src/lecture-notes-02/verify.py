@@ -305,4 +305,11 @@ check("V cone closed", integrate((2 + 2*z)*r, (z, r, 3), (r, 0, 3), (th, 0, 2*pi
 check("V cone", Rational(117, 2)*pi - integrate(9*r, (r, 0, 3), (th, 0, 2*pi)), -Rational(45, 2)*pi)
 check("V cone direct", -flux([x, y, z**2], [r*cos(th), r*sin(th), r], (r, 0, 3), (th, 0, 2*pi)), -Rational(45, 2)*pi)
 
+
+# Supplement: extra checks for the full solutions
+check("WM6 inner", simplify(integrate(x*y*(4 - x - y), (y, 0, 4 - x)) - x*(4 - x)**3/6), 0)
+check("WM8 faces", 1*2*3 + 4*1*3 + 9*1*2, 36)
+check("WM8 flux", sum(integrate(integrate(c, a), b) for c, a, b in
+      [(1, (y, 0, 2), (z, 0, 3)), (4, (x, 0, 1), (z, 0, 3)), (9, (x, 0, 1), (y, 0, 2))]), 36)
+
 print(f"\n{sum(results)}/{len(results)} checks passed")
