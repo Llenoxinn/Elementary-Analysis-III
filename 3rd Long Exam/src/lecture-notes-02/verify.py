@@ -192,7 +192,8 @@ for name, F, dv, cz in [("(a)", [x, y, 0], 2, 0), ("(b)", [-y, x, 0], 0, 2), ("(
 
 # ---------------- IV. Parametric surfaces ----------------
 check("P4.1", integrate(integrate(sqrt(14), (x, 0, 2*y)), (y, 0, 1)), sqrt(14))
-check("P4.2", integrate(integrate(sqrt(1 + 4*r**2)*r, (r, 0, 3)), (th, 0, 2*pi)), pi/6*(37*sqrt(37) - 1))
+check("P4.2", integrate(integrate(r**2*sqrt(2)*r, (r, 0, 1)), (th, 0, 2*pi)), sqrt(2)*pi/2)
+check("P4.2 dS factor", simplify(1 + diff(sqrt(x**2 + y**2), x)**2 + diff(sqrt(x**2 + y**2), y)**2), 2)
 sph2 = Matrix([2*sin(ph)*cos(th), 2*sin(ph)*sin(th), 2*cos(ph)])
 n2 = sph2.diff(ph).cross(sph2.diff(th))
 check("P4.3 |n|^2", simplify(n2.dot(n2)), 16*sin(ph)**2)
@@ -201,7 +202,7 @@ hel = Matrix([u*cos(v), u*sin(v), v])
 nh = hel.diff(u).cross(hel.diff(v))
 check("P4.4 n", nh, Matrix([sin(v), -cos(v), u]))
 check("P4.4", integrate(integrate(sqrt(1 + u**2), (u, 0, 1)), (v, 0, pi)), pi/2*(sqrt(2) + log(1 + sqrt(2))))
-check("P4.5", integrate(integrate(y*sqrt(2 + 4*y**2), (y, 0, 2)), (x, 0, 1)), 13*sqrt(2)/3)
+check("P4.5", integrate(integrate(x*sqrt(3), (y, 0, 1 - x)), (x, 0, 1)), sqrt(3)/6)
 check("P4.6", integrate(integrate(3*cos(ph)*9*sin(ph), (ph, 0, pi/2)), (th, 0, 2*pi)), 27*pi)
 check("P4.7", integrate(integrate((4*r**2*cos(th)*sin(th) + 4 - r**2)*r, (r, 0, 2)), (th, 0, 2*pi)), 8*pi)
 check("P4.8", flux([z, y, x], [sin(ph)*cos(th), sin(ph)*sin(th), cos(ph)], (ph, 0, pi), (th, 0, 2*pi)),
@@ -242,5 +243,66 @@ check("P6.4 direct", flux([x, y, z**2], [r*cos(th), r*sin(th), 4 - r**2], (r, 0,
 check("P6.5", integrate(div([x**2, y**2, z**2]), (z, 0, 1 - x - y), (y, 0, 1 - x), (x, 0, 1)), Rational(1, 4))
 check("P6.6 div", div([2*x, y**3, z**3]), 2 + 3*y**2 + 3*z**2)
 check("P6.6", integrate((2 + 3*r**2)*r, (r, 0, 2), (th, 0, 2*pi), (x, 0, 3)), 96*pi)
+
+
+# =====================================================================
+#  GROUP-SLIDE EXAMPLES (worked in Chapters 3-7)
+# =====================================================================
+# Green
+check("G tri", integrate(integrate(y, (y, 0, 1 - x)), (x, 0, 1)), Rational(1, 6))
+check("G tri direct", line([x**4, x*y, 0], [t, 0, 0], 0, 1) + line([x**4, x*y, 0], [1 - t, t, 0], 0, 1)
+      + line([x**4, x*y, 0], [0, 1 - t, 0], 0, 1), Rational(1, 6))
+check("G messy", integrate(integrate(4*r, (r, 0, 3)), (th, 0, 2*pi)), 36*pi)
+check("G cw1", -integrate(integrate(2*x - 3, (x, 0, 4)), (y, 0, 3)), -12)
+check("G cw1 direct", sum(line([3*y, x**2, 0], s_, 0, 1) for s_ in
+                          ([0, 3*t, 0], [4*t, 3, 0], [4, 3 - 3*t, 0], [4 - 4*t, 0, 0])), -12)
+check("G cw2", -integrate(integrate(2*x - 5, (x, 0, 4)), (y, 0, 3)), 12)
+check("G ex", line([-y**3 + 2*x, x**3 + 5*y, 0], [2*cos(t), 2*sin(t), 0], 0, 2*pi), 24*pi)
+# Curl / div
+check("CD1 curl", curl([x*z, x*y*z, -y**2]), Matrix([-2*y - x*y, x, y*z]))
+check("CD1 div", div([x*z, x*y*z, -y**2]), z + x*z)
+check("CD2 curl", curl([x**2*y, -(z**3 - 3*x), 4*y**2]), Matrix([8*y + 3*z**2, 0, 3 - x**2]))
+check("CD2 div", div([x**2*y, -(z**3 - 3*x), 4*y**2]), 2*x*y)
+# Surfaces
+check("S 6.4.2", integrate(integrate(sqrt(1 + 4*r**2)*r, (r, 0, 3)), (th, 0, 2*pi)), pi/6*(37*sqrt(37) - 1))
+check("S 6.4.4", integrate(integrate(y*sqrt(2 + 4*y**2), (y, 0, 2)), (x, 0, 1)), 13*sqrt(2)/3)
+gS = 2 - 3*y + x**2
+check("S prac", integrate(integrate((z + 3*y - x**2).subs(z, gS)*sqrt(1 + diff(gS, x)**2 + diff(gS, y)**2),
+                                    (y, -2*x, 0)), (x, 0, 2)), (26*sqrt(26) - 10*sqrt(10))/3)
+check("S flux cap", flux([x, y, z], [r*cos(th), r*sin(th), 4 - r**2], (r, 0, 2), (th, 0, 2*pi)), 24*pi)
+check("Ex 4.4 inner", integrate(integrand, (x, 0, 1)), 2*y/3 + Rational(41, 6)*y**2 - 2*y**4 + Rational(7, 4))
+# Stokes
+check("K ellipse", integrate(integrate((1 + 2*r*sin(th))*r, (r, 0, 1)), (th, 0, 2*pi)), pi)
+check("K ellipse direct", line([-y**2, x, z**2], [cos(t), sin(t), 2 - sin(t)], 0, 2*pi), pi)
+check("K cap", line([x*z, y*z, x*y], [cos(t), sin(t), sqrt(3)], 0, 2*pi), 0)
+check("K hemi line", line([-y, x, z**2], [cos(t), sin(t), 0], 0, 2*pi), 2*pi)
+check("K hemi curl", curl([-y, x, z**2]), Matrix([0, 0, 2]))
+check("K quick", line([-y, x, 0], [2*cos(t), 2*sin(t), 0], 0, 2*pi), 8*pi)
+Fr = [x**2, 4*x*y**3, x*y**2]
+check("K rect curl", curl(Fr), Matrix([2*x*y, -y**2, 4*y**3]))
+check("K rect", integrate(integrate(y**2 + 4*y**3, (y, 0, 1)), (x, 0, 2)), Rational(8, 3))
+check("K rect direct", sum(line(Fr, s_, 0, 1) for s_ in
+                           ([2*t, 0, 0], [2, t, t], [2 - 2*t, 1, 1], [0, 1 - t, 1 - t])), Rational(8, 3))
+check("K extra2", line([y, 2*x - y*z, z**3*x - y], [2*cos(t), sin(t), 1], 0, 2*pi), 2*pi)
+check("K extra3", line([z, x, y], [1 - t, t, 0], 0, 1) + line([z, x, y], [0, 1 - t, t], 0, 1)
+      + line([z, x, y], [t, 0, 1 - t], 0, 1), Rational(3, 2))
+check("K p1", integrate(integrate(9 - 4*x - 6*y, (x, 0, 2 - 2*y)), (y, 0, 1)), Rational(13, 3))
+check("K p1 direct", line([z**2, x, y**2], [2 - 2*t, t, 0], 0, 1) + line([z**2, x, y**2], [0, 1 - t, 2*t], 0, 1)
+      + line([z**2, x, y**2], [2*t, 0, 2 - 2*t], 0, 1), Rational(13, 3))
+check("K p3", line([z**2, 2*x, y], [3*cos(t), 3*sin(t), 9], 0, 2*pi), 18*pi)
+check("K p3 surface", integrate(integrate((2 - 2*r*cos(th) - 4*r**3*sin(th))*r, (r, 0, 3)), (th, 0, 2*pi)), 18*pi)
+check("K p4", line([2*z, -3*x, 5*y], [2*cos(t), 2*sin(t), 5], 0, 2*pi), -12*pi)
+check("Ex 5.1 line (cw)", line([2*y, x*z, x + y], [cos(t), -sin(t), 2 - sin(t)], 0, 2*pi), -pi)
+# Divergence
+check("V L1 div", div([x*y, y**2 + exp(x*z**2), sin(x*y)]), 3*y)
+check("V L1", integrate(3*y, (y, 0, 2 - z), (z, 0, 1 - x**2), (x, -1, 1)), Rational(184, 35))
+check("V L2 div", div([x**3 + y*sin(z), 3*x**2*y + z**2, 3*z*(x**2 + y**2)]), 9*x**2 + 3*y**2)
+check("V L2", integrate((9*cos(th)**2 + 3*sin(th)**2)*r**3, (z, 0, 4 - r**2), (r, 0, 2), (th, 0, 2*pi)), 64*pi)
+check("V L3", integrate(3*rho**4*sin(ph), (rho, 0, 3), (ph, 0, pi), (th, 0, 2*pi)), Rational(2916, 5)*pi)
+check("V bonus", integrate(6, (z, 0, 2), (y, 0, 3), (x, 0, 4)), 144)
+check("V mq3", integrate(3, (z, 0, 2), (y, 0, 2), (x, 0, 2)), 24)
+check("V cone closed", integrate((2 + 2*z)*r, (z, r, 3), (r, 0, 3), (th, 0, 2*pi)), Rational(117, 2)*pi)
+check("V cone", Rational(117, 2)*pi - integrate(9*r, (r, 0, 3), (th, 0, 2*pi)), -Rational(45, 2)*pi)
+check("V cone direct", -flux([x, y, z**2], [r*cos(th), r*sin(th), r], (r, 0, 3), (th, 0, 2*pi)), -Rational(45, 2)*pi)
 
 print(f"\n{sum(results)}/{len(results)} checks passed")
