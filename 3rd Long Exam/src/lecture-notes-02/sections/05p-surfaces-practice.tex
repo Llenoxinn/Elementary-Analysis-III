@@ -1,0 +1,150 @@
+% ---------------------------------------------------------------------
+\subsection{Practice problems: parametric surfaces}\label{pr:surf}
+% ---------------------------------------------------------------------
+Area and $\iint f\dS$ use the \emph{length} $\norm{\vr_u\times\vr_v}$; flux
+uses the \emph{vector} $\vr_u\times\vr_v$ with its direction checked.
+
+\practice{4.1}{like Ex.~4.1} Find the area of the part of the plane
+$z=1+3x+2y$ that lies above the triangle with vertices $(0,0)$, $(0,1)$, $(2,1)$.
+
+\practice{4.2}{graph + polar} Find the area of the part of the paraboloid
+$z=x^2+y^2$ that lies under the plane $z=9$.
+
+\practice{4.3}{like Ex.~4.2, parametric} Find the area of the part of the
+sphere $x^2+y^2+z^2=4$ that lies above the plane $z=1$.
+
+\practice{4.4}{like Ex.~4.2, parametric} Find the area of the helicoid
+$\vr(u,v)=\ip{u\cos v,\,u\sin v,\,v}$, $0\le u\le1$, $0\le v\le\pi$.
+
+\practice{4.5}{like Ex.~4.3} Evaluate $\displaystyle\iint_S y\dS$, where $S$ is
+the surface $z=x+y^2$, $0\le x\le1$, $0\le y\le2$.
+
+\practice{4.6}{scalar, sphere} Evaluate $\displaystyle\iint_S z\dS$, where $S$ is
+the hemisphere $x^2+y^2+z^2=9$, $z\ge0$.
+
+\practice{4.7}{like Ex.~4.4} Evaluate $\displaystyle\iint_S\vF\cdot\dvS$ for
+$\vF=\ip{y,\,x,\,z}$, where $S$ is the part of the paraboloid $z=4-x^2-y^2$
+above the $xy$-plane, with upward orientation.
+
+\practice{4.8}{flux, sphere} Evaluate $\displaystyle\iint_S\vF\cdot\dvS$ for
+$\vF=\ip{z,\,y,\,x}$, where $S$ is the unit sphere $x^2+y^2+z^2=1$, oriented
+outward.
+
+\practice{4.9}{like Ex.~4.3, closed surface} Evaluate
+$\displaystyle\iint_S z\dS$, where $S$ is the boundary of the solid cylinder
+$x^2+y^2\le1$, $0\le z\le2$ (side, top and bottom).
+
+\begin{keybox}{Answers}
+4.1~$\sqrt{14}$ \quad 4.2~$\frac{\pi}{6}(37\sqrt{37}-1)$ \quad 4.3~$4\pi$ \quad
+4.4~$\frac{\pi}{2}\bigl(\sqrt2+\ln(1+\sqrt2)\bigr)$ \quad
+4.5~$\frac{13\sqrt2}{3}$ \quad 4.6~$27\pi$ \quad 4.7~$8\pi$ \quad
+4.8~$\frac{4\pi}{3}$ \quad 4.9~$6\pi$
+\end{keybox}
+
+\clearpage
+\subsection{Solutions: parametric surfaces}
+
+\soln{4.1}{surface area, graph $z=f(x,y)$}
+$z_x=3$, $z_y=2$, so $\sqrt{1+z_x^2+z_y^2}=\sqrt{1+9+4}=\sqrt{14}$.
+The triangle is bounded by $x=0$, $y=1$ and the line through $(0,0)$ and
+$(2,1)$, $y=\frac x2$, i.e.\ $x=2y$. As a Type~II region,
+$D=\{(x,y):0\le y\le1,\ 0\le x\le2y\}$. Thus
+\[ A(S)=\iint_D\sqrt{14}\dA=\int_0^1\!\!\int_0^{2y}\sqrt{14}\,\dd x\,\dd y=\sqrt{14}\int_0^12y\,\dd y=\sqrt{14}. \]
+Alternatively, $A(S)=\sqrt{14}\,A(D)=\sqrt{14}\cdot\frac12(2)(1)$.
+\finalans{$\sqrt{14}$.}
+
+\soln{4.2}{surface area, graph, then polar}
+$z_x=2x$, $z_y=2y$, so $\sqrt{1+z_x^2+z_y^2}=\sqrt{1+4x^2+4y^2}$.
+The paraboloid meets $z=9$ where $x^2+y^2=9$, so $D$ is the disk of radius $3$.
+In polar coordinates,
+\[ A(S)=\int_0^{2\pi}\!\!\int_0^3\sqrt{1+4r^2}\,r\,\dd r\,\dd\theta . \]
+Let $w=1+4r^2$, $\dd w=8r\,\dd r$ ($w$ from $1$ to $37$):
+\[ \int_0^3\sqrt{1+4r^2}\,r\,\dd r=\frac18\cdot\frac23\Bigl[w^{3/2}\Bigr]_1^{37}=\frac{37\sqrt{37}-1}{12}. \]
+Multiply by $\int_0^{2\pi}\dd\theta=2\pi$.
+\finalans{$\dfrac{\pi}{6}\bigl(37\sqrt{37}-1\bigr)$.}
+
+\soln{4.3}{surface area, general parametric}
+Parametrize the sphere of radius $2$ with spherical angles:
+\[ \vr(\phi,\theta)=\ip{2\sin\phi\cos\theta,\ 2\sin\phi\sin\theta,\ 2\cos\phi}. \]
+$z\ge1$ means $2\cos\phi\ge1$, i.e.\ $0\le\phi\le\frac{\pi}{3}$; and
+$0\le\theta\le2\pi$. Computing partial derivatives,
+\[ \vr_\phi=\ip{2\cos\phi\cos\theta,\ 2\cos\phi\sin\theta,\ -2\sin\phi},\qquad
+   \vr_\theta=\ip{-2\sin\phi\sin\theta,\ 2\sin\phi\cos\theta,\ 0}, \]
+\begin{align*}
+  \vr_\phi\times\vr_\theta&=\ip{4\sin^2\phi\cos\theta,\ 4\sin^2\phi\sin\theta,\ 4\sin\phi\cos\phi},\\
+  \norm{\vr_\phi\times\vr_\theta}&=4\sin\phi\sqrt{\sin^2\phi\,(\cos^2\theta+\sin^2\theta)+\cos^2\phi}=4\sin\phi .
+\end{align*}
+Therefore
+\[ A(S)=\int_0^{2\pi}\!\!\int_0^{\pi/3}4\sin\phi\,\dd\phi\,\dd\theta
+   =2\pi\cdot4\Bigl[-\cos\phi\Bigr]_0^{\pi/3}=8\pi\Bigl(1-\frac12\Bigr). \]
+\finalans{$4\pi$. (In general a sphere of radius $a$ has $\norm{\vr_\phi\times\vr_\theta}=a^2\sin\phi$.)}
+
+\soln{4.4}{surface area, general parametric}
+$\vr_u=\ip{\cos v,\,\sin v,\,0}$ and $\vr_v=\ip{-u\sin v,\,u\cos v,\,1}$. Then
+\[ \vr_u\times\vr_v=\begin{vmatrix}\vi&\vj&\vk\\ \cos v&\sin v&0\\ -u\sin v&u\cos v&1\end{vmatrix}
+   =\ip{\sin v,\ -\cos v,\ u\cos^2v+u\sin^2v}=\ip{\sin v,\,-\cos v,\,u}, \]
+so $\norm{\vr_u\times\vr_v}=\sqrt{\sin^2v+\cos^2v+u^2}=\sqrt{1+u^2}$. Hence
+\[ A(S)=\int_0^{\pi}\!\!\int_0^1\sqrt{1+u^2}\,\dd u\,\dd v=\pi\int_0^1\sqrt{1+u^2}\,\dd u . \]
+With $u=\tan\alpha$ (or the table formula)
+$\int\sqrt{1+u^2}\,\dd u=\frac12\bigl(u\sqrt{1+u^2}+\ln(u+\sqrt{1+u^2})\bigr)$, so
+$\int_0^1\sqrt{1+u^2}\,\dd u=\frac12\bigl(\sqrt2+\ln(1+\sqrt2)\bigr)$.
+\finalans{$\dfrac{\pi}{2}\bigl(\sqrt2+\ln(1+\sqrt2)\bigr)\approx3.61$.}
+
+\soln{4.5}{scalar surface integral, graph}
+$z=x+y^2$: $z_x=1$, $z_y=2y$, so $\dS=\sqrt{1+1+4y^2}\dA=\sqrt{2+4y^2}\dA$. Then
+\[ \iint_S y\dS=\int_0^1\!\!\int_0^2 y\sqrt{2+4y^2}\,\dd y\,\dd x . \]
+Let $w=2+4y^2$, $\dd w=8y\,\dd y$ ($w$ from $2$ to $18$):
+\[ \int_0^2y\sqrt{2+4y^2}\,\dd y=\frac18\cdot\frac23\Bigl[w^{3/2}\Bigr]_2^{18}
+   =\frac{18\sqrt{18}-2\sqrt2}{12}=\frac{54\sqrt2-2\sqrt2}{12}=\frac{13\sqrt2}{3}. \]
+The $x$-integral contributes $\int_0^1\dd x=1$.
+\finalans{$\dfrac{13\sqrt2}{3}$.}
+
+\soln{4.6}{scalar surface integral, sphere}
+$\vr(\phi,\theta)=\ip{3\sin\phi\cos\theta,\,3\sin\phi\sin\theta,\,3\cos\phi}$,
+$0\le\phi\le\frac{\pi}{2}$ (upper half), $0\le\theta\le2\pi$. As in Practice~4.3
+with radius $3$, $\norm{\vr_\phi\times\vr_\theta}=9\sin\phi$. On $S$,
+$z=3\cos\phi$:
+\[ \iint_S z\dS=\int_0^{2\pi}\!\!\int_0^{\pi/2}(3\cos\phi)(9\sin\phi)\,\dd\phi\,\dd\theta
+   =27\cdot2\pi\Bigl[\frac{\sin^2\phi}{2}\Bigr]_0^{\pi/2}=27\cdot2\pi\cdot\frac12 . \]
+\finalans{$27\pi$.}
+
+\soln{4.7}{flux, $\iint_D\vF(\vr)\cdot(\vr_x\times\vr_y)\dA$}
+Parametrizing $S$, $\vr(x,y)=\ip{x,\,y,\,4-x^2-y^2}$; $z\ge0$ gives
+$D=\{x^2+y^2\le4\}$. Then
+\[ \vr_x=\ip{1,0,-2x},\quad\vr_y=\ip{0,1,-2y}\ \Longrightarrow\ \vr_x\times\vr_y=\ip{2x,\,2y,\,1}. \]
+The $z$-component is positive, so this agrees with the upward orientation.
+On $S$, $\vF=\ip{y,\,x,\,4-x^2-y^2}$, so
+\[ \vF\cdot(\vr_x\times\vr_y)=2xy+2xy+4-x^2-y^2=4xy+4-x^2-y^2 . \]
+In polar coordinates ($4xy=4r^2\cos\theta\sin\theta$):
+\[ \iint_S\vF\cdot\dvS=\int_0^{2\pi}\!\!\int_0^2\bigl(4r^2\cos\theta\sin\theta+4-r^2\bigr)r\,\dd r\,\dd\theta . \]
+The first term vanishes since $\int_0^{2\pi}\cos\theta\sin\theta\,\dd\theta=0$.
+The rest is $2\pi\int_0^2(4r-r^3)\,\dd r=2\pi(8-4)$.
+\finalans{$8\pi$.}
+
+\soln{4.8}{flux through a sphere}
+$\vr(\phi,\theta)=\ip{\sin\phi\cos\theta,\,\sin\phi\sin\theta,\,\cos\phi}$,
+$0\le\phi\le\pi$, $0\le\theta\le2\pi$. As in Practice~4.3 (radius $1$),
+\[ \vr_\phi\times\vr_\theta=\ip{\sin^2\phi\cos\theta,\ \sin^2\phi\sin\theta,\ \sin\phi\cos\phi}=\sin\phi\,\vr(\phi,\theta), \]
+a positive multiple of the position vector, so it points \textbf{outward}, as
+required. On $S$, $\vF=\ip{z,y,x}=\ip{\cos\phi,\ \sin\phi\sin\theta,\ \sin\phi\cos\theta}$:
+\[ \vF\cdot(\vr_\phi\times\vr_\theta)=2\sin^2\phi\cos\phi\cos\theta+\sin^3\phi\sin^2\theta . \]
+The first term integrates to $0$ because $\int_0^{2\pi}\cos\theta\,\dd\theta=0$. So
+\[ \iint_S\vF\cdot\dvS=\int_0^{\pi}\sin^3\phi\,\dd\phi\int_0^{2\pi}\sin^2\theta\,\dd\theta
+   =\frac43\cdot\pi, \]
+using $\int_0^\pi\sin^3\phi\,\dd\phi=\bigl[-\cos\phi+\frac{\cos^3\phi}{3}\bigr]_0^\pi=\frac43$.
+\finalans{$\dfrac{4\pi}{3}$. (The Divergence Theorem agrees: $\divg\vF=1$, volume $\frac43\pi$.)}
+
+\soln{4.9}{scalar surface integral over pieces}
+The surface $S$ has three parts:
+\[ S_1:\ z=0,\ x^2+y^2\le1;\qquad S_2:\ z=2,\ x^2+y^2\le1;\qquad S_3:\ x^2+y^2=1,\ 0\le z\le2 . \]
+By additivity, $\iint_S=\iint_{S_1}+\iint_{S_2}+\iint_{S_3}$.
+
+\textbf{$S_1$:} $z=0$ throughout, so $\iint_{S_1}z\dS=0$.
+
+\textbf{$S_2$:} $z=2$ throughout, so $\iint_{S_2}z\dS=2\iint_{S_2}1\dS=2\cdot A(S_2)=2\pi$.
+
+\textbf{$S_3$:} as in Example~\ref{ex:4-2} with $R=1$, $\vr(u,v)=\ip{\cos u,\sin u,v}$,
+$0\le u\le2\pi$, $0\le v\le2$, and $\norm{\vr_u\times\vr_v}=1$. With $z=v$:
+\[ \iint_{S_3}z\dS=\int_0^2\!\!\int_0^{2\pi}v\cdot1\,\dd u\,\dd v=2\pi\cdot\frac{2^2}{2}=4\pi . \]
+Combining, $0+2\pi+4\pi$.
+\finalans{$6\pi$.}

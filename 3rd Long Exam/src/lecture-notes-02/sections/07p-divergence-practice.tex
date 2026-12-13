@@ -1,0 +1,95 @@
+% ---------------------------------------------------------------------
+\subsection{Practice problems: the Divergence Theorem}\label{pr:div}
+% ---------------------------------------------------------------------
+In each problem $S$ is a closed surface with outward orientation. Steps:
+conditions $\to$ $\divg\vF$ $\to$ describe $E$ $\to$ triple integral in the
+coordinates that fit $E$.
+
+\practice{6.1}{box} $\vF=\ip{xy,\,yz,\,zx}$; $S$ is the boundary of the box
+$0\le x\le1$, $0\le y\le2$, $0\le z\le3$.
+
+\practice{6.2}{spherical} $\vF=\ip{x^3+y^2,\ y^3+z^2,\ z^3+x^2}$; $S$ is the
+boundary of the solid shell $1\le x^2+y^2+z^2\le4$.
+
+\practice{6.3}{cylindrical} $\vF=\ip{xy^2,\,x^2y,\,z}$; $S$ is the surface of the
+solid bounded by the cylinder $x^2+y^2=4$ and the planes $z=0$ and $z=3$.
+
+\practice{6.4}{cylindrical, curved top} $\vF=\ip{x,\,y,\,z^2}$; $S$ is the surface
+of the solid bounded by the paraboloid $z=4-x^2-y^2$ and the plane $z=0$.
+
+\practice{6.5}{rectangular, slanted top} $\vF=\ip{x^2,\,y^2,\,z^2}$; $S$ is the
+boundary of the tetrahedron bounded by the coordinate planes and $x+y+z=1$.
+
+\practice{6.6}{like the official example} $\vF=\ip{2x,\,y^3,\,z^3}$; $S$ is the
+surface of the solid bounded by the cylinder $y^2+z^2=4$ and the planes $x=0$
+and $x=3$.
+
+Find $\displaystyle\oiint_S\vF\cdot\dvS$ in each case.
+
+\begin{keybox}{Answers}
+6.1~$18$ \quad 6.2~$\frac{372\pi}{5}$ \quad 6.3~$36\pi$ \quad
+6.4~$\frac{112\pi}{3}$ \quad 6.5~$\frac14$ \quad 6.6~$96\pi$
+\end{keybox}
+
+\clearpage
+\subsection{Solutions: the Divergence Theorem}
+
+In every problem below, $E$ is a simple solid, $S$ is its closed, piecewise
+smooth boundary with outward orientation, and the components of $\vF$ have
+continuous partial derivatives on $\R^3$, so
+$\oiint_S\vF\cdot\dvS=\iiint_E\divg\vF\dV$.
+
+\soln{6.1}{Divergence Theorem, rectangular}
+$\divg\vF=\pd{}{x}(xy)+\pd{}{y}(yz)+\pd{}{z}(zx)=y+z+x$. Then
+\[ \iiint_E(x+y+z)\dV=\int_0^3\!\!\int_0^2\!\!\int_0^1(x+y+z)\,\dd x\,\dd y\,\dd z . \]
+Split into three pieces (each is a product of one-variable integrals):
+\[ \iiint_E x\dV=\tfrac12\cdot2\cdot3=3,\qquad \iiint_E y\dV=1\cdot2\cdot3=6,\qquad \iiint_E z\dV=1\cdot2\cdot\tfrac92=9 . \]
+\finalans{$3+6+9=18$.}
+
+\soln{6.2}{Divergence Theorem, spherical, region with a hole}
+$\divg\vF=3x^2+3y^2+3z^2=3\rho^2$. $E$ lies between the spheres $\rho=1$ and
+$\rho=2$; ``outward'' means away from $E$: away from the origin on the outer
+sphere and \emph{toward} the origin on the inner one. $\vF$ is smooth on all of
+$E$ (the hole is not part of $E$, and $\vF$ is a polynomial anyway). With
+$\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$:
+\[ \iiint_E3\rho^2\dV=\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_1^2 3\rho^4\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta
+   =3\cdot\frac{2^5-1^5}{5}\cdot2\cdot2\pi=3\cdot\frac{31}{5}\cdot4\pi . \]
+\finalans{$\dfrac{372\pi}{5}$.}
+
+\soln{6.3}{Divergence Theorem, cylindrical}
+$\divg\vF=\pd{}{x}(xy^2)+\pd{}{y}(x^2y)+\pd{}{z}(z)=y^2+x^2+1=r^2+1$.
+$E=\{0\le r\le2,\ 0\le\theta\le2\pi,\ 0\le z\le3\}$, $\dV=r\,\dd r\,\dd\theta\,\dd z$:
+\[ \int_0^3\!\!\int_0^{2\pi}\!\!\int_0^2(r^2+1)\,r\,\dd r\,\dd\theta\,\dd z
+   =3\cdot2\pi\cdot\Bigl[\frac{r^4}{4}+\frac{r^2}{2}\Bigr]_0^2=3\cdot2\pi\cdot6 . \]
+\finalans{$36\pi$.}
+
+\soln{6.4}{Divergence Theorem, cylindrical with a curved top}
+$\divg\vF=1+1+2z=2+2z$. In cylindrical coordinates the solid is
+$0\le z\le4-r^2$, $0\le r\le2$, $0\le\theta\le2\pi$ (the paraboloid meets $z=0$
+at $r=2$). Then
+\begin{align*}
+  \iiint_E(2+2z)\dV&=\int_0^{2\pi}\!\!\int_0^2\Bigl[2z+z^2\Bigr]_{0}^{4-r^2}r\,\dd r\,\dd\theta
+   =2\pi\int_0^2\Bigl[2(4-r^2)+(4-r^2)^2\Bigr]r\,\dd r .
+\end{align*}
+Let $w=4-r^2$, $r\,\dd r=-\frac12\dd w$ ($w$ from $4$ down to $0$):
+\[ 2\pi\cdot\frac12\int_0^4\bigl(2w+w^2\bigr)\dd w=\pi\Bigl(16+\frac{64}{3}\Bigr)=\frac{112\pi}{3}. \]
+\finalans{$\dfrac{112\pi}{3}$. (Direct check: the paraboloid alone gives $\frac{112\pi}{3}$ and the bottom disk gives $0$ since $\vF\cdot(-\vk)=-z^2=0$ there.)}
+
+\soln{6.5}{Divergence Theorem, rectangular over a tetrahedron}
+$\divg\vF=2x+2y+2z$. As a Type~1 solid,
+$E=\{0\le x\le1,\ 0\le y\le1-x,\ 0\le z\le1-x-y\}$. By symmetry of $E$ in
+$x,y,z$, the three integrals $\iiint_E x\dV$, $\iiint_E y\dV$, $\iiint_E z\dV$
+are equal. The cross-section of $E$ at height $x$ is the triangle
+$y+z\le1-x$, of area $\frac{(1-x)^2}{2}$, so
+\[ \iiint_E x\dV=\int_0^1x\cdot\frac{(1-x)^2}{2}\,\dd x=\frac12\Bigl(\frac12-\frac23+\frac14\Bigr)=\frac1{24}. \]
+Hence $\iiint_E2(x+y+z)\dV=2\cdot3\cdot\frac1{24}$.
+\finalans{$\dfrac14$.}
+
+\soln{6.6}{Divergence Theorem, cylinder along the $x$-axis}
+$\divg\vF=2+3y^2+3z^2$. The cylinder $y^2+z^2=4$ runs along the
+$x$-axis, so use polar coordinates in the $yz$-plane: $y=r\cos\theta$,
+$z=r\sin\theta$, $x=x$, $\dV=r\,\dd r\,\dd\theta\,\dd x$, with $0\le x\le3$,
+$0\le r\le2$, $0\le\theta\le2\pi$. Then $\divg\vF=2+3r^2$ and
+\[ \int_0^3\!\!\int_0^{2\pi}\!\!\int_0^2(2+3r^2)\,r\,\dd r\,\dd\theta\,\dd x
+   =3\cdot2\pi\cdot\Bigl[r^2+\frac{3r^4}{4}\Bigr]_0^2=3\cdot2\pi\cdot(4+12). \]
+\finalans{$96\pi$.}
