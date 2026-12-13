@@ -1,17 +1,18 @@
 """SymPy check of every numerical answer in Lecture Notes 02 (3rd Long Exam).
 
-Run:  python verify.py      (prints each label with its value and OK/FAIL)
+Run:  py -3.13 verify.py      (prints each label with its value and OK/FAIL)
 """
 from sympy import (symbols, sin, cos, pi, sqrt, integrate, Rational, simplify,
-                   Matrix, diff, exp, sympify)
+                   Matrix, diff, exp, sympify, E, log)
 
 t, u, v, x, y, z, r, th, ph, rho = symbols('t u v x y z r theta phi rho', real=True)
 results = []
 
 
 def check(label, got, want):
-    ok = simplify(got - want) == 0
-    results.append(ok)
+    d = simplify(got - want)
+    ok = d.is_zero_matrix if hasattr(d, 'is_zero_matrix') else d == 0
+    results.append(bool(ok))
     print(f"{'OK  ' if ok else 'FAIL'} {label}: {simplify(got)}  (expected {want})")
 
 
@@ -120,25 +121,126 @@ check("WM8 triple", integrate(integrate(integrate(2*x + 2*y + 2*z, (x, 0, 1)), (
 check("WM9", integrate(integrate(2, (v, 0, 3 + 2*cos(u))), (u, 0, 2*pi)), 12*pi)
 check("WM10", integrate(4*sqrt(5), (t, 0, 2*pi)), 8*sqrt(5)*pi)
 
-# ---------------- Extra drills ----------------
-check("D1 xyz ds", integrate(t*2*t*2*t*3, (t, 0, 1)), 3)
-check("D2 y dx + x^2 dy", line([y, x**2, 0], [t, t**2, 0], 0, 1), Rational(5, 6))
-check("D3 Green circle", 4*pi*9, 36*pi)
-a_, b_ = symbols('a b', positive=True)
-check("D4 ellipse area", Rational(1, 2)*integrate(a_*cos(t)*b_*cos(t) + b_*sin(t)*a_*sin(t), (t, 0, 2*pi)), pi*a_*b_)
-check("D5 vortex", line([-y/(x**2 + y**2), x/(x**2 + y**2), 0], [cos(t), sin(t), 0], 0, 2*pi), 2*pi)
-F6 = [y**2*z, 2*x*y*z, x*y**2 + 1]
-f6 = x*y**2*z + z
-check("D6 grad", (Matrix([diff(f6, s) for s in (x, y, z)]) - Matrix(F6)).norm(), 0)
-check("D6", f6.subs({x: 1, y: 1, z: 2}) - f6.subs({x: 0, y: 0, z: 0}), 4)
-check("D7 Stokes sphere cap", line([x*z, y*z, x*y], [cos(t), sin(t), sqrt(3)], 0, 2*pi), 0)
-check("D8 Stokes", integrate(integrate((1 + 2*r*sin(th))*r, (r, 0, 1)), (th, 0, 2*pi)), pi)
-check("D8 direct", line([-y**2, x, z**2], [cos(t), sin(t), 2 - sin(t)], 0, 2*pi), pi)
-check("D9 div cylinder", integrate(integrate(integrate((3*r**2 + 2*z)*r, (r, 0, 1)), (th, 0, 2*pi)), (z, 0, 2)), 7*pi)
-check("D10 capping", 3*integrate(integrate((1 - r**2)*r, (r, 0, 1)), (th, 0, 2*pi)), 3*pi/2)
-check("D10 direct", integrate(integrate((1 + r**2)*r, (r, 0, 1)), (th, 0, 2*pi)), 3*pi/2)
-check("D11 paraboloid area", integrate(integrate(sqrt(1 + 4*r**2)*r, (r, 0, 2)), (th, 0, 2*pi)), pi*(17*sqrt(17) - 1)/6)
-check("D12 z^2 dS sphere", integrate(integrate(cos(ph)**2*sin(ph), (ph, 0, pi)), (th, 0, 2*pi)), 4*pi/3)
-check("D13 div<x,y,z>", div([x, y, z]), 3)
+# =====================================================================
+#  PRACTICE PROBLEMS (one set per chapter, modelled on the official examples)
+# =====================================================================
+def sline(f, rr, a, b):  # scalar line integral
+    sub = {x: rr[0], y: rr[1], z: rr[2]}
+    speed = sqrt(sum(diff(c, t)**2 for c in rr))
+    return integrate(sympify(f).subs(sub, simultaneous=True) * speed, (t, a, b))
+
+
+def grad(f):
+    return Matrix([diff(f, s) for s in (x, y, z)])
+
+
+# ---------------- I. Line integrals ----------------
+check("P1.1", sline(x, [t, t**2, 0], 0, 1), (5*sqrt(5) - 1)/12)
+check("P1.2", sline(2 + x**2*y, [cos(t), sin(t), 0], 0, pi), 2*pi + Rational(2, 3))
+check("P1.3", sline(x*exp(y*z), [t, 2*t, 3*t], 0, 1), sqrt(14)*(exp(6) - 1)/12)
+check("P1.4", line([y**2, x, 0], [4 - t**2, t, 0], -3, 2), Rational(245, 6))
+check("P1.5", line([y, z, x], [t, t, 0], 0, 1) + line([y, z, x], [1, 1, t], 0, 1), Rational(3, 2))
+check("P1.6", line([x*y, y*z, z*x], [t, t**2, t**3], 0, 1), Rational(27, 28))
+F_17 = [3 + 2*x*y, x**2 - 3*y**2, 0]
+f_17 = 3*x + x**2*y - y**3
+check("P1.7 grad", grad(f_17) - Matrix(F_17), Matrix([0, 0, 0]))
+check("P1.7 FTLI", f_17.subs({x: 0, y: -exp(pi)}) - f_17.subs({x: 0, y: 1}), exp(3*pi) + 1)
+check("P1.7 direct", line(F_17, [exp(t)*sin(t), exp(t)*cos(t), 0], 0, pi), exp(3*pi) + 1)
+F_18 = [2*x*z + y**2, 2*x*y, x**2 + 3*z**2]
+f_18 = x**2*z + x*y**2 + z**3
+check("P1.8 curl", curl(F_18), Matrix([0, 0, 0]))
+check("P1.8 grad", grad(f_18) - Matrix(F_18), Matrix([0, 0, 0]))
+check("P1.8", f_18.subs({x: 2, y: 1, z: -1}) - f_18.subs({x: 0, y: 1, z: 2}), -11)
+check("P1.8 direct", line(F_18, [2*t, 1, 2 - 3*t], 0, 1), -11)
+
+# ---------------- II. Green ----------------
+check("P2.1 green", integrate(integrate(2*x*y**3 - x, (y, 0, 2*x)), (x, 0, 1)), Rational(2, 3))
+check("P2.1 direct", line([x*y, x**2*y**3, 0], [t, 0, 0], 0, 1) + line([x*y, x**2*y**3, 0], [1, 2*t, 0], 0, 1)
+      + line([x*y, x**2*y**3, 0], [1 - t, 2 - 2*t, 0], 0, 1), Rational(2, 3))
+check("P2.2", integrate(integrate(1, (y, x**2, sqrt(x))), (x, 0, 1)), Rational(1, 3))
+check("P2.3 green", integrate(integrate(-3*r**2*r, (r, 0, 2)), (th, 0, 2*pi)), -24*pi)
+check("P2.3 direct", line([y**3, -x**3, 0], [2*cos(t), 2*sin(t), 0], 0, 2*pi), -24*pi)
+check("P2.4 direct", sum(line([x*y, x**2 + y, 0], s, 0, 1) for s in
+                         ([0, 2*t, 0], [3*t, 2, 0], [3, 2 - 2*t, 0], [3 - 3*t, 0, 0])), -9)
+check("P2.4 green", -integrate(integrate(x, (x, 0, 3)), (y, 0, 2)), -9)
+check("P2.5 green", integrate(integrate(-3*r**3, (r, 1, 2)), (th, 0, 2*pi)), -Rational(45, 2)*pi)
+check("P2.5 direct", line([y**3, -x**3, 0], [2*cos(t), 2*sin(t), 0], 0, 2*pi)
+      - line([y**3, -x**3, 0], [cos(t), sin(t), 0], 0, 2*pi), -Rational(45, 2)*pi)
+check("P2.6", Rational(1, 2)*line([-y, x, 0], [cos(t)**3, sin(t)**3, 0], 0, 2*pi), 3*pi/8)
+check("P2.7 vortex", line([-y/(x**2 + y**2), x/(x**2 + y**2), 0], [cos(t), sin(t), 0], 0, 2*pi), 2*pi)
+check("P2.7 Qx-Py", simplify(diff(x/(x**2 + y**2), x) - diff(-y/(x**2 + y**2), y)), 0)
+
+# ---------------- III. Curl & divergence ----------------
+F_31 = [x*y*z, 0, -x**2*y]
+check("P3.1 curl", curl(F_31), Matrix([-x**2, 3*x*y, -x*z]))
+check("P3.1 div", div(F_31), y*z)
+F_32 = [exp(x)*sin(y), exp(x)*cos(y), z]
+f_32 = exp(x)*sin(y) + z**2/2
+check("P3.2 curl", curl(F_32), Matrix([0, 0, 0]))
+check("P3.2 grad", grad(f_32) - Matrix(F_32), Matrix([0, 0, 0]))
+check("P3.2", f_32.subs({x: 1, y: pi/2, z: 2}) - f_32.subs({x: 0, y: 0, z: 0}), E + 2)
+check("P3.3 curl", curl([y, x, x*y]), Matrix([x, -y, 0]))
+check("P3.4 div", div([x*sin(y), cos(y), z - x*y]), 1)
+c_35 = curl([z**2, x**2, y**2])
+check("P3.5 curl", c_35, Matrix([2*y, 2*z, 2*x]))
+check("P3.5 at (2,1,2)", c_35.subs({x: 2, y: 1, z: 2}), Matrix([2, 4, 4]))
+check("P3.5 |curl|", c_35.subs({x: 2, y: 1, z: 2}).norm(), 6)
+check("P3.5 div", div([z**2, x**2, y**2]), 0)
+for name, F, dv, cz in [("(a)", [x, y, 0], 2, 0), ("(b)", [-y, x, 0], 0, 2), ("(c)", [0, x, 0], 0, 1)]:
+    check(f"P3.6{name} div", div(F), dv)
+    check(f"P3.6{name} curl", curl(F), Matrix([0, 0, cz]))
+
+# ---------------- IV. Parametric surfaces ----------------
+check("P4.1", integrate(integrate(sqrt(14), (x, 0, 2*y)), (y, 0, 1)), sqrt(14))
+check("P4.2", integrate(integrate(sqrt(1 + 4*r**2)*r, (r, 0, 3)), (th, 0, 2*pi)), pi/6*(37*sqrt(37) - 1))
+sph2 = Matrix([2*sin(ph)*cos(th), 2*sin(ph)*sin(th), 2*cos(ph)])
+n2 = sph2.diff(ph).cross(sph2.diff(th))
+check("P4.3 |n|^2", simplify(n2.dot(n2)), 16*sin(ph)**2)
+check("P4.3", integrate(integrate(4*sin(ph), (ph, 0, pi/3)), (th, 0, 2*pi)), 4*pi)
+hel = Matrix([u*cos(v), u*sin(v), v])
+nh = hel.diff(u).cross(hel.diff(v))
+check("P4.4 n", nh, Matrix([sin(v), -cos(v), u]))
+check("P4.4", integrate(integrate(sqrt(1 + u**2), (u, 0, 1)), (v, 0, pi)), pi/2*(sqrt(2) + log(1 + sqrt(2))))
+check("P4.5", integrate(integrate(y*sqrt(2 + 4*y**2), (y, 0, 2)), (x, 0, 1)), 13*sqrt(2)/3)
+check("P4.6", integrate(integrate(3*cos(ph)*9*sin(ph), (ph, 0, pi/2)), (th, 0, 2*pi)), 27*pi)
+check("P4.7", integrate(integrate((4*r**2*cos(th)*sin(th) + 4 - r**2)*r, (r, 0, 2)), (th, 0, 2*pi)), 8*pi)
+check("P4.8", flux([z, y, x], [sin(ph)*cos(th), sin(ph)*sin(th), cos(ph)], (ph, 0, pi), (th, 0, 2*pi)),
+      Rational(4, 3)*pi)
+check("P4.9", 0 + 2*pi + integrate(integrate(v, (u, 0, 2*pi)), (v, 0, 2)), 6*pi)
+
+# ---------------- V. Stokes ----------------
+F_51 = [x*y, y*z, z*x]
+check("P5.1 curl", curl(F_51), Matrix([-y, -z, -x]))
+check("P5.1 stokes", integrate(integrate(-1, (y, 0, 1 - x)), (x, 0, 1)), -Rational(1, 2))
+check("P5.1 direct", line(F_51, [1 - t, t, 0], 0, 1) + line(F_51, [0, 1 - t, t], 0, 1)
+      + line(F_51, [t, 0, 1 - t], 0, 1), -Rational(1, 2))
+F_52 = [y*z, 2*x*z, exp(x*y)]
+check("P5.2 curl", curl(F_52), Matrix([x*exp(x*y) - 2*x, y - y*exp(x*y), z]))
+check("P5.2 direct", line(F_52, [4*cos(t), -4*sin(t), 5], 0, 2*pi), -80*pi)
+F_53 = [y**2, x, z**2]
+check("P5.3 curl", curl(F_53), Matrix([0, 0, 1 - 2*y]))
+check("P5.3 stokes", integrate(integrate((1 - 2*r*sin(th))*r, (r, 0, 2)), (th, 0, 2*pi)), 4*pi)
+check("P5.3 direct", line(F_53, [2*cos(t), 2*sin(t), 3 - 2*cos(t)], 0, 2*pi), 4*pi)
+F_54 = [2*y*cos(z), exp(x)*sin(z), x*exp(y)]
+check("P5.4 line", line(F_54, [3*cos(t), 3*sin(t), 0], 0, 2*pi), -18*pi)
+check("P5.4 disk", integrate(integrate(curl(F_54)[2].subs({z: 0, x: r*cos(th), y: r*sin(th)})*r,
+                                       (r, 0, 3)), (th, 0, 2*pi)), -18*pi)
+F_55 = [x**2*z**2, y**2*z**2, x*y*z]
+check("P5.5 line", line(F_55, [2*cos(t), 2*sin(t), 4], 0, 2*pi), 0)
+check("P5.5 curl", curl(F_55), Matrix([x*z - 2*y**2*z, 2*x**2*z - y*z, 0]))
+
+# ---------------- VI. Divergence ----------------
+check("P6.1", integrate(div([x*y, y*z, z*x]), (x, 0, 1), (y, 0, 2), (z, 0, 3)), 18)
+check("P6.2 div", div([x**3 + y**2, y**3 + z**2, z**3 + x**2]), 3*(x**2 + y**2 + z**2))
+check("P6.2", integrate(3*rho**4*sin(ph), (rho, 1, 2), (ph, 0, pi), (th, 0, 2*pi)), Rational(372, 5)*pi)
+check("P6.3 div", div([x*y**2, x**2*y, z]), x**2 + y**2 + 1)
+check("P6.3", integrate((r**2 + 1)*r, (r, 0, 2), (th, 0, 2*pi), (z, 0, 3)), 36*pi)
+check("P6.4 div", div([x, y, z**2]), 2 + 2*z)
+check("P6.4", integrate((2 + 2*z)*r, (z, 0, 4 - r**2), (r, 0, 2), (th, 0, 2*pi)), Rational(112, 3)*pi)
+check("P6.4 direct", flux([x, y, z**2], [r*cos(th), r*sin(th), 4 - r**2], (r, 0, 2), (th, 0, 2*pi)),
+      Rational(112, 3)*pi)
+check("P6.5", integrate(div([x**2, y**2, z**2]), (z, 0, 1 - x - y), (y, 0, 1 - x), (x, 0, 1)), Rational(1, 4))
+check("P6.6 div", div([2*x, y**3, z**3]), 2 + 3*y**2 + 3*z**2)
+check("P6.6", integrate((2 + 3*r**2)*r, (r, 0, 2), (th, 0, 2*pi), (x, 0, 3)), 96*pi)
 
 print(f"\n{sum(results)}/{len(results)} checks passed")

@@ -1,0 +1,141 @@
+% ---------------------------------------------------------------------
+\subsection{Practice problems: curl and divergence}\label{pr:curldiv}
+% ---------------------------------------------------------------------
+Use $\curl\vF=\ip{R_y-Q_z,\ P_z-R_x,\ Q_x-P_y}$ and
+$\divg\vF=P_x+Q_y+R_z$, exactly as on the slides.
+
+\practice{3.1}{compute} Find $\curl\vF$ and $\divg\vF$ for
+$\vF(x,y,z)=\ip{xyz,\,0,\,-x^2y}$.
+
+\practice{3.2}{like Ex.~3.2} Show that $\vF=\ip{e^x\sin y,\,e^x\cos y,\,z}$ is
+conservative, find a potential function, and evaluate $\int_C\vF\cdot\dr$ along
+any path from $(0,0,0)$ to $(1,\frac{\pi}{2},2)$.
+
+\practice{3.3}{like Ex.~3.2} Determine whether $\vF=\ip{y,\,x,\,xy}$ is
+conservative.
+
+\practice{3.4}{identity} Is there a vector field $\vG$ on $\R^3$ with
+$\curl\vG=\ip{x\sin y,\,\cos y,\,z-xy}$? Explain.
+
+\practice{3.5}{like the $\ip{2,3,6}$ slide} For $\vF=\ip{z^2,\,x^2,\,y^2}$, find
+$\curl\vF$ at $(2,1,2)$, its magnitude, and the unit vector along the axis of
+rotation. Find $\divg\vF$.
+
+\practice{3.6}{like Ex.~3.1} Each field below is drawn in the $xy$-plane and
+looks the same in every horizontal plane. For each, decide whether $\divg\vF$
+is positive, negative or zero, and whether $\curl\vF=\vzero$ (if not, which way
+it points).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=4pt]},scale=0.72]
+  % arrows are centred on the grid point: from p - v/2 to p + v/2
+  % (a) radial out: <x,y>
+  \begin{scope}
+    \draw[->,black!40] (-2.6,0)--(2.6,0) node[right]{$x$};
+    \draw[->,black!40] (0,-2.6)--(0,2.6) node[above]{$y$};
+    \foreach \i in {-2,-1,0,1,2}{\foreach \j in {-2,-1,0,1,2}{
+      \ifnum\i=0 \ifnum\j=0 \else
+        \draw[->,thick] ({\i-0.11*\i},{\j-0.11*\j})--++({0.22*\i},{0.22*\j});\fi
+      \else
+        \draw[->,thick] ({\i-0.11*\i},{\j-0.11*\j})--++({0.22*\i},{0.22*\j});\fi}}
+    \node at (0,-3.2){(a)};
+  \end{scope}
+  % (b) rotation: <-y,x>
+  \begin{scope}[xshift=6.6cm]
+    \draw[->,black!40] (-2.6,0)--(2.6,0) node[right]{$x$};
+    \draw[->,black!40] (0,-2.6)--(0,2.6) node[above]{$y$};
+    \foreach \i in {-2,-1,0,1,2}{\foreach \j in {-2,-1,0,1,2}{
+      \draw[->,thick] ({\i+0.11*\j},{\j-0.11*\i})--++({-0.22*\j},{0.22*\i});}}
+    \node at (0,-3.2){(b)};
+  \end{scope}
+  % (c) <0,x>
+  \begin{scope}[xshift=13.2cm]
+    \draw[->,black!40] (-2.6,0)--(2.6,0) node[right]{$x$};
+    \draw[->,black!40] (0,-2.6)--(0,2.6) node[above]{$y$};
+    \foreach \i in {-2,-1,1,2}{\foreach \j in {-2,-1,0,1,2}{
+      \draw[->,thick] (\i,{\j-0.15*\i})--++(0,{0.3*\i});}}
+    \node at (0,-3.2){(c)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Fields for Practice~3.6.}
+\end{figure}
+
+\begin{keybox}{Answers}
+3.1~$\curl\vF=\ip{-x^2,\,3xy,\,-xz}$, $\divg\vF=yz$ \quad
+3.2~$f=e^x\sin y+\frac{z^2}{2}$; $e+2$ \quad
+3.3~not conservative, $\curl\vF=\ip{x,-y,0}$ \quad
+3.4~no ($\divg=1\ne0$) \quad
+3.5~$\ip{2,4,4}$, $6$, $\ip{\frac13,\frac23,\frac23}$; $\divg\vF=0$ \quad
+3.6~(a)~$\divg>0$, $\curl=\vzero$; (b)~$\divg=0$, curl along $+\vk$;
+(c)~$\divg=0$, curl along $+\vk$
+\end{keybox}
+
+\clearpage
+\subsection{Solutions: curl and divergence}
+
+\soln{3.1}{curl and divergence formulas}
+$P=xyz$, $Q=0$, $R=-x^2y$. The nine partials we need:
+\[ P_y=xz,\ P_z=xy,\quad Q_x=Q_z=0,\quad R_x=-2xy,\ R_y=-x^2 . \]
+\begin{align*}
+  \curl\vF&=\ip{R_y-Q_z,\ P_z-R_x,\ Q_x-P_y}\\
+          &=\ip{-x^2-0,\ xy-(-2xy),\ 0-xz}=\ip{-x^2,\,3xy,\,-xz},
+\end{align*}
+\[ \divg\vF=P_x+Q_y+R_z=yz+0+0=yz . \]
+\finalans{$\curl\vF=\ip{-x^2,3xy,-xz}$, $\divg\vF=yz$.}
+
+\soln{3.2}{curl test, then potential and FTLI}
+The components have continuous partial derivatives on all of $\R^3$, and
+\begin{align*}
+  R_y-Q_z&=0-0=0,\qquad P_z-R_x=0-0=0,\\
+  Q_x-P_y&=e^x\cos y-e^x\cos y=0 .
+\end{align*}
+So $\curl\vF=\vzero$ and $\vF$ is conservative. Potential:
+$f_x=e^x\sin y\Rightarrow f=e^x\sin y+g(y,z)$; $f_y=e^x\cos y+g_y=e^x\cos y
+\Rightarrow g=h(z)$; $f_z=h'(z)=z\Rightarrow h=\frac{z^2}{2}$. Hence
+\[ f=e^x\sin y+\frac{z^2}{2},\qquad
+   \int_C\vF\cdot\dr=f\bigl(1,\tfrac{\pi}{2},2\bigr)-f(0,0,0)=(e\cdot1+2)-0 . \]
+\finalans{$e+2$.}
+
+\soln{3.3}{curl test}
+$P=y$, $Q=x$, $R=xy$:
+\[ \curl\vF=\ip{R_y-Q_z,\ P_z-R_x,\ Q_x-P_y}=\ip{x-0,\ 0-y,\ 1-1}=\ip{x,\,-y,\,0}\ne\vzero . \]
+Since a conservative field must have $\curl\vF=\vzero$, $\vF$ is \textbf{not}
+conservative. Note that $P_y=Q_x$ holds here; you must check all three pairs.
+\finalans{Not conservative.}
+
+\soln{3.4}{$\divg(\curl\vG)=0$}
+If $\curl\vG=\ip{x\sin y,\,\cos y,\,z-xy}$ for some $\vG$ with continuous
+second partials, then $\divg(\curl\vG)$ would be $0$. But
+\[ \divg\ip{x\sin y,\,\cos y,\,z-xy}=\sin y-\sin y+1=1\ne0 . \]
+\finalans{No such $\vG$ exists.}
+
+\soln{3.5}{reading a curl vector}
+$P=z^2$, $Q=x^2$, $R=y^2$:
+\[ \curl\vF=\ip{R_y-Q_z,\ P_z-R_x,\ Q_x-P_y}=\ip{2y-0,\ 2z-0,\ 2x-0}=\ip{2y,\,2z,\,2x}. \]
+At $(2,1,2)$: $\curl\vF=\ip{2,4,4}$, with magnitude
+$\sqrt{4+16+16}=6$. The axis of rotation is along
+$\frac16\ip{2,4,4}=\ip{\frac13,\frac23,\frac23}$, a tilted axis, not a
+coordinate axis. Also $\divg\vF=\pd{}{x}z^2+\pd{}{y}x^2+\pd{}{z}y^2=0$.
+\finalans{$\ip{2,4,4}$; magnitude $6$; axis $\ip{\frac13,\frac23,\frac23}$; $\divg\vF=0$.}
+
+\soln{3.6}{reading div and curl from a picture}
+Write $\vF=\ip{P,Q,0}$ with $P,Q$ depending on $x,y$ only, so
+$\divg\vF=P_x+Q_y$ and $\curl\vF=\ip{0,0,Q_x-P_y}$.
+
+\textbf{(a)} Arrows point away from the origin and get longer farther out (model
+$\vF=\ip{x,y}$). The horizontal part grows with $x$ ($P_x>0$) and the vertical
+part grows with $y$ ($Q_y>0$): $\divg\vF>0$ (a source). There is no swirl:
+$Q_x=P_y=0$, so $\curl\vF=\vzero$.
+
+\textbf{(b)} Arrows circle the origin counterclockwise (model $\vF=\ip{-y,x}$).
+$P=-y$ does not change with $x$ and $Q=x$ does not change with $y$:
+$\divg\vF=0$. But $Q_x=1>0$ (counterclockwise push) and $P_y=-1<0$ (also
+counterclockwise), so $Q_x-P_y=2$: $\curl\vF=\ip{0,0,2}$, pointing in the
+\textbf{positive $z$-direction} (out of the page).
+
+\textbf{(c)} Arrows are vertical, pointing down on the left and up on the right,
+and do not change along a vertical line (model $\vF=\ip{0,x}$). $Q_y=0$, so
+$\divg\vF=0$. The upward flow gets stronger as $x$ increases: $Q_x>0$, a
+counterclockwise push, so $\curl\vF=\ip{0,0,1}$, along $+\vk$.
+\finalans{(a) $\divg>0$, $\curl=\vzero$;\ (b) $\divg=0$, $+\vk$;\ (c) $\divg=0$, $+\vk$.}

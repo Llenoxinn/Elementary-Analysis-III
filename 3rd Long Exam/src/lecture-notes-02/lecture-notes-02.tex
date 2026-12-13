@@ -1,9 +1,10 @@
 % =====================================================================
 %  MATH 55 -- Lecture Notes & Reviewer No. 2 (Third Long Examination)
 %  Official Synthesis Review: "8 Vector Calculus: Synthesis and
-%  Problem-Solving Review" + the "Which method should we use?" set.
+%  Problem-Solving Review": official examples solved in full, a practice
+%  set + solutions per topic, and the "Which method" set as a supplement.
 %  Build: latexmk -pdf -outdir=build lecture-notes-02.tex
-%  Check: python verify.py   (SymPy check of every numerical answer)
+%  Check: py -3.13 verify.py   (SymPy check of every answer)
 % =====================================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -22,6 +23,9 @@
 \newcommand{\why}{\par\noindent\textbf{Justification.}\ }
 \newcommand{\alts}{\par\smallskip\noindent\textbf{Other valid methods.}\ }
 \newcommand{\setup}{\par\smallskip\noindent\textbf{Set-up.}\ }
+% Practice problems (end of Chapters 2-7) and their solutions
+\newcommand{\practice}[2]{\par\medskip\noindent\textbf{Practice #1.}\ {\small\textit{[#2]}}\ }
+\newcommand{\soln}[2]{\par\bigskip\noindent\textbf{Solution to Practice #1.}\ {\small\textit{(Method: #2.)}}\par\smallskip\noindent\ignorespaces}
 
 \begin{document}
 \pagenumbering{roman}
@@ -29,24 +33,22 @@
 \makenotestitle{Synthesis and Problem-Solving Review}
   {Line Integrals, Green's Theorem, Curl and Divergence, Parametric Surfaces, Stokes' Theorem, and the Divergence Theorem}
   {MATH 55: Elementary Analysis III -- Third Long Examination}
-  {\textbf{About these notes.} These notes follow the \emph{official}
-   review deck from the Mathematics Program, \emph{8 Vector Calculus:
-   Synthesis and Problem-Solving Review}, and the official problem set
-   \emph{Which method should we use?} Every example on the slides is worked
-   again in full, with the steps the slides skip written out, and the few
-   typographical errors on the slides are corrected (Chapter~10). The ten
-   official \emph{Which method} problems get a full method analysis
-   \emph{and} a complete evaluation, and Chapter~9 adds thirteen more drills
-   in the same format so that every topic is covered.\par\medskip
-   \textbf{Scope.} The official deck lists six topics: (I)~Line Integrals,
-   (II)~Green's Theorem, (III)~Curl \& Divergence, (IV)~Parametric
-   Surfaces, (V)~Stokes' Theorem, and (VI)~the Divergence Theorem.
-   \emph{Line integrals and the Fundamental Theorem for Line Integrals are
-   part of this exam.}\par\medskip
-   \textbf{How to use.} Chapter~1 is a one-page map of the whole exam.
-   Chapters~2--7 follow the deck topic by topic. For Chapters~8--9, cover
-   the solution, decide the method yourself, then compare. Every numerical
-   answer is checked by \texttt{verify.py} (SymPy) in the source folder.}
+  {\textbf{About these notes.} One reviewer for the whole exam, built from
+   the \emph{official} review deck of the Mathematics Program, \emph{8 Vector
+   Calculus: Synthesis and Problem-Solving Review}. The focus is
+   \textbf{solving}. Every example on the slides is worked again in full, using
+   the same steps and notation as the slides. Each topic then ends with a
+   practice set modelled on those examples (41 problems in all), an answer
+   key, and complete step-by-step solutions.\par\medskip
+   \textbf{Scope.} The six topics of the deck: (I)~Line Integrals (with the
+   FTLI), (II)~Green's Theorem, (III)~Curl \& Divergence, (IV)~Parametric
+   Surfaces, (V)~Stokes' Theorem, (VI)~the Divergence Theorem.\par\medskip
+   \textbf{How to use.} Chapters~2--7 follow the deck topic by topic. Read the
+   theory and the official examples, then do the practice set \emph{on paper}
+   before turning the page to the answers and solutions. Chapter~8 (the
+   official \emph{Which method} set, fully solved) is a supplement, and
+   Chapter~9 lists slide typos and common mistakes. Every answer is checked
+   by \texttt{verify.py} (SymPy) in the source folder.}
 
 \tableofcontents
 \clearpage
@@ -54,13 +56,18 @@
 
 \input{sections/01-overview}
 \input{sections/02-line-integrals}
+\input{sections/02p-line-practice}
 \input{sections/03-greens-theorem}
+\input{sections/03p-green-practice}
 \input{sections/04-curl-divergence}
+\input{sections/04p-curldiv-practice}
 \input{sections/05-surfaces}
+\input{sections/05p-surfaces-practice}
 \input{sections/06-stokes}
+\input{sections/06p-stokes-practice}
 \input{sections/07-divergence}
+\input{sections/07p-divergence-practice}
 \input{sections/08-which-method}
-\input{sections/09-drills}
 \input{sections/10-errata-checklist}
 
 \end{document}
