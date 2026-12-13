@@ -2,7 +2,7 @@
 #
 # Requirements: a TeX distribution with latexmk (MiKTeX or TeX Live) on PATH.
 # Usage (from anywhere):   powershell -ExecutionPolicy Bypass -File ".\src\build.ps1"
-# Optional:                 -Only lecture-notes-01     (build a single document)
+# Optional:                 -Only lecture-notes-02     (build a single document)
 #                           -Figures                   (regenerate matplotlib figures first)
 param(
     [string]$Only = "",
