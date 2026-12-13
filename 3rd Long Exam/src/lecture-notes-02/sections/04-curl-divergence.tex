@@ -22,6 +22,52 @@ sign: $-\bigl(R_x-P_z\bigr)=P_z-R_x$. Forgetting it is the most common
 curl error.
 \end{warning}
 
+\begin{strategy}{Solving process (curl and divergence)}
+\begin{enumerate}
+  \item[\textbf{1.}] Write $P$, $Q$, $R$ separately.
+  \item[\textbf{2.}] Make a list of the six partials the curl needs:
+        $R_y,\ Q_z,\ P_z,\ R_x,\ Q_x,\ P_y$ (and $P_x,\ Q_y,\ R_z$ for the divergence).
+  \item[\textbf{3.}] Assemble: $\curl\vF=\ip{R_y-Q_z,\ P_z-R_x,\ Q_x-P_y}$,\quad
+        $\divg\vF=P_x+Q_y+R_z$.
+\end{enumerate}
+\end{strategy}
+
+\begin{example}[Group slides: curl and divergence]\label{ex:curl1}
+For $\vF(x,y,z)=xz\,\vi+xyz\,\vj-y^2\,\vk$, find $\curl\vF$ and $\divg\vF$.
+\end{example}
+\begin{solution}
+\step{1}{} $P=xz$, $Q=xyz$, $R=-y^2$.
+\step{2}{Partials.}
+\begin{gather*}
+  R_y=-2y,\quad Q_z=xy,\quad P_z=x,\quad R_x=0,\quad Q_x=yz,\quad P_y=0;\\
+  P_x=z,\quad Q_y=xz,\quad R_z=0 .
+\end{gather*}
+\step{3}{Assemble.}
+\begin{align*}
+  \curl\vF&=\ip{R_y-Q_z,\ P_z-R_x,\ Q_x-P_y}=\ip{-2y-xy,\ \ x-0,\ \ yz-0}=\ip{-2y-xy,\ x,\ yz},\\
+  \divg\vF&=P_x+Q_y+R_z=z+xz+0=z+xz .
+\end{align*}
+\finalans{$\curl\vF=\ip{-y(2+x),\,x,\,yz}$, $\divg\vF=z+xz$.}
+\end{solution}
+
+\begin{example}[Group slides: practice problem]\label{ex:curldiv-prac}
+For $\vF(x,y,z)=x^2y\,\vi-(z^3-3x)\,\vj+4y^2\,\vk$, find $\curl\vF$ and $\divg\vF$.
+\end{example}
+\begin{solution}
+\step{1}{} $P=x^2y$, $Q=-z^3+3x$, $R=4y^2$.
+\step{2}{Partials.}
+\begin{gather*}
+  R_y=8y,\quad Q_z=-3z^2,\quad P_z=0,\quad R_x=0,\quad Q_x=3,\quad P_y=x^2;\\
+  P_x=2xy,\quad Q_y=0,\quad R_z=0 .
+\end{gather*}
+\step{3}{Assemble.}
+\begin{align*}
+  \curl\vF&=\ip{8y-(-3z^2),\ \ 0-0,\ \ 3-x^2}=\ip{8y+3z^2,\ 0,\ 3-x^2},\\
+  \divg\vF&=2xy+0+0=2xy .
+\end{align*}
+\finalans{$\curl\vF=\ip{8y+3z^2,\,0,\,3-x^2}$, $\divg\vF=2xy$.}
+\end{solution}
+
 \subsection{What the curl measures: rotation}
 
 Put a tiny paddle wheel in the flow, with its axle along $\vk$ (rotation in
