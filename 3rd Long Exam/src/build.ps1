@@ -15,7 +15,6 @@ $dest = Split-Path $src -Parent
 
 # folder name -> output PDF name
 $docs = [ordered]@{
-    "lecture-notes-01" = "Lecture Notes 01.pdf"
     "lecture-notes-02" = "Lecture Notes 02.pdf"
 }
 
