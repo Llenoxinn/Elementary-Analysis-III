@@ -2,20 +2,16 @@
 \section{Supplement: Which Method Should We Use?}\label{ch:which}
 % =====================================================================
 
-This chapter is a \emph{supplement}. The solving practice is in the
-practice sets at the end of Chapters~2--7; this official set adds the habit
-of naming the method first. Every problem is still solved to the end.
+This is the official problem set \emph{Which method should we use?}. The
+official directions ask only for the method, a justification and the set-up.
+Here every problem gets a short method box \emph{and then a complete
+solution}, step by step, with the bounds explained and every integral carried
+out to the end, exactly as in Chapters~2--7.
 
 \textbf{Directions (official).} Identify the most appropriate formula,
 theorem, or computational process. Justify your choice by checking its
 conditions. If another method is valid, explain whether it is less convenient
 or equally suitable. Then set up the integral (or the equivalent expression).
-\emph{Do not evaluate.}
-
-The official answers stop at the set-up. Below, each problem has the method
-card (method, justification, other valid methods, set-up) and then a full
-\textbf{evaluation}, so you can also use the set as computation practice.
-Where an alternative method was used as a check, it is noted.
 
 % ---------------------------------------------------------------------
 \subsection{Problem 1 -- Green's Theorem on a triangle}
@@ -24,20 +20,31 @@ Evaluate $\displaystyle\oint_C(x^2-y)\,\dd x+(x+y^2)\,\dd y$, where $C$ is the
 positively oriented boundary of the triangle with vertices $(0,0)$, $(2,0)$,
 $(0,2)$.
 \end{problem}
-\begin{methodcard}{Green's Theorem (circulation form)}
-\why The curve is simple, closed, planar and counterclockwise. The polynomial
-components have continuous first partial derivatives. With $P=x^2-y$ and
-$Q=x+y^2$: $Q_x-P_y=1-(-1)=2$.
-\alts Direct line integration is valid, but needs three separate
-parametrizations and three integrals. Green's Theorem reduces them to one
-double integral with a constant integrand.
-\setup
-$\displaystyle\oint_C P\,\dd x+Q\,\dd y=\iint_D(Q_x-P_y)\dA=\int_0^2\!\!\int_0^{2-x}2\,\dd y\,\dd x .$
+\begin{methodcard}{Green's Theorem}
+\why $C$ is a simple, closed, piecewise-smooth plane curve, positively
+oriented, and $P,Q$ are polynomials. Green turns three line integrals into one
+double integral. (Direct parametrization of the three sides is valid but longer.)
 \end{methodcard}
-\stepx{Evaluation.}
-The hypotenuse is $x+y=2$, so $0\le y\le2-x$. The integrand is constant:
-$\iint_D2\dA=2\cdot A(D)=2\cdot\frac12(2)(2)=4$.
+\begin{solution}
+\step{1}{$P$ and $Q$.} $P=x^2-y$, $Q=x+y^2$.
+
+\step{2}{Conditions and orientation.} A triangle: closed, simple, piecewise
+smooth. ``Positively oriented'' means counterclockwise, so the sign is $+$.
+
+\step{3}{Spin.} $Q_x=1$, $P_y=-1$, so $Q_x-P_y=1-(-1)=2$.
+
+\step{4}{Bounds.} The slanted side joins $(2,0)$ and $(0,2)$: slope
+$\frac{2-0}{0-2}=-1$, so $y=2-x$. A vertical strip at $x$ starts on the
+$x$-axis ($y=0$) and ends on the slanted side ($y=2-x$); $x$ runs from $0$ to $2$:
+$D=\{0\le x\le2,\ 0\le y\le2-x\}$.
+
+\step{5}{Integrate.}
+\[
+  \int_0^2\!\!\int_0^{2-x}2\,\dd y\,\dd x=\int_0^2\Bigl[2y\Bigr]_0^{2-x}\dd x
+  =\int_0^2(4-2x)\,\dd x=\Bigl[4x-x^2\Bigr]_0^2=8-4=4 .
+\]
 \finalans{$4$. (Check by the three segments: $\frac83+4-\frac83=4$.)}
+\end{solution}
 
 % ---------------------------------------------------------------------
 \subsection{Problem 2 -- Flux out of a sphere}
@@ -46,26 +53,32 @@ Evaluate $\displaystyle\iint_S\vF\cdot\dvS$, where $\vF=\ip{x^3,y^3,z^3}$ and
 $S$ is the sphere $x^2+y^2+z^2=4$, oriented outward.
 \end{problem}
 \begin{methodcard}{Divergence Theorem}
-\why The sphere is a closed, outward-oriented surface bounding a solid ball,
-and the polynomial field is continuously differentiable. Its divergence is
-$3x^2+3y^2+3z^2=3(x^2+y^2+z^2)$.
-\alts Direct flux integration is valid using a spherical parametrization,
-but the dot product contains fourth powers of trigonometric functions. The
-Divergence Theorem reduces the field to a radial polynomial. A cylindrical
-triple integral is also valid, just less natural.
-\setup
-$\displaystyle\iiint_E3(x^2+y^2+z^2)\dV=\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^2 3\rho^4\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$
-\quad(here $3\rho^2\cdot\rho^2\sin\phi$).
+\why The sphere is a closed surface, oriented outward, around the solid ball,
+and $\vF$ is a polynomial field. The divergence becomes a simple radial
+expression. (Direct flux with the spherical parametrization is valid but has
+fourth powers of sines and cosines.)
 \end{methodcard}
-\stepx{Evaluation.}
-The three integrals separate:
+\begin{solution}
+\step{1}{Conditions.} Closed, outward, smooth field: the theorem applies,
+$\oiint_S\vF\cdot\dvS=\iiint_E\divg\vF\dV$.
+
+\step{2}{Divergence.}
+$\divg\vF=\pd{}{x}(x^3)+\pd{}{y}(y^3)+\pd{}{z}(z^3)=3x^2+3y^2+3z^2=3(x^2+y^2+z^2)=3\rho^2$.
+
+\step{3}{Bounds.} $x^2+y^2+z^2=4$ is a sphere of radius $\sqrt4=2$. The whole
+ball: $0\le\rho\le2$ (centre to surface), $0\le\phi\le\pi$ (north pole to south
+pole), $0\le\theta\le2\pi$ (once around), with $\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$.
+
+\step{4}{Integrate.}
 \[
-  \int_0^2 3\rho^4\,\dd\rho=\frac{3\cdot32}{5}=\frac{96}{5},\qquad
-  \int_0^{\pi}\sin\phi\,\dd\phi=2,\qquad
-  \int_0^{2\pi}\dd\theta=2\pi .
+  \int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^2 3\rho^2\cdot\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta
+  =\int_0^{2\pi}\!\!\int_0^{\pi}\Bigl[\frac{3\rho^5}{5}\Bigr]_0^2\sin\phi\,\dd\phi\,\dd\theta
+  =\int_0^{2\pi}\!\!\int_0^{\pi}\frac{96}{5}\sin\phi\,\dd\phi\,\dd\theta .
 \]
-\finalans{$\dfrac{96}{5}\cdot2\cdot2\pi=\dfrac{384\pi}{5}$ (confirmed by direct
-flux with $\vr(\phi,\theta)$).}
+$\phi$-integral: $\frac{96}{5}\bigl[-\cos\phi\bigr]_0^{\pi}=\frac{96}{5}\bigl(1-(-1)\bigr)=\frac{192}{5}$.
+$\theta$-integral: $\int_0^{2\pi}\frac{192}{5}\,\dd\theta=\frac{192}{5}\cdot2\pi$.
+\finalans{$\dfrac{384\pi}{5}$.}
+\end{solution}
 
 % ---------------------------------------------------------------------
 \subsection{Problem 3 -- Stokes on a tilted ellipse}
@@ -74,23 +87,33 @@ Evaluate $\displaystyle\oint_C\vF\cdot\dr$, where $\vF=\ip{y,z,x}$ and $C$ is
 the intersection of the plane $x+y+z=1$ and the cylinder $x^2+y^2=1$,
 oriented counterclockwise as viewed from above.
 \end{problem}
-\begin{methodcard}{Stokes' Theorem}
-\why The curve is closed in space and bounds the planar piece $z=1-x-y$
-inside the cylinder. Its upward orientation induces the given orientation on
-$C$. The field is smooth and $\curl\vF=\ip{R_y-Q_z,\,P_z-R_x,\,Q_x-P_y}=\ip{-1,-1,-1}$.
-\alts Direct line integration is valid with
-$\vr(t)=\ip{\cos t,\sin t,1-\cos t-\sin t}$, but involves expanding products
-of trigonometric terms. Stokes gives a constant integrand on a disk.
-\setup
-With $\vr(x,y)=\ip{x,y,1-x-y}$ the upward normal is
-$\ip{-g_x,-g_y,1}=\ip{1,1,1}$, so
-$\displaystyle\oint_C\vF\cdot\dr=\iint_D(-3)\dA=\int_0^{2\pi}\!\!\int_0^1-3r\,\dd r\,\dd\theta .$
+\begin{methodcard}{Stokes' Theorem (surface side)}
+\why $C$ is a closed space curve bounding the flat piece of the plane inside
+the cylinder; the curl is constant. (Direct line integration with
+$\vr(t)=\ip{\cos t,\sin t,1-\cos t-\sin t}$ is valid but has more trigonometry.)
 \end{methodcard}
-\stepx{Evaluation.}
-$\curl\vF\cdot\ip{1,1,1}=-3$, constant, so the answer is
-$-3\cdot A(D)=-3\cdot\pi\cdot1^2$.
-\finalans{$-3\pi$. (Direct check: $\vF\cdot\vr'=-\sin^2t-2\cos^2t+\cos t$,
-whose integral over $[0,2\pi]$ is $-\pi-2\pi=-3\pi$.)}
+\begin{solution}
+\step{1}{Curl.} $P=y$, $Q=z$, $R=x$. Partials: $R_y=0$, $Q_z=1$, $P_z=0$,
+$R_x=1$, $Q_x=0$, $P_y=1$. So
+$\curl\vF=\ip{0-1,\ 0-1,\ 0-1}=\ip{-1,\,-1,\,-1}$.
+
+\step{2}{Surface and $\dvS$.} $S$: the part of the plane inside the cylinder;
+solve for $z$: $z=g(x,y)=1-x-y$. $C$ is counterclockwise from above, so the
+normal is \textbf{upward}. $g_x=-1$, $g_y=-1$, so
+$\dvS=\ip{-g_x,-g_y,1}\dA=\ip{1,1,1}\dA$.
+
+\step{3}{Region $D$.} Looking down, $S$ covers the inside of the cylinder:
+$x^2+y^2\le1$. Polar: $0\le r\le1$, $0\le\theta\le2\pi$.
+
+\step{4}{Dot product.} $\ip{-1,-1,-1}\cdot\ip{1,1,1}=-3$ (no $z$ to replace).
+
+\step{5}{Integrate.}
+\[
+  \int_0^{2\pi}\!\!\int_0^1(-3)\,r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[-\frac{3r^2}{2}\Bigr]_0^1\dd\theta
+  =\int_0^{2\pi}\Bigl(-\frac32\Bigr)\dd\theta=-\frac32\cdot2\pi=-3\pi .
+\]
+\finalans{$-3\pi$. (Direct check: $\vF\cdot\vr'=-\sin^2t-2\cos^2t+\cos t$, whose integral over $[0,2\pi]$ is $-\pi-2\pi+0=-3\pi$.)}
+\end{solution}
 
 % ---------------------------------------------------------------------
 \subsection{Problem 4 -- Flux of a curl through a hemisphere}\label{sec:wm4}
@@ -99,24 +122,35 @@ Evaluate $\displaystyle\iint_S(\grad\times\vF)\cdot\dvS$, where
 $\vF=\ip{-y,x,z}$ and $S$ is the upper hemisphere of $x^2+y^2+z^2=9$, oriented
 upward (outward).
 \end{problem}
-\begin{methodcard}{Stokes' Theorem (reverse direction)}
-\why The integrand is the flux of a curl. The hemisphere is oriented and has
-boundary $C:x^2+y^2=9$, $z=0$, which is counterclockwise as viewed from above
-for the upward normal. The field is smooth.
-\alts Direct flux integration is valid and equally convenient here: the curl
-is $\ip{0,0,2}$, so the upward graph formula gives $\iint_D2\dA$. Swapping the
-hemisphere for the flat disk $x^2+y^2\le9$ (upward) is a third route. Stokes
-avoids parametrizing the hemisphere and gives a constant one-dimensional
-integrand. All of these deserve full credit.
-\setup
-Let $\vr(t)=\ip{3\cos t,3\sin t,0}$, $0\le t\le2\pi$:
-$\displaystyle\iint_S(\grad\times\vF)\cdot\dvS=\oint_C\vF\cdot\dr=\int_0^{2\pi}9\,\dd t .$
+\begin{methodcard}{Stokes' Theorem in reverse (walk the edge)}
+\why The integrand is the curl of $\vF$ through an oriented surface, so only
+the boundary circle matters. (Swapping the hemisphere for the flat disk, or
+computing the curl flux directly, are equally valid; see the check below.)
 \end{methodcard}
-\stepx{Evaluation.}
-On $C$, $\vF=\ip{-3\sin t,3\cos t,0}$ and $\vr'=\ip{-3\sin t,3\cos t,0}$, so
-$\vF\cdot\vr'=9\sin^2t+9\cos^2t=9$, and $\int_0^{2\pi}9\,\dd t=18\pi$.
-Disk check: $\iint_{x^2+y^2\le9}\ip{0,0,2}\cdot\vk\dA=2\cdot9\pi=18\pi$.
+\begin{solution}
+\step{1}{Find the edge $C$.} The upper hemisphere ends where $z=0$:
+$x^2+y^2=9$, a circle of radius $3$ in the $xy$-plane. The upward normal makes
+$C$ counterclockwise from above.
+
+\step{2}{Parametrize and differentiate.} $\vr(t)=\ip{3\cos t,\ 3\sin t,\ 0}$,
+$0\le t\le2\pi$ (radius $3$, one full CCW turn);
+$\vr'(t)=\ip{-3\sin t,\ 3\cos t,\ 0}$.
+
+\step{3}{Substitute.} $x=3\cos t$, $y=3\sin t$, $z=0$:
+\[ \vF(\vr(t))=\ip{-y,\,x,\,z}=\ip{-3\sin t,\ 3\cos t,\ 0}. \]
+
+\step{4}{Dot product.}
+$\vF\cdot\vr'=(-3\sin t)(-3\sin t)+(3\cos t)(3\cos t)+0=9\sin^2t+9\cos^2t=9$.
+
+\step{5}{Integrate.}
+$\displaystyle\int_0^{2\pi}9\,\dd t=\Bigl[9t\Bigr]_0^{2\pi}=18\pi$.
 \finalans{$18\pi$.}
+\end{solution}
+\begin{altmethod}
+Swap $S$ for the flat disk $x^2+y^2\le9$, $z=0$, upward ($\dvS=\ip{0,0,1}\dA$).
+$\curl\vF=\ip{0-0,\ 0-0,\ 1-(-1)}=\ip{0,0,2}$, so the dot product is $2$ and
+$\int_0^{2\pi}\!\int_0^3 2r\,\dd r\,\dd\theta=\int_0^{2\pi}\bigl[r^2\bigr]_0^3\dd\theta=\int_0^{2\pi}9\,\dd\theta=18\pi$.
+\end{altmethod}
 
 % ---------------------------------------------------------------------
 \subsection{Problem 5 -- Flux through an open paraboloid patch}
@@ -124,23 +158,41 @@ Disk check: $\iint_{x^2+y^2\le9}\ip{0,0,2}\cdot\vk\dA=2\cdot9\pi=18\pi$.
 Evaluate $\displaystyle\iint_S\vF\cdot\dvS$, where $\vF=\ip{xy,yz,zx}$ and $S$
 is the part of $z=4-x^2-y^2$ above $0\le x\le1$, $0\le y\le1$, oriented upward.
 \end{problem}
-\begin{methodcard}{Direct vector surface integration}
-\why The surface is open, so the Divergence Theorem cannot be applied to it
-alone. Stokes' Theorem does not apply directly either: the integrand is not
-given as a curl (indeed $\divg\vF=x+y+z\ne0$, so $\vF$ is not a curl of
-anything). Use the upward normal $\ip{2x,2y,1}$.
-\alts The Divergence Theorem can be used indirectly by adding the bottom and
-the four vertical sides to close the surface, then subtracting their fluxes.
-That needs a triple integral and up to five extra surface integrals. Direct
-integration needs one double integral.
-\setup
-With $g=4-x^2-y^2$:
-$\displaystyle\iint_S\vF\cdot\dvS=\int_0^1\!\!\int_0^1\bigl(2x^2y+2y^2g+xg\bigr)\,\dd y\,\dd x .$
+\begin{methodcard}{Direct flux integral}
+\why $S$ is open (no bottom, no sides), so the Divergence Theorem cannot be
+used on it alone; the integrand is not given as a curl, so Stokes does not
+apply. Closing the surface would need five extra surfaces.
 \end{methodcard}
-\stepx{Evaluation.}
-This is Example~\ref{ex:4-4}: expanding gives
-$2x^2y+8y^2-2x^2y^2-2y^4+4x-x^3-xy^2$, whose integral over the unit square is
+\begin{solution}
+\step{1}{Parametrize.} $\vr(x,y)=\ip{x,\,y,\,4-x^2-y^2}$.
+
+\step{2}{Bounds.} ``Above the square'' means the shadow is the square
+$0\le x\le1$, $0\le y\le1$.
+
+\step{3}{Normal.} $\vr_x=\ip{1,0,-2x}$, $\vr_y=\ip{0,1,-2y}$:
+\[
+  \vr_x\times\vr_y=\vi\bigl(0\cdot(-2y)-(-2x)\cdot1\bigr)-\vj\bigl(1\cdot(-2y)-(-2x)\cdot0\bigr)+\vk\bigl(1\cdot1-0\cdot0\bigr)=\ip{2x,\,2y,\,1}.
+\]
+\step{4}{Orientation.} $z$-component $+1>0$: upward, as required.
+
+\step{5}{Dot product.} On $S$, $\vF=\ip{xy,\ y(4-x^2-y^2),\ x(4-x^2-y^2)}$:
+\begin{align*}
+  \vF\cdot\ip{2x,2y,1}&=2x^2y+2y^2(4-x^2-y^2)+x(4-x^2-y^2)\\
+  &=2x^2y+8y^2-2x^2y^2-2y^4+4x-x^3-xy^2 .
+\end{align*}
+\step{6}{Integrate.} Inner integral in $x$ ($y$ held constant):
+\begin{align*}
+  &\Bigl[\frac{2x^3y}{3}+8y^2x-\frac{2x^3y^2}{3}-2y^4x+2x^2-\frac{x^4}{4}-\frac{x^2y^2}{2}\Bigr]_0^1\\
+  &\qquad=\frac{2y}{3}+8y^2-\frac{2y^2}{3}-2y^4+2-\frac14-\frac{y^2}{2}
+   =\frac{2y}{3}+\frac{41}{6}y^2-2y^4+\frac74 .
+\end{align*}
+Outer integral in $y$:
+\[
+  \Bigl[\frac{y^2}{3}+\frac{41y^3}{18}-\frac{2y^5}{5}+\frac{7y}{4}\Bigr]_0^1
+  =\frac13+\frac{41}{18}-\frac25+\frac74=\frac{60+410-72+315}{180}=\frac{713}{180}.
+\]
 \finalans{$\dfrac{713}{180}$.}
+\end{solution}
 
 % ---------------------------------------------------------------------
 \subsection{Problem 6 -- Scalar surface integral over a plane}
@@ -149,26 +201,39 @@ Evaluate $\displaystyle\iint_S xyz\dS$, where $S$ is the portion of the plane
 $x+y+z=4$ lying in the first octant.
 \end{problem}
 \begin{methodcard}{Scalar surface integral (graph formula)}
-\why The integrand is a scalar, not a vector flux. Write $z=4-x-y$; the area
-factor is $\sqrt{1+z_x^2+z_y^2}=\sqrt{1+1+1}=\sqrt3$. The projection is the
-triangle $x,y\ge0$, $x+y\le4$.
-\alts The general parametric formula with $\vr(u,v)=\ip{u,v,4-u-v}$ is equally
-valid and equally convenient; it gives the same factor $\sqrt3$. Green,
-Stokes and Divergence do not apply to a scalar surface integral.
-\setup
-$\displaystyle\iint_S xyz\dS=\int_0^4\!\!\int_0^{4-x}\sqrt3\,xy(4-x-y)\,\dd y\,\dd x .$
+\why The integrand is a scalar function, not a vector field, so none of the
+theorems apply. The plane is a graph $z=4-x-y$.
 \end{methodcard}
-\stepx{Evaluation.}
-Let $a=4-x$. The inner integral is
+\begin{solution}
+\step{1}{Graph.} $z=g(x,y)=4-x-y$.
+
+\step{2}{Shadow and bounds.} First octant: $x,y,z\ge0$; $z\ge0$ means
+$x+y\le4$. The plane meets the floor along $x+y=4$, which hits the axes at
+$(4,0)$ and $(0,4)$. A vertical strip at $x$ goes from $y=0$ to $y=4-x$; $x$
+from $0$ to $4$.
+
+\step{3}{$\dS$.} $z_x=-1$, $z_y=-1$: $\dS=\sqrt{1+1+1}\dA=\sqrt3\dA$.
+
+\step{4}{Replace $z$.} $xyz=xy(4-x-y)$.
+
+\step{5}{Integrate.}
+$\displaystyle\iint_S xyz\dS=\sqrt3\int_0^4\!\!\int_0^{4-x}xy(4-x-y)\,\dd y\,\dd x$.
+
+\emph{Inner integral.} Write $a=4-x$ (a constant in the $y$-integral), so
+$xy(4-x-y)=x(ay-y^2)$:
 \[
-  x\int_0^{a}y(a-y)\,\dd y=x\Bigl(\frac{a^3}{2}-\frac{a^3}{3}\Bigr)=\frac{x(4-x)^3}{6}.
+  x\int_0^{a}(ay-y^2)\,\dd y=x\Bigl[\frac{ay^2}{2}-\frac{y^3}{3}\Bigr]_0^{a}
+  =x\Bigl(\frac{a^3}{2}-\frac{a^3}{3}\Bigr)=\frac{x\,a^3}{6}=\frac{x(4-x)^3}{6}.
 \]
-With $w=4-x$:
-\[
-  \frac16\int_0^4(4-w)w^3\,\dd w=\frac16\Bigl(4\cdot\frac{4^4}{4}-\frac{4^5}{5}\Bigr)
-  =\frac16\Bigl(256-\frac{1024}{5}\Bigr)=\frac{128}{15}.
-\]
-\finalans{$\sqrt3\cdot\dfrac{128}{15}=\dfrac{128\sqrt3}{15}$.}
+\emph{Outer integral.} Let $w=4-x$, so $x=4-w$, $\dd x=-\dd w$;
+$x=0\Rightarrow w=4$, $x=4\Rightarrow w=0$:
+\begin{align*}
+  \frac16\int_0^4x(4-x)^3\,\dd x&=\frac16\int_4^0(4-w)w^3(-\dd w)=\frac16\int_0^4\bigl(4w^3-w^4\bigr)\dd w\\
+  &=\frac16\Bigl[w^4-\frac{w^5}{5}\Bigr]_0^4=\frac16\Bigl(256-\frac{1024}{5}\Bigr)=\frac16\cdot\frac{256}{5}=\frac{128}{15}.
+\end{align*}
+Multiply by $\sqrt3$.
+\finalans{$\dfrac{128\sqrt3}{15}$.}
+\end{solution}
 
 % ---------------------------------------------------------------------
 \subsection{Problem 7 -- Any curve between two points}
@@ -177,22 +242,29 @@ Evaluate $\displaystyle\int_C\vF\cdot\dr$, where $\vF=\ip{2xy,\,x^2+2z,\,2y}$ an
 $C$ is any smooth curve from $(0,0,0)$ to $(1,2,3)$.
 \end{problem}
 \begin{methodcard}{Fundamental Theorem for Line Integrals}
-\why A potential function is $f(x,y,z)=x^2y+2yz$, since $\grad f=\vF$
-everywhere. (Equivalently $\curl\vF=\ip{2-2,\,0-0,\,2x-2x}=\vzero$ on $\R^3$.)
-The integral depends only on the endpoints.
-\alts Direct vector line integration needs a specific path, and none is
-given. After establishing that $\vF$ is conservative, one could pick a straight
-segment, but that is an unnecessary integration. The FTLI uses only endpoint
-values.
-\setup
-$\displaystyle\int_C\vF\cdot\dr=f(1,2,3)-f(0,0,0)$. No integral set-up is
-needed after applying the theorem.
+\why No specific path is given, so the answer must not depend on the path:
+show $\vF$ is conservative and use a potential.
 \end{methodcard}
-\stepx{Evaluation.}
-Finding $f$: $f_x=2xy\Rightarrow f=x^2y+g(y,z)$; $f_y=x^2+g_y=x^2+2z\Rightarrow
-g=2yz+h(z)$; $f_z=2y+h'(z)=2y\Rightarrow h$ constant. Then
-$f(1,2,3)=1\cdot2+2\cdot2\cdot3=14$ and $f(0,0,0)=0$.
+\begin{solution}
+\step{1}{Test.} $P=2xy$, $Q=x^2+2z$, $R=2y$ (polynomials on $\R^3$):
+\[
+  P_y=2x,\ Q_x=2x\ \checkmark\qquad Q_z=2,\ R_y=2\ \checkmark\qquad R_x=0,\ P_z=0\ \checkmark
+\]
+So $\curl\vF=\vzero$ and $\vF$ is conservative.
+
+\step{2}{Potential.}
+\begin{itemize}
+  \item $f_x=2xy\Rightarrow f=x^2y+g(y,z)$.
+  \item $f_y=x^2+g_y$ must equal $x^2+2z$, so $g_y=2z$ and $g=2yz+h(z)$.
+        Now $f=x^2y+2yz+h(z)$.
+  \item $f_z=2y+h'(z)$ must equal $2y$, so $h'(z)=0$: $h$ is a constant (take $0$).
+\end{itemize}
+So $f(x,y,z)=x^2y+2yz$. Check: $\grad f=\ip{2xy,\ x^2+2z,\ 2y}=\vF$. \checkok
+
+\step{3}{FTLI.}
+$f(1,2,3)=1^2\cdot2+2\cdot2\cdot3=2+12=14$ and $f(0,0,0)=0$, so the integral is $14-0$.
 \finalans{$14$.}
+\end{solution}
 
 % ---------------------------------------------------------------------
 \subsection{Problem 8 -- Triple integral as a flux}
@@ -200,27 +272,46 @@ $f(1,2,3)=1\cdot2+2\cdot2\cdot3=14$ and $f(0,0,0)=0$.
 Express $\displaystyle\iiint_E(2x+2y+2z)\dV$ as a surface integral, where
 $E=[0,1]\times[0,2]\times[0,3]$. Let $S=\partial E$ have outward orientation.
 \end{problem}
-\begin{methodcard}{Divergence Theorem (reverse direction)}
-\why Choose $\vF=\ip{x^2,y^2,z^2}$, whose divergence is the given integrand
-$2x+2y+2z$. The box has a piecewise smooth closed boundary and the field is
-smooth.
-\alts Direct triple integration is possible and easier if the goal is a
-number. But the question explicitly asks for an equivalent boundary flux
-integral, so the reverse Divergence Theorem is what is required. (Any $\vF$
-with $\divg\vF=2x+2y+2z$ is acceptable; for example $\ip{2xy,\,2yz,\,2zx}$
-also works, since its divergence is $2y+2z+2x$.)
-\setup
-$\displaystyle\iiint_E(2x+2y+2z)\dV=\oiint_S\ip{x^2,y^2,z^2}\cdot\dvS .$
-This is the requested surface integral; evaluation is not needed.
+\begin{methodcard}{Divergence Theorem in reverse}
+\why Find any $\vF$ whose divergence is $2x+2y+2z$; then the triple integral
+equals the outward flux of $\vF$ through the box. $\vF=\ip{x^2,y^2,z^2}$ works.
 \end{methodcard}
-\stepx{Evaluation (bonus).}
-On the box only the three faces $x=1$, $y=2$, $z=3$ contribute (on $x=0$,
-$y=0$, $z=0$ the relevant component is $0$):
+\begin{solution}
+\step{1}{Choose $\vF$.} We need $P_x+Q_y+R_z=2x+2y+2z$. Take $P=x^2$
+($P_x=2x$), $Q=y^2$ ($Q_y=2y$), $R=z^2$ ($R_z=2z$). The box is closed,
+outward, and $\vF$ is smooth, so
 \[
-  \underbrace{1^2\cdot(2\cdot3)}_{x=1}+\underbrace{2^2\cdot(1\cdot3)}_{y=2}+\underbrace{3^2\cdot(1\cdot2)}_{z=3}=6+12+18=36,
+  \iiint_E(2x+2y+2z)\dV=\oiint_S\ip{x^2,y^2,z^2}\cdot\dvS .
 \]
-which matches $\iiint_E(2x+2y+2z)\dV=6\,(1+2+3)=36$.
-\finalans{$\oiint_S\ip{x^2,y^2,z^2}\cdot\dvS$ (value $36$).}
+This is the requested surface integral. To check it, we evaluate both sides.
+
+\step{2}{Triple integral.} Bounds are the box's sides. $x$ first:
+\begin{align*}
+  \int_0^1(2x+2y+2z)\,\dd x&=\Bigl[x^2+2xy+2xz\Bigr]_0^1=1+2y+2z,\\
+  \int_0^2(1+2y+2z)\,\dd y&=\Bigl[y+y^2+2yz\Bigr]_0^2=2+4+4z=6+4z,\\
+  \int_0^3(6+4z)\,\dd z&=\Bigl[6z+2z^2\Bigr]_0^3=18+18=36 .
+\end{align*}
+
+\step{3}{Flux, face by face.} The box has six faces; on each, the outward
+normal is $\pm\vi$, $\pm\vj$ or $\pm\vk$ and $\dS$ is just $\dA$ of that face.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{llll}
+\toprule
+Face & Outward $\vn$ & $\vF\cdot\vn$ on the face & Flux\\
+\midrule
+$x=1$ & $\vi$ & $x^2=1$ & $\int_0^3\!\int_0^2 1\,\dd y\,\dd z=6$\\
+$x=0$ & $-\vi$ & $-x^2=0$ & $0$\\
+$y=2$ & $\vj$ & $y^2=4$ & $\int_0^3\!\int_0^1 4\,\dd x\,\dd z=12$\\
+$y=0$ & $-\vj$ & $-y^2=0$ & $0$\\
+$z=3$ & $\vk$ & $z^2=9$ & $\int_0^2\!\int_0^1 9\,\dd x\,\dd y=18$\\
+$z=0$ & $-\vk$ & $-z^2=0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Total: $6+0+12+0+18+0=36$, matching the triple integral. \checkok
+\finalans{$\displaystyle\oiint_S\ip{x^2,y^2,z^2}\cdot\dvS$, whose value is $36$.}
+\end{solution}
 
 % ---------------------------------------------------------------------
 \subsection{Problem 9 -- Lateral area of a slanted cylinder}
@@ -228,23 +319,32 @@ which matches $\iiint_E(2x+2y+2z)\dV=6\,(1+2+3)=36$.
 Find the lateral surface area of the part of the cylinder $x^2+y^2=4$ between
 $z=0$ and $z=3+x$.
 \end{problem}
-\begin{methodcard}{General surface area formula (parametric surface)}
-\why A single graph $z=f(x,y)$ cannot describe a vertical cylinder. Choose
-$\vr(u,v)=\ip{2\cos u,2\sin u,v}$. Then $\norm{\vr_u\times\vr_v}=2$, and the
-upper height is $3+x=3+2\cos u$ (which is $\ge1>0$, so the top is always above
-$z=0$).
-\alts A graph formula using $x=\pm\sqrt{4-y^2}$ or $y=\pm\sqrt{4-x^2}$ is valid,
-but needs splitting the cylinder into patches and handles derivatives that
-blow up at the edges. The angular parametrization covers the lateral surface in
-one integral with a constant area factor.
-\setup
-$\displaystyle A(S)=\iint_D\norm{\vr_u\times\vr_v}\,\dd u\,\dd v=\int_0^{2\pi}\!\!\int_0^{3+2\cos u}2\,\dd v\,\dd u .$
+\begin{methodcard}{Surface area of a parametric surface}
+\why A vertical cylinder is not a graph $z=g(x,y)$, so use the angle and the
+height as parameters (like Example~\ref{ex:4-2}).
 \end{methodcard}
-\stepx{Evaluation.}
-$\displaystyle\int_0^{2\pi}2(3+2\cos u)\,\dd u=12\pi+4\cdot0=12\pi$.
-(Geometrically: radius times the integral of the height around the circle;
-the average height is $3$, and $2\pi\cdot2\cdot3=12\pi$.)
+\begin{solution}
+\step{1}{Parametrize.} Radius $\sqrt4=2$:
+$\vr(u,v)=\ip{2\cos u,\ 2\sin u,\ v}$, $u$ = angle, $v$ = height.
+
+\step{2}{Bounds.} Once around: $0\le u\le2\pi$. The height runs from the floor
+$z=0$ up to the slanted top $z=3+x$. On the cylinder $x=2\cos u$, so the top is
+$v=3+2\cos u$: $0\le v\le3+2\cos u$. (Since $\cos u\ge-1$, the top is at least
+$3-2=1>0$, so the top is always above the floor.)
+
+\step{3}{Cross product.} $\vr_u=\ip{-2\sin u,\ 2\cos u,\ 0}$, $\vr_v=\ip{0,0,1}$:
+\[
+  \vr_u\times\vr_v=\vi(2\cos u\cdot1-0)-\vj(-2\sin u\cdot1-0)+\vk(0-0)=\ip{2\cos u,\ 2\sin u,\ 0},
+\]
+$\norm{\vr_u\times\vr_v}=\sqrt{4\cos^2u+4\sin^2u}=2$.
+
+\step{4}{Integrate.}
+\begin{align*}
+  A(S)&=\int_0^{2\pi}\!\!\int_0^{3+2\cos u}2\,\dd v\,\dd u=\int_0^{2\pi}\Bigl[2v\Bigr]_0^{3+2\cos u}\dd u\\
+  &=\int_0^{2\pi}(6+4\cos u)\,\dd u=\Bigl[6u+4\sin u\Bigr]_0^{2\pi}=(12\pi+0)-(0+0)=12\pi .
+\end{align*}
 \finalans{$12\pi$.}
+\end{solution}
 
 % ---------------------------------------------------------------------
 \subsection{Problem 10 -- Scalar line integral over a helix}
@@ -252,20 +352,24 @@ the average height is $3$, and $2\pi\cdot2\cdot3=12\pi$.)
 Evaluate $\displaystyle\int_C(x^2+y^2)\ds$, where $C$ is the helix
 $\vr(t)=\ip{2\cos t,2\sin t,t}$, $0\le t\le2\pi$.
 \end{problem}
-\begin{methodcard}{Direct scalar line integration}
-\why This is an integral with respect to arc length, not a vector line
-integral. Along the curve $x^2+y^2=4$ and
-$\norm{\vr'(t)}=\sqrt{4\sin^2t+4\cos^2t+1}=\sqrt5$.
-\alts Since the scalar integrand is constant ($=4$) along the helix, the
-answer is also $4\,L(C)$ with $L(C)$ the arc length; this is equally
-convenient. The FTLI and the three circulation/flux theorems do not apply to
-an integral with respect to $\ds$.
-\setup
-$\displaystyle\int_C f\ds=\int_a^b f(\vr(t))\norm{\vr'(t)}\,\dd t=\int_0^{2\pi}4\sqrt5\,\dd t .$
+\begin{methodcard}{Scalar line integral ($\ds$)}
+\why It is an integral with respect to arc length, not $\vF\cdot\dr$, so the
+FTLI and the theorems do not apply. The parametrization is given.
 \end{methodcard}
-\stepx{Evaluation.}
-$4\sqrt5\cdot2\pi$.
+\begin{solution}
+\step{1}{Parametrization.} Given: $x=2\cos t$, $y=2\sin t$, $z=t$, $0\le t\le2\pi$.
+
+\step{2}{Differentiate.} $x'=-2\sin t$, $y'=2\cos t$, $z'=1$.
+
+\step{3}{Speed.}
+$\ds=\sqrt{4\sin^2t+4\cos^2t+1}\,\dd t=\sqrt{4+1}\,\dd t=\sqrt5\,\dd t$.
+
+\step{4}{Substitute.} $x^2+y^2=4\cos^2t+4\sin^2t=4$.
+
+\step{5}{Integrate.}
+$\displaystyle\int_0^{2\pi}4\sqrt5\,\dd t=\Bigl[4\sqrt5\,t\Bigr]_0^{2\pi}=8\sqrt5\,\pi$.
 \finalans{$8\sqrt5\,\pi$.}
+\end{solution}
 
 % ---------------------------------------------------------------------
 \subsection{Summary of the official set}
