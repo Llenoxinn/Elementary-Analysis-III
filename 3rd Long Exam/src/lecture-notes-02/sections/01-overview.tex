@@ -1,13 +1,13 @@
 % =====================================================================
-\section{The Exam on One Page}\label{ch:overview}
+\section{Toolkit: Bounds, Parametrizations, and Integrals}\label{ch:overview}
 % =====================================================================
 
-The official review deck is organized into six topics. They are not six
-separate tricks: each theorem turns an integral over a \emph{boundary} into
-an integral over the \emph{inside}, and each one generalizes the
-Fundamental Theorem of Calculus.
+Every problem in this exam uses the same few skills: \emph{parametrize}
+something, \emph{find the bounds}, take a \emph{cross product} or a
+\emph{dot product}, and \emph{integrate}. This chapter explains each skill
+once, slowly. The later chapters refer back here.
 
-\subsection{The six topics and their core formulas}
+\subsection{The six topics on one page}
 
 \begin{center}
 \renewcommand{\arraystretch}{1.6}
@@ -24,8 +24,8 @@ I. FTLI &
 II. Green &
   $\displaystyle\oint_C P\,\dd x+Q\,\dd y=\iint_D (Q_x-P_y)\dA$ \\
 III. Curl, divergence &
-  $\curl\vF=\grad\times\vF=\ip{R_y-Q_z,\;P_z-R_x,\;Q_x-P_y}$, \quad
-  $\divg\vF=\grad\cdot\vF=P_x+Q_y+R_z$ \\
+  $\curl\vF=\ip{R_y-Q_z,\;P_z-R_x,\;Q_x-P_y}$, \quad
+  $\divg\vF=P_x+Q_y+R_z$ \\
 IV. Surface area &
   $\displaystyle A(S)=\iint_D\norm{\vr_u\times\vr_v}\dA$
   \quad(graph: $\sqrt{1+z_x^2+z_y^2}$) \\
@@ -41,74 +41,290 @@ VI. Divergence &
 \end{tabularx}
 \end{center}
 
-Notation: $\oint_C$ marks a \emph{closed} curve and $\oiint_S$ a
-\emph{closed} surface. The slides often write plain $\int_C$ and $\iint_S$
-even when the curve or surface is closed; the meaning is the same.
+% ---------------------------------------------------------------------
+\subsection{Parametrizing curves (for line integrals)}\label{sec:param-curves}
 
-\subsection{The decision map}
+A parametrization is a ``recipe'' $\vr(t)=\ip{x(t),y(t),z(t)}$ that walks
+along the curve as $t$ goes from $a$ to $b$. You need three things: the
+formulas, the interval $a\le t\le b$, and the direction.
 
-The official problem set asks one question for every integral: \emph{which
-method should we use?} Read the integral first, then the region.
-
-\begin{strategy}{Step 1 -- What kind of integral is it?}
-\begin{enumerate}[label=(\alph*)]
-  \item $\int_C f\ds$ (scalar, arc length): parametrize and use
-        $\ds=\norm{\vr'(t)}\,\dd t$. \textbf{No theorem applies.}
-  \item $\int_C\vF\cdot\dr$ on an \textbf{open} curve: test whether $\vF$ is
-        conservative. If yes, use the FTLI; if no, parametrize.
-  \item $\oint_C\vF\cdot\dr$ on a \textbf{closed plane} curve: Green's Theorem
-        (check orientation and singularities).
-  \item $\oint_C\vF\cdot\dr$ on a \textbf{closed space} curve: Stokes' Theorem
-        with the simplest surface the curve bounds (often a flat disk).
-  \item $\iint_S f\dS$ (scalar) or $A(S)$: parametrize the surface.
-        \textbf{No theorem applies.}
-  \item $\iint_S\vF\cdot\dvS$ through a \textbf{closed} surface: Divergence
-        Theorem.
-  \item $\iint_S\curl\vF\cdot\dvS$: Stokes' Theorem backwards (walk the
-        boundary) or swap $S$ for a flatter surface with the same boundary.
-  \item $\iint_S\vF\cdot\dvS$ through an \textbf{open} surface with
-        $\vF$ not given as a curl: direct flux, or cap the surface and use
-        the Divergence Theorem if the caps are easy.
-\end{enumerate}
-\end{strategy}
-
-\begin{strategy}{Step 2 -- Check the conditions before using any theorem}
-\begin{itemize}
-  \item \textbf{Smoothness:} components of $\vF$ have continuous first partial
-        derivatives on an open region containing the curve/surface/solid
-        \emph{and its inside}. Look for division by zero (for example
-        $\frac{1}{x^2+y^2}$ at the origin).
-  \item \textbf{Closedness:} Green and Divergence need a closed boundary;
-        Stokes needs $C$ to be exactly the boundary of $S$.
-  \item \textbf{Orientation:} Green needs counterclockwise (region on the
-        left); Stokes needs the right-hand rule between $C$ and the normal of
-        $S$; Divergence needs the \emph{outward} normal. If the given
-        orientation is the opposite one, put a minus sign in front.
-\end{itemize}
-\end{strategy}
-
-\begin{keybox}{The three \emph{scalar} integrals never use a theorem}
-$\int_C f\ds$, $\iint_S f\dS$ and $A(S)=\iint_S 1\dS$ have no vector field
-in them, so FTLI, Green, Stokes and Divergence do not apply. Parametrize
-and compute. This is tested directly in Problems~6, 9 and~10 of the official
-set (Chapter~\ref{ch:which}).
+\begin{keybox}{Standard curve parametrizations}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Segment $P_0\to P_1$ &
+  $\vr(t)=(1-t)P_0+tP_1=P_0+t\,(P_1-P_0)$,\ $0\le t\le1$.\\
+Circle $x^2+y^2=a^2$, CCW &
+  $x=a\cos t$, $y=a\sin t$, $0\le t\le2\pi$.\\
+Circle, clockwise &
+  $x=a\cos t$, $y=-a\sin t$, $0\le t\le2\pi$.\\
+Ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$, CCW &
+  $x=a\cos t$, $y=b\sin t$, $0\le t\le2\pi$.\\
+Graph $y=g(x)$ from $x=a$ to $x=b$ &
+  $x=t$, $y=g(t)$, $a\le t\le b$.\\
+Graph $x=h(y)$ &
+  $x=h(t)$, $y=t$.\\
+Circle at height $z=c$ &
+  $\ip{a\cos t,\ a\sin t,\ c}$.\\
+\end{tabularx}
 \end{keybox}
 
-\subsection{How the theorems relate}
+\begin{boundsbox}{How to get the $t$-interval}
+\begin{enumerate}
+  \item \textbf{Segment:} always $0\le t\le1$; $t=0$ gives $P_0$ and $t=1$ gives
+        $P_1$. Example: $(2,1)\to(3,0)$ gives
+        $\vr(t)=(2,1)+t\bigl((3,0)-(2,1)\bigr)=(2+t,\ 1-t)$.
+  \item \textbf{Full circle:} $0\le t\le2\pi$ (one full turn).
+  \item \textbf{Part of a circle:} $t$ is the angle measured from the positive
+        $x$-axis. Write down the angle of the start point and of the end
+        point. Right half of a circle: from the bottom ($t=-\frac{\pi}{2}$)
+        to the top ($t=\frac{\pi}{2}$). Upper half: $0\le t\le\pi$.
+        First quadrant: $0\le t\le\frac{\pi}{2}$.
+  \item \textbf{Graph:} solve for the parameter at each endpoint. For
+        $x=4-y^2$ with $y=t$: the start point has $y=-3$ and the end point
+        has $y=2$, so $-3\le t\le2$.
+  \item \textbf{Check:} plug both ends of the interval back in and make sure you
+        land on the given start and end points.
+\end{enumerate}
+\end{boundsbox}
 
+\begin{keybox}{What to compute after parametrizing}
+\begin{itemize}
+  \item For $\int_C f\ds$: the speed $\norm{\vr'(t)}=\sqrt{[x']^2+[y']^2(+[z']^2)}$,
+        then $\ds=\norm{\vr'(t)}\,\dd t$.
+  \item For $\int_C P\,\dd x+Q\,\dd y$: $\dd x=x'(t)\,\dd t$, $\dd y=y'(t)\,\dd t$
+        (and $\dd z=z'(t)\,\dd t$). There is \textbf{no} square root here.
+\end{itemize}
+\end{keybox}
+
+% ---------------------------------------------------------------------
+\subsection{Bounds for double integrals (Type I, Type II, polar)}\label{sec:bounds2d}
+
+\begin{boundsbox}{How to get the bounds of a plane region $D$}
+\begin{enumerate}
+  \item \textbf{Draw $D$.} Mark the corners and the equations of the edges.
+  \item \textbf{Type I (vertical strips, $\dd y\,\dd x$):} draw a vertical
+        line through $D$. The $y$-bounds are where the line \emph{enters}
+        (bottom curve) and \emph{leaves} (top curve), written in terms of $x$.
+        The $x$-bounds are the leftmost and rightmost $x$ of the whole region
+        (numbers).
+  \item \textbf{Type II (horizontal strips, $\dd x\,\dd y$):} draw a horizontal
+        line. The $x$-bounds are the left curve and the right curve, written
+        as $x=\ldots$ in terms of $y$. The $y$-bounds are the lowest and
+        highest $y$ (numbers).
+  \item \textbf{Pick the type that needs only one integral.} If the top (or
+        right) edge changes formula partway, that type would need two
+        integrals; use the other type.
+  \item \textbf{Polar ($r\,\dd r\,\dd\theta$):} for disks, rings and circular
+        sectors. $r$ goes from the inner circle to the outer circle; $\theta$
+        sweeps the angle. Never forget the extra $r$ in $\dA=r\,\dd r\,\dd\theta$.
+\end{enumerate}
+\end{boundsbox}
+
+\begin{example}[Reading bounds from a triangle]
+$D$ is the triangle with vertices $(0,0)$, $(2,1)$, $(3,0)$ (official Example~2.1).
+\end{example}
+\begin{solution}
+\textbf{Edges.} Left edge: the line through $(0,0)$ and $(2,1)$ has slope
+$\frac12$, so $y=\frac x2$, i.e.\ $x=2y$. Right edge: through $(2,1)$ and
+$(3,0)$, slope $\frac{0-1}{3-2}=-1$, so $y=-x+3$, i.e.\ $x=3-y$. Bottom edge:
+$y=0$.
+
+\textbf{Type I would need two pieces:} a vertical line at $x<2$ exits through
+$y=\frac x2$, but at $x>2$ it exits through $y=3-x$. Two different top curves
+mean two integrals.
+
+\textbf{Type II needs one:} every horizontal line at height $y$ enters on the
+left at $x=2y$ and leaves on the right at $x=3-y$. The lowest $y$ is $0$ and
+the highest is $1$ (the vertex $(2,1)$). So
+\[ D=\{(x,y):\ 2y\le x\le3-y,\ \ 0\le y\le1\}. \]
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Bounds for triple integrals}\label{sec:bounds3d}
+
+\begin{boundsbox}{Rectangular, cylindrical, spherical}
+\begin{itemize}
+  \item \textbf{Rectangular} ($\dV=\dd x\,\dd y\,\dd z$): the innermost variable
+        goes from the \emph{floor} surface to the \emph{roof} surface (or
+        wall to wall); the outer two describe the \emph{shadow} region in a
+        coordinate plane, read exactly as in Section~\ref{sec:bounds2d}.
+  \item \textbf{Cylindrical} ($x=r\cos\theta$, $y=r\sin\theta$, $z=z$,
+        $\dV=r\,\dd z\,\dd r\,\dd\theta$): $z$ from floor to roof, then $r$ and
+        $\theta$ describe the circular shadow. If the cylinder's axis is the
+        $x$-axis (equation $y^2+z^2=a^2$), use $y=r\cos\theta$, $z=r\sin\theta$,
+        $x=x$ instead.
+  \item \textbf{Spherical} ($x=\rho\sin\phi\cos\theta$,
+        $y=\rho\sin\phi\sin\theta$, $z=\rho\cos\phi$,
+        $\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$): $\rho$ is the
+        distance from the origin, $\phi$ is measured \emph{down from the
+        positive $z$-axis} ($0$ at the north pole, $\frac{\pi}{2}$ at the
+        $xy$-plane, $\pi$ at the south pole), $\theta$ is the usual polar angle.
+        A whole ball of radius $a$: $0\le\rho\le a$, $0\le\phi\le\pi$,
+        $0\le\theta\le2\pi$. Upper half only: $0\le\phi\le\frac{\pi}{2}$.
+\end{itemize}
+\end{boundsbox}
+
+\textbf{Finding where two surfaces meet} (this gives the edge of the shadow):
+set the two equations equal. Paraboloid $z=4-x^2-y^2$ and plane $z=0$:
+$4-x^2-y^2=0$, so $x^2+y^2=4$, the circle $r=2$. Sphere
+$x^2+y^2+z^2=4$ and plane $z=1$: $x^2+y^2=3$; in spherical form
+$2\cos\phi=1$, so $\phi=\frac{\pi}{3}$.
+
+% ---------------------------------------------------------------------
+\subsection{Parametrizing surfaces, and what $\vr_x$, $\vr_y$ mean}\label{sec:rxry}
+
+A surface needs \emph{two} parameters. The most common case on this exam is
+a graph $z=g(x,y)$: use $x$ and $y$ themselves as the parameters,
+\[ \vr(x,y)=\ip{x,\ y,\ g(x,y)},\qquad (x,y)\in D, \]
+where $D$ is the \textbf{shadow} of the surface on the $xy$-plane (what you
+see looking straight down).
+
+\begin{keybox}{What are $\vr_x$ and $\vr_y$?}
+\begin{itemize}
+  \item $\vr_x=\pd{\vr}{x}$: differentiate each component with respect to $x$,
+        treating $y$ as a constant. Geometrically it is an arrow
+        \emph{tangent} to the surface, pointing in the direction you move when
+        you increase $x$ only.
+  \item $\vr_y=\pd{\vr}{y}$: same with $y$. Another tangent arrow.
+  \item Two tangent arrows span the tangent plane, so their \textbf{cross
+        product} $\vr_x\times\vr_y$ is \textbf{perpendicular to the surface}:
+        it is a \emph{normal vector}. Its \emph{length} is the area of a tiny
+        patch per unit of $\dA$ (that is where $\dS=\norm{\vr_x\times\vr_y}\dA$
+        comes from).
+  \item Swapping the order flips the arrow: $\vr_y\times\vr_x=-(\vr_x\times\vr_y)$.
+\end{itemize}
+\end{keybox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+  % surface patch
+  \fill[black!8] (0,0) .. controls (1.5,0.5) .. (3,0.2) -- (3.8,1.6) .. controls (2.3,2.0) .. (0.8,1.5) -- cycle;
+  \draw (0,0) .. controls (1.5,0.5) .. (3,0.2) -- (3.8,1.6) .. controls (2.3,2.0) .. (0.8,1.5) -- cycle;
+  \fill (1.9,0.95) circle (1.5pt);
+  \draw[->,very thick] (1.9,0.95) -- (2.9,1.15) node[right]{$\vr_x$};
+  \draw[->,very thick] (1.9,0.95) -- (2.25,1.75) node[above right]{$\vr_y$};
+  \draw[->,very thick] (1.9,0.95) -- (1.6,2.6) node[above]{$\vr_x\times\vr_y$ (normal)};
+  \node at (0.7,0.4){$S$};
+\end{tikzpicture}
+\caption{$\vr_x$ and $\vr_y$ are tangent to $S$; their cross product sticks
+straight out of $S$.}
+\end{figure}
+
+\textbf{How to compute a $3\times3$ cross product without mistakes.}
+For $\mathbf a=\ip{a_1,a_2,a_3}$ and $\mathbf b=\ip{b_1,b_2,b_3}$,
+\[
+  \mathbf a\times\mathbf b=
+  \begin{vmatrix}\vi&\vj&\vk\\a_1&a_2&a_3\\b_1&b_2&b_3\end{vmatrix}
+  =\vi\,(a_2b_3-a_3b_2)\;-\;\vj\,(a_1b_3-a_3b_1)\;+\;\vk\,(a_1b_2-a_2b_1).
+\]
+Cover the column of the unit vector you are working on and cross-multiply
+what is left (down-right minus up-right). \textbf{The middle ($\vj$) term has
+a minus sign in front.}
+
+\begin{example}[The graph formula, derived once]
+For $\vr(x,y)=\ip{x,y,g(x,y)}$:
+$\vr_x=\ip{1,\,0,\,g_x}$ and $\vr_y=\ip{0,\,1,\,g_y}$.
+\begin{align*}
+  \vr_x\times\vr_y
+  &=\vi\,\bigl(0\cdot g_y-g_x\cdot1\bigr)-\vj\,\bigl(1\cdot g_y-g_x\cdot0\bigr)+\vk\,\bigl(1\cdot1-0\cdot0\bigr)\\
+  &=\ip{-g_x,\ -g_y,\ 1}.
+\end{align*}
+\end{example}
+
+\begin{keybox}{The two facts you will use all the time (graph $z=g(x,y)$)}
+\[
+  \vr_x\times\vr_y=\ip{-g_x,\,-g_y,\,1}\quad\text{(points \textbf{up}: $z$-component $+1$)},
+  \qquad \dS=\sqrt{1+g_x^2+g_y^2}\,\dA .
+\]
+\begin{itemize}
+  \item Upward orientation: $\dvS=\ip{-g_x,-g_y,1}\dA$.
+  \item Downward orientation: $\dvS=\ip{g_x,g_y,-1}\dA$ (this is $\vr_y\times\vr_x$).
+\end{itemize}
+The official slides write ``$\vr_x\times\vr_y$''; the group slides write
+``$\ip{-g_x,-g_y,1}$''. \textbf{They are the same vector.}
+\end{keybox}
+
+\begin{keybox}{Other standard surfaces}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Cylinder $x^2+y^2=a^2$ &
+  $\vr(u,v)=\ip{a\cos u,\,a\sin u,\,v}$; $u$ = angle ($0$ to $2\pi$), $v$ = height;
+  $\vr_u\times\vr_v=\ip{a\cos u,\,a\sin u,\,0}$ (outward), length $a$.\\
+Sphere $x^2+y^2+z^2=a^2$ &
+  $\vr(\phi,\theta)=\ip{a\sin\phi\cos\theta,\,a\sin\phi\sin\theta,\,a\cos\phi}$;
+  $\vr_\phi\times\vr_\theta=a\sin\phi\,\ip{a\sin\phi\cos\theta,\,a\sin\phi\sin\theta,\,a\cos\phi}$ (outward),
+  length $a^2\sin\phi$.\\
+Plane $x=h(y,z)$ &
+  $\vr(y,z)=\ip{h(y,z),\,y,\,z}$; $\dS=\sqrt{1+h_y^2+h_z^2}\dA$, shadow on the $yz$-plane.\\
+\end{tabularx}
+\end{keybox}
+
+\begin{boundsbox}{How to get the bounds of a surface's parameter region $D$}
+\begin{enumerate}
+  \item \textbf{Graph $z=g(x,y)$:} $D$ is the shadow. Find its edge by
+        intersecting the surface with whatever cuts it off (a plane, a
+        cylinder, or $z=0$). Example: $z=x^2+y^2$ under $z=9$ meets it where
+        $x^2+y^2=9$, so $D$ is the disk $r\le3$.
+  \item \textbf{``In the first octant'':} set $x,y,z\ge0$. For a plane, setting
+        $z=0$ gives the slanted edge of a triangle in the $xy$-plane.
+  \item \textbf{``Inside the cylinder $x^2+y^2=a^2$'':} the shadow is the disk $r\le a$.
+  \item \textbf{Cylinder:} $u$ (angle) from $0$ to $2\pi$; $v$ (height) from the
+        bottom surface to the top surface, written in terms of $u$ if needed.
+  \item \textbf{Sphere:} $\theta$ from $0$ to $2\pi$; $\phi$ from $0$ to the
+        angle where the cut happens (upper hemisphere: $\frac{\pi}{2}$).
+\end{enumerate}
+\end{boundsbox}
+
+% ---------------------------------------------------------------------
+\subsection{Integrals you will meet again and again}\label{sec:integrals}
+
+Do not memorise answers; memorise these antiderivatives and plug in the
+bounds every time.
+
+\begin{keybox}{Trigonometric integrals}
+\begin{itemize}
+  \item $\int\sin\theta\,\dd\theta=-\cos\theta$, \ $\int\cos\theta\,\dd\theta=\sin\theta$.
+        Over a full turn:
+        $\int_0^{2\pi}\sin\theta\,\dd\theta=\bigl[-\cos\theta\bigr]_0^{2\pi}=(-1)-(-1)=0$ and
+        $\int_0^{2\pi}\cos\theta\,\dd\theta=\bigl[\sin\theta\bigr]_0^{2\pi}=0-0=0$.
+  \item Power reduction: $\sin^2\theta=\frac{1-\cos2\theta}{2}$,
+        $\cos^2\theta=\frac{1+\cos2\theta}{2}$. So
+        $\int_0^{2\pi}\sin^2\theta\,\dd\theta=\bigl[\frac{\theta}{2}-\frac{\sin2\theta}{4}\bigr]_0^{2\pi}=\pi$,
+        and the same for $\cos^2$.
+  \item $\sin\theta\cos\theta=\frac12\sin2\theta$, so
+        $\int_0^{2\pi}\sin\theta\cos\theta\,\dd\theta=\bigl[-\frac{\cos2\theta}{4}\bigr]_0^{2\pi}=-\frac14+\frac14=0$.
+  \item $\int\sin^n\theta\cos\theta\,\dd\theta$: let $w=\sin\theta$,
+        $\dd w=\cos\theta\,\dd\theta$, giving $\frac{\sin^{n+1}\theta}{n+1}$.
+        Likewise $\int\cos^n\theta\sin\theta\,\dd\theta=-\frac{\cos^{n+1}\theta}{n+1}$.
+  \item $\int\sin^3\theta\,\dd\theta=\int(1-\cos^2\theta)\sin\theta\,\dd\theta=-\cos\theta+\frac{\cos^3\theta}{3}$.
+\end{itemize}
+\end{keybox}
+
+\begin{keybox}{$u$-substitution with a square root}
+$\displaystyle\int r\sqrt{1+4r^2}\,\dd r$: let $w=1+4r^2$, $\dd w=8r\,\dd r$, so
+$r\,\dd r=\frac18\dd w$ and the integral is
+$\frac18\int w^{1/2}\,\dd w=\frac18\cdot\frac23w^{3/2}=\frac1{12}(1+4r^2)^{3/2}$.
+\textbf{Change the limits too:} plug the old limits into $w=1+4r^2$.
+\end{keybox}
+
+\subsection{Orientation rules in one place}
 \begin{center}
 \renewcommand{\arraystretch}{1.4}
-\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
 \toprule
-\textbf{Theorem} & \textbf{Boundary side} & \textbf{Inside side} & \textbf{Required orientation} \\
+\textbf{Theorem} & \textbf{Needs} & \textbf{If the problem gives the opposite}\\
 \midrule
-FTLI & $f$ at 2 endpoints & $\int_C\grad f\cdot\dr$ & from $\vr(a)$ to $\vr(b)$ \\
-Green & $\oint_C$ around plane $D$ & $\iint_D(Q_x-P_y)\dA$ & counterclockwise \\
-Stokes & $\oint_C$ around surface $S$ & $\iint_S\curl\vF\cdot\dvS$ & right-hand rule \\
-Divergence & $\oiint_S$ around solid $E$ & $\iiint_E\divg\vF\dV$ & outward \\
+FTLI & start point $\vr(a)$, end point $\vr(b)$ & swap: $f(\text{end})-f(\text{start})$ always\\
+Green & $C$ counterclockwise (region on your left) & put a minus sign in front\\
+Stokes & right-hand rule: CCW from above $\Leftrightarrow$ upward normal & use the downward normal $\ip{g_x,g_y,-1}$\\
+Divergence & outward normal & put a minus sign in front\\
 \bottomrule
 \end{tabularx}
 \end{center}
 
-Green's Theorem is Stokes' Theorem for a flat surface in the $xy$-plane with
-upward normal $\vk$: then $\curl\vF\cdot\vk=Q_x-P_y$ and $\dvS=\vk\dA$.
+\begin{keybox}{The three \emph{scalar} integrals never use a theorem}
+$\int_C f\ds$, $\iint_S f\dS$ and $A(S)=\iint_S 1\dS$ have no vector field
+in them, so FTLI, Green, Stokes and Divergence do not apply. Parametrize
+and compute.
+\end{keybox}
