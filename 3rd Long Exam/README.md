@@ -9,15 +9,15 @@ find bounds, parametrize curves and surfaces, take cross products, standard inte
 Then, for each of the six topics: theory, the group reporting slides' step-by-step solving
 process, every official example and the group slides' worked examples solved in full (every
 bound and parametrization explained, no skipped integrals), then a practice set (41 problems),
-an answer key, and full solutions. Chapter 8 is the official *Which method should we use?*
-set (method card, full step-by-step solution in the module's notation, then a shortcut).
+each followed by its full solution. Chapter 8 is the official *Which method should we use?*
+set (method card, then a full solution written the way the official slides solve problems).
 Every example of the course module (`Official Review/Module 6 - Vector Calculus II.pdf`,
 Examples 6.1.2–6.6.2) is solved in full and labelled "Module Example"; the module's typos
 are listed in Chapter 10. Chapter 9 has
-12 predicted multi-part exam problems (a)(b)(c)… with an answer key and solutions. Shortcuts
-are given as alternatives throughout (shortcut sheet in Chapter 1). Chapter 10: slide typos and
-common mistakes. Answers checked by `src/lecture-notes-02/verify.py`
-(`py -3.13 verify.py`, SymPy, 227 checks). The Stokes chapter follows the group reporting slides
+12 predicted multi-part exam problems (a)(b)(c)…, each followed by its full solution in the
+same official style. No shortcuts anywhere: every solution is the full method. Chapter 10: slide
+typos and common mistakes. Answers checked by `src/lecture-notes-02/verify.py`
+(`py -3.13 verify.py`, SymPy, 245 checks). The Stokes chapter follows the group reporting slides
 (D-StokesTheorem) slide by slide; every practice problem is followed directly by its full
 solution. Balls and spheres are solved without
 spherical coordinates (thin shells, sphere as a graph); the φ versions are alternatives.

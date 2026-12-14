@@ -5,8 +5,8 @@
 On the exam you may get \emph{one} problem statement with several items
 (a), (b), (c), \ldots\ that build on each other. This chapter gives twelve
 such problems, two per topic, in the style of the official set. Each problem is
-followed directly by its full solution; every item ends with a boxed answer.
-Shortcuts are given as alternatives.
+followed directly by its full solution, written the way the official slides solve
+problems; every item ends with a boxed answer.
 
 % ---------------------------------------------------------------------
 \begin{problem}[Line integrals]\label{pe:1}
@@ -18,26 +18,33 @@ Let $\vF(x,y)=\ip{y^2,\,2xy}$.
 \end{problem}
 
 \paragraph*{Solution to Problem~\ref{pe:1}}
-\parta{a} $P=y^2$, $Q=2xy$ $\Rightarrow$ $P_y=2y=Q_x$; $P,Q$ continuous partials on
-$\R^2$ (open, simply connected) $\Rightarrow$ conservative.
-$f_x=y^2\Rightarrow f=xy^2+g(y)$; $f_y=2xy+g'(y)=2xy\Rightarrow g'=0$.
-\ $\boxed{f=xy^2}$
+\parta{a} Let $P=y^2$ and $Q=2xy$. Then
+\[ \pd{P}{y}=2y\qquad\text{and}\qquad\pd{Q}{x}=2y . \]
+Since $P_y=Q_x$ and $P$, $Q$ have continuous partial derivatives on $\R^2$ (open and
+simply connected), $\vF$ is conservative.
 
-\parta{b} FTLI: $\int_C\vF\cdot\dr=f(2,4)-f(0,0)=2\cdot16-0=\boxed{32}$.
+Next, we find $f$ using $\vF=\grad f$, that is, $f_x=y^2$ and $f_y=2xy$. Integrating
+$f_x$ with respect to $x$,
+\[ f(x,y)=xy^2+g(y). \]
+Differentiating with respect to $y$ and comparing with $f_y$:
+\[ f_y=2xy+g'(y)=2xy\ \Longrightarrow\ g'(y)=0\ \Longrightarrow\ g(y)=K . \]
+Taking $K=0$, a potential function is $\boxed{f(x,y)=xy^2}$.
 
-\parta{c} Conservative and $C$ closed $\Rightarrow$ start $=$ end
-$\Rightarrow$ $f(\text{end})-f(\text{start})=\boxed{0}$.
+\parta{b} Since $\vF$ is conservative, the FTLI is applicable. The curve starts at
+$(0,0)$ and ends at $(2,4)$. Applying the FTLI,
+\[ \int_C\vF\cdot\dr=f(2,4)-f(0,0)=2(4)^2-0(0)^2=\boxed{32}. \]
 
-\parta{d} Scalar integral. $\vr(t)=(1-t)(0,0)+t(3,4)=\ip{3t,4t}$, $0\le t\le1$
-$\Rightarrow$ $\ds=\sqrt{9+16}\,\dd t=5\,\dd t$; $x+y=7t$.
-\[ \int_C(x+y)\ds=\int_0^1 7t\cdot5\,\dd t=\Bigl[\tfrac{35}{2}t^2\Bigr]_0^1=\boxed{\tfrac{35}{2}}. \]
-\begin{shortcut}
-(b) any path works, so you never parametrize the parabola.
-(d) $\int_C f\ds=(\text{average of }f)\times L$ when $f$ is linear on a segment:
-$\frac{0+7}{2}\cdot5=\frac{35}{2}$.
-\end{shortcut}
+\parta{c} Parameterizing $C$, $\vr(t)=\ip{\cos t,\sin t}$, $0\le t\le2\pi$, so
+$\vr(0)=\vr(2\pi)=(1,0)$. Applying the FTLI,
+\[ \oint_C\vF\cdot\dr=f(\vr(2\pi))-f(\vr(0))=f(1,0)-f(1,0)=1(0)^2-1(0)^2=\boxed{0}. \]
 
-
+\parta{d} This is a line integral with respect to arc length. The segment from
+$\vr_0=\ip{0,0}$ to $\vr_1=\ip{3,4}$ is
+\[ \vr(t)=(1-t)\vr_0+t\,\vr_1=\ip{3t,\,4t},\qquad 0\le t\le1 . \]
+Thus $x=3t$, $y=4t$, $x'(t)=3$, $y'(t)=4$, and
+\[ \ds=\sqrt{[x'(t)]^2+[y'(t)]^2}\,\dd t=\sqrt{9+16}\,\dd t=5\,\dd t . \]
+Also $x+y=3t+4t=7t$. Therefore,
+\[ \int_C(x+y)\ds=\int_0^1 7t\cdot5\,\dd t=35\Bigl[\frac{t^2}{2}\Bigr]_0^1=35\Bigl(\frac12-0\Bigr)=\boxed{\frac{35}{2}}. \]
 
 % ---------------------------------------------------------------------
 \begin{problem}[Green's Theorem, both ways]\label{pe:2}
@@ -49,24 +56,33 @@ $[0,1]\times[0,1]$, counterclockwise.
 \end{problem}
 
 \paragraph*{Solution to Problem~\ref{pe:2}}
-\parta{a} $\vF\cdot\dr=xy\,\dd x+x^2\,\dd y$. Four sides, CCW:
+\parta{a} We have $\oint_C\vF\cdot\dr=\oint_Cxy\,\dd x+x^2\,\dd y$. Going counterclockwise,
+$C=C_1\cup C_2\cup C_3\cup C_4$.
+
+$C_1$: from $(0,0)$ to $(1,0)$. $\vr(t)=\ip{t,0}$, $0\le t\le1$, so $x=t$, $y=0$, $\dd x=\dd t$, $\dd y=0$:
+\[ \int_{C_1}xy\,\dd x+x^2\,\dd y=\int_0^1\bigl[t(0)(1)+t^2(0)\bigr]\dd t=0 . \]
+$C_2$: from $(1,0)$ to $(1,1)$. $\vr(t)=\ip{1,t}$, $0\le t\le1$, so $x=1$, $y=t$, $\dd x=0$, $\dd y=\dd t$:
+\[ \int_{C_2}xy\,\dd x+x^2\,\dd y=\int_0^1\bigl[(1)(t)(0)+(1)^2(1)\bigr]\dd t=\Bigl[t\Bigr]_0^1=1 . \]
+$C_3$: from $(1,1)$ to $(0,1)$. $\vr(t)=\ip{1-t,1}$, $0\le t\le1$, so $x=1-t$, $y=1$, $\dd x=-\dd t$, $\dd y=0$:
+\[ \int_{C_3}xy\,\dd x+x^2\,\dd y=\int_0^1\bigl[(1-t)(1)(-1)+(1-t)^2(0)\bigr]\dd t=-\Bigl[t-\frac{t^2}{2}\Bigr]_0^1=-\frac12 . \]
+$C_4$: from $(0,1)$ to $(0,0)$. $\vr(t)=\ip{0,1-t}$, $0\le t\le1$, so $x=0$, $y=1-t$, $\dd x=0$, $\dd y=-\dd t$:
+\[ \int_{C_4}xy\,\dd x+x^2\,\dd y=\int_0^1\bigl[0(1-t)(0)+0^2(-1)\bigr]\dd t=0 . \]
+Therefore,
+\[ \oint_C\vF\cdot\dr=0+1-\frac12+0=\boxed{\frac12}. \]
+
+\parta{b} Let $P=xy$ and $Q=x^2$. Then
+\[ \pd{Q}{x}=2x\qquad\text{and}\qquad\pd{P}{y}=x . \]
+Since $C$ is a simple, closed, piecewise smooth curve with positive orientation and $P$,
+$Q$ have continuous partial derivatives on $\R^2$, Green's Theorem is applicable. Here
+$D=\{(x,y):0\le x\le1,\ 0\le y\le1\}$. Thus,
 \begin{align*}
-  C_1&:\ (0,0)\to(1,0):\ y=0,\ \dd y=0 &&\Rightarrow\ \textstyle\int_0^1 x\cdot0\,\dd x=0\\
-  C_2&:\ (1,0)\to(1,1):\ x=1,\ \dd x=0 &&\Rightarrow\ \textstyle\int_0^1 1\,\dd y=1\\
-  C_3&:\ (1,1)\to(0,1):\ y=1,\ \dd y=0,\ x:1\to0 &&\Rightarrow\ \textstyle\int_1^0 x\,\dd x=-\frac12\\
-  C_4&:\ (0,1)\to(0,0):\ x=0 &&\Rightarrow\ 0
+  \oint_C\vF\cdot\dr&=\iint_D(2x-x)\dA=\int_0^1\!\!\int_0^1x\,\dd x\,\dd y=\int_0^1\Bigl[\frac{x^2}{2}\Bigr]_0^1\dd y
+  =\int_0^1\frac12\,\dd y=\Bigl[\frac y2\Bigr]_0^1=\boxed{\frac12}.
 \end{align*}
-$\oint_C\vF\cdot\dr=0+1-\frac12+0=\boxed{\tfrac12}$.
 
-\parta{b} $P=xy$, $Q=x^2$ $\Rightarrow$ $Q_x-P_y=2x-x=x$. Square, CCW, polynomials
-$\Rightarrow$ Green applies. $D=\{0\le x\le1,\ 0\le y\le1\}$:
-\[ \int_0^1\!\!\int_0^1x\,\dd x\,\dd y=\int_0^1\Bigl[\tfrac{x^2}{2}\Bigr]_0^1\dd y=\int_0^1\tfrac12\,\dd y=\boxed{\tfrac12}. \]
-
-\parta{c} A conservative field gives $0$ around every closed curve; here we got
-$\frac12\ne0$ $\Rightarrow$ $\boxed{\text{not conservative}}$.
-(Also $P_y=x\ne2x=Q_x$.)
-
-
+\parta{c} If $\vF$ were conservative, then by the FTLI $\oint_C\vF\cdot\dr=0$ for every
+closed curve $C$. In (a) we got $\frac12\ne0$. Hence $\vF$ is $\boxed{\text{not conservative}}$.
+(Also, $P_y=x\ne2x=Q_x$.)
 
 % ---------------------------------------------------------------------
 \begin{problem}[Green's Theorem, area and orientation]\label{pe:3}
@@ -77,21 +93,34 @@ Let $C$ be the ellipse $\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$.
 \end{problem}
 
 \paragraph*{Solution to Problem~\ref{pe:3}}
-\parta{a} $a=4$, $b=3$: $x=4\cos t$, $y=3\sin t$, $0\le t\le2\pi$ (CCW)
-$\Rightarrow$ $\dd x=-4\sin t\,\dd t$, $\dd y=3\cos t\,\dd t$.
-\[ A=\tfrac12\oint_C(x\,\dd y-y\,\dd x)=\tfrac12\int_0^{2\pi}\bigl(12\cos^2t+12\sin^2t\bigr)\dd t=\tfrac12\int_0^{2\pi}12\,\dd t=\boxed{12\pi}. \]
+\parta{a} By Green's Theorem with $P=-\frac12y$ and $Q=\frac12x$ (so $Q_x-P_y=\frac12+\frac12=1$),
+\[ A(D)=\iint_D1\dA=\frac12\oint_C x\,\dd y-y\,\dd x . \]
+Since $\frac{x^2}{4^2}+\frac{y^2}{3^2}=1$, we parameterize $C$ counterclockwise by
+$x=4\cos t$, $y=3\sin t$, $0\le t\le2\pi$. Then $\dd x=-4\sin t\,\dd t$ and $\dd y=3\cos t\,\dd t$. Thus,
+\begin{align*}
+  A(D)&=\frac12\int_0^{2\pi}\bigl[(4\cos t)(3\cos t)-(3\sin t)(-4\sin t)\bigr]\dd t
+       =\frac12\int_0^{2\pi}\bigl(12\cos^2t+12\sin^2t\bigr)\dd t\\
+      &=\frac12\int_0^{2\pi}12\,\dd t=6\Bigl[t\Bigr]_0^{2\pi}=\boxed{12\pi}.
+\end{align*}
 
-\parta{b} $P=x-y$, $Q=x+y$ $\Rightarrow$ $Q_x-P_y=1-(-1)=2$. Ellipse: simple,
-closed, smooth, CCW; polynomials $\Rightarrow$ Green applies.
-\[ \oint_C=\iint_D2\dA=2\cdot A(D)\overset{(a)}{=}2\cdot12\pi=\boxed{24\pi}. \]
+\parta{b} Let $P=x-y$ and $Q=x+y$. Then
+\[ \pd{Q}{x}=1\qquad\text{and}\qquad\pd{P}{y}=-1 . \]
+Since $C$ is a simple, closed, smooth curve with positive orientation and $P$, $Q$ have
+continuous partial derivatives on $\R^2$, Green's Theorem is applicable:
+\[ \oint_C(x-y)\,\dd x+(x+y)\,\dd y=\iint_D\bigl(1-(-1)\bigr)\dA=2\iint_D\dA=2\,A(D). \]
+By (a), $A(D)=12\pi$. Therefore the integral is $2(12\pi)=\boxed{24\pi}$.
 
-\parta{c} Clockwise $\Rightarrow$ $-\iint_D(Q_x-P_y)\dA=\boxed{-24\pi}$.
-\begin{shortcut}
-Ellipse area $=\pi ab=\pi(4)(3)$. Direct check of (b):
-$(x-y)\dd x+(x+y)\dd y=(12-7\sin t\cos t)\,\dd t$ $\Rightarrow$ $\int_0^{2\pi}=24\pi$.
-\end{shortcut}
+\textit{Check (direct).} With $x=4\cos t$, $y=3\sin t$:
+\begin{align*}
+  (x-y)\,\dd x&=(4\cos t-3\sin t)(-4\sin t)\,\dd t=(-16\sin t\cos t+12\sin^2t)\,\dd t,\\
+  (x+y)\,\dd y&=(4\cos t+3\sin t)(3\cos t)\,\dd t=(12\cos^2t+9\sin t\cos t)\,\dd t .
+\end{align*}
+Adding, $(12-7\sin t\cos t)\,\dd t$, so
+\[ \int_0^{2\pi}(12-7\sin t\cos t)\,\dd t=\Bigl[12t-\frac72\sin^2t\Bigr]_0^{2\pi}=(24\pi-0)-(0-0)=24\pi . \]
 
-
+\parta{c} Green's Theorem needs positive orientation. If $C$ is clockwise, then $-C$ is
+counterclockwise and
+\[ \oint_C(x-y)\,\dd x+(x+y)\,\dd y=-\oint_{-C}(x-y)\,\dd x+(x+y)\,\dd y=-\iint_D2\dA=\boxed{-24\pi}. \]
 
 % ---------------------------------------------------------------------
 \begin{problem}[Curl and divergence]\label{pe:4}
@@ -103,17 +132,23 @@ Let $\vF(x,y,z)=\ip{xy,\,yz,\,xz}$.
 \end{problem}
 
 \paragraph*{Solution to Problem~\ref{pe:4}}
-\parta{a} $P=xy$, $Q=yz$, $R=xz$:
-$R_y=0,\ Q_z=y,\ P_z=0,\ R_x=z,\ Q_x=0,\ P_y=x$.
-\[ \curl\vF=\ip{0-y,\ 0-z,\ 0-x}=\boxed{\ip{-y,-z,-x}},\qquad \divg\vF=y+z+x=\boxed{x+y+z}. \]
+\parta{a} Let $P=xy$, $Q=yz$, $R=xz$. Then
+\begin{align*}
+  \curl\vF&=\begin{vmatrix}\vi&\vj&\vk\\ \pd{}{x}&\pd{}{y}&\pd{}{z}\\ xy&yz&xz\end{vmatrix}
+  =\Bigl(\pd{(xz)}{y}-\pd{(yz)}{z}\Bigr)\vi-\Bigl(\pd{(xz)}{x}-\pd{(xy)}{z}\Bigr)\vj+\Bigl(\pd{(yz)}{x}-\pd{(xy)}{y}\Bigr)\vk\\
+  &=(0-y)\vi-(z-0)\vj+(0-x)\vk=\boxed{\ip{-y,\,-z,\,-x}},
+\end{align*}
+\[ \divg\vF=\pd{(xy)}{x}+\pd{(yz)}{y}+\pd{(xz)}{z}=y+z+x=\boxed{x+y+z}. \]
 
-\parta{b} At $(1,2,3)$: $\boxed{\ip{-2,-3,-1}}$, magnitude $\sqrt{4+9+1}=\boxed{\sqrt{14}}$.
+\parta{b} At $(1,2,3)$: $\curl\vF(1,2,3)=\ip{-2,-3,-1}$, so
+\[ \bigl\|\curl\vF(1,2,3)\bigr\|=\sqrt{(-2)^2+(-3)^2+(-1)^2}=\sqrt{4+9+1}=\boxed{\sqrt{14}}. \]
 
-\parta{c} $\curl\vF\ne\vzero$ $\Rightarrow$ $\boxed{\text{not conservative}}$.
+\parta{c} If $\vF$ is conservative, then $\curl\vF=\vzero$. By (b),
+$\curl\vF(1,2,3)=\ip{-2,-3,-1}\ne\vzero$. Hence $\vF$ is $\boxed{\text{not conservative}}$.
 
-\parta{d} $\divg(\curl\vG)=0$ always, but $\divg\vF=x+y+z\ne0$ $\Rightarrow$ $\boxed{\text{no}}$.
-
-
+\parta{d} If $\vG$ has continuous second-order partial derivatives, then
+$\divg(\curl\vG)=0$. So if $\curl\vG=\vF$, we would need $\divg\vF=0$. But
+$\divg\vF=x+y+z$, which at $(1,1,1)$ equals $3\ne0$. Therefore, $\boxed{\text{no such }\vG}$.
 
 % ---------------------------------------------------------------------
 \begin{problem}[Conservative field in space]\label{pe:5}
@@ -125,21 +160,27 @@ Let $\vF=\ip{2x+yz,\ 2y+xz,\ 2z+xy}$.
 \end{problem}
 
 \paragraph*{Solution to Problem~\ref{pe:5}}
-\parta{a} $P=2x+yz$, $Q=2y+xz$, $R=2z+xy$:
-\[ R_y-Q_z=x-x=0,\quad P_z-R_x=y-y=0,\quad Q_x-P_y=z-z=0\ \Rightarrow\ \boxed{\curl\vF=\vzero}. \]
-Polynomials on $\R^3$ $\Rightarrow$ conservative.
+\parta{a} Let $P=2x+yz$, $Q=2y+xz$, $R=2z+xy$. Then
+\begin{align*}
+  \curl\vF&=\Bigl(\pd{R}{y}-\pd{Q}{z}\Bigr)\vi-\Bigl(\pd{R}{x}-\pd{P}{z}\Bigr)\vj+\Bigl(\pd{Q}{x}-\pd{P}{y}\Bigr)\vk\\
+  &=(x-x)\vi-(y-y)\vj+(z-z)\vk=\boxed{\vzero}.
+\end{align*}
+Since the components of $\vF$ have continuous partial derivatives on $\R^3$ and
+$\curl\vF=\vzero$, $\vF$ is conservative.
 
-\parta{b} $f_x=2x+yz\Rightarrow f=x^2+xyz+g(y,z)$;
-$f_y=xz+g_y=2y+xz\Rightarrow g=y^2+h(z)$;
-$f_z=xy+h'(z)=2z+xy\Rightarrow h=z^2$.
-\ $\boxed{f=x^2+y^2+z^2+xyz}$
+\parta{b} We find $f$ using $\vF=\grad f$, that is,
+\[ f_x=2x+yz,\qquad f_y=2y+xz,\qquad f_z=2z+xy . \]
+Integrating with respect to $x$, $y$ and $z$ respectively, we have
+\[ f(x,y,z)=x^2+xyz+g(y,z)=y^2+xyz+h(x,z)=z^2+xyz+k(x,y). \]
+Comparing the three expressions, a potential function is
+$\boxed{f(x,y,z)=x^2+y^2+z^2+xyz}$.
 
-\parta{c} $\vr(0)=(0,0,0)$, $\vr(1)=(1,1,1)$ $\Rightarrow$
-$f(1,1,1)-f(0,0,0)=(1+1+1+1)-0=\boxed{4}$.
+\parta{c} The curve starts at $\vr(0)=\ip{0,0,0}$ and ends at $\vr(1)=\ip{1,1,1}$.
+Applying the FTLI,
+\[ \int_C\vF\cdot\dr=f(1,1,1)-f(0,0,0)=(1+1+1+1)-(0)=\boxed{4}. \]
 
-\parta{d} Conservative, closed $\Rightarrow$ $\boxed{0}$.
-
-
+\parta{d} For a closed curve, $\vr(b)=\vr(a)$. Applying the FTLI,
+\[ \oint_C\vF\cdot\dr=f(\vr(b))-f(\vr(a))=f(\vr(a))-f(\vr(a))=\boxed{0}. \]
 
 % ---------------------------------------------------------------------
 \begin{problem}[Surface of a plane]\label{pe:6}
@@ -150,25 +191,36 @@ Let $S$ be the part of the plane $2x+2y+z=4$ in the first octant.
 \end{problem}
 
 \paragraph*{Solution to Problem~\ref{pe:6}}
-$z=4-2x-2y$ $\Rightarrow$ $z_x=-2$, $z_y=-2$ $\Rightarrow$ $\dS=\sqrt{1+4+4}\dA=3\dA$.
+We can express the surface as $z=4-2x-2y$. Parameterizing $S$, we have
+$\vr(x,y)=\ip{x,\,y,\,4-2x-2y}$. Since $S$ is in the first octant, $x,y,z\ge0$; setting
+$z=0$ gives $2x+2y=4$, that is, $x+y=2$. So $D$ is the triangle bounded by $x=0$,
+$y=0$ and $y=2-x$:
+\[ D=\{(x,y):0\le x\le2,\ 0\le y\le2-x\}. \]
+Moreover,
+\[ \vr_x=\ip{1,0,-2},\quad \vr_y=\ip{0,1,-2}\ \Longrightarrow\
+   \vr_x\times\vr_y=\begin{vmatrix}\vi&\vj&\vk\\1&0&-2\\0&1&-2\end{vmatrix}=\ip{2,\,2,\,1}, \]
+so $\norm{\vr_x\times\vr_y}=\sqrt{4+4+1}=3$.
 
-First octant: $z\ge0$ $\Rightarrow$ $x+y\le2$ $\Rightarrow$
-$D=\{(x,y):0\le x\le2,\ 0\le y\le2-x\}$.
+\parta{a}
+\begin{align*}
+  A(S)&=\iint_D\norm{\vr_x\times\vr_y}\dA=\int_0^2\!\!\int_0^{2-x}3\,\dd y\,\dd x=\int_0^2\Bigl[3y\Bigr]_0^{2-x}\dd x
+  =\int_0^2(6-3x)\,\dd x\\
+  &=\Bigl[6x-\frac{3x^2}{2}\Bigr]_0^2=(12-6)-0=\boxed{6}.
+\end{align*}
 
-\parta{a} $A(S)=\int_0^2\!\int_0^{2-x}3\,\dd y\,\dd x=\int_0^2(6-3x)\,\dd x=\bigl[6x-\tfrac32x^2\bigr]_0^2=12-6=\boxed{6}$.
+\parta{b}
+\[ \iint_S z\dS=\iint_D(4-2x-2y)\norm{\vr_x\times\vr_y}\dA=3\int_0^2\!\!\int_0^{2-x}(4-2x-2y)\,\dd y\,\dd x . \]
+Inner integral ($x$ constant):
+\[ \Bigl[(4-2x)y-y^2\Bigr]_0^{2-x}=(4-2x)(2-x)-(2-x)^2=2(2-x)^2-(2-x)^2=(2-x)^2=4-4x+x^2 . \]
+Outer integral:
+\[ 3\int_0^2(4-4x+x^2)\,\dd x=3\Bigl[4x-2x^2+\frac{x^3}{3}\Bigr]_0^2=3\Bigl(8-8+\frac83\Bigr)=\boxed{8}. \]
 
-\parta{b} $\iint_S z\dS=3\int_0^2\!\int_0^{2-x}(4-2x-2y)\,\dd y\,\dd x$. Inner:
-$\bigl[(4-2x)y-y^2\bigr]_0^{2-x}=2(2-x)^2-(2-x)^2=(2-x)^2$.
-\[ 3\int_0^2(2-x)^2\,\dd x=3\Bigl[-\tfrac{(2-x)^3}{3}\Bigr]_0^2=3\cdot\tfrac83=\boxed{8}. \]
-
-\parta{c} $\vr(x,y)=\ip{x,y,4-2x-2y}$ $\Rightarrow$ $\vr_x\times\vr_y=\ip{-z_x,-z_y,1}=\ip{2,2,1}$ (up \checkmark).
-$\vF\cdot\ip{2,2,1}=2x+2y+z=2x+2y+(4-2x-2y)=4$.
-\[ \int_0^2\!\!\int_0^{2-x}4\,\dd y\,\dd x=\int_0^2(8-4x)\,\dd x=\bigl[8x-2x^2\bigr]_0^2=\boxed{8}. \]
-\begin{shortcut}
-$A(D)=\frac12(2)(2)=2$. (a) $3\cdot2=6$. (c) constant $4$ $\Rightarrow$ $4\cdot2=8$.
-\end{shortcut}
-
-
+\parta{c} Since the $z$-component of $\vr_x\times\vr_y$ is positive, it agrees with the
+required upward orientation. On $S$, $\vF(\vr(x,y))=\ip{x,\,y,\,4-2x-2y}$, so
+\[ \vF\cdot(\vr_x\times\vr_y)=2x+2y+(4-2x-2y)=4 . \]
+Therefore,
+\[ \iint_S\vF\cdot\dvS=\int_0^2\!\!\int_0^{2-x}4\,\dd y\,\dd x=\int_0^2\Bigl[4y\Bigr]_0^{2-x}\dd x=\int_0^2(8-4x)\,\dd x
+   =\Bigl[8x-2x^2\Bigr]_0^2=16-8=\boxed{8}. \]
 
 % ---------------------------------------------------------------------
 \begin{problem}[Surface of a cylinder]\label{pe:7}
@@ -179,21 +231,27 @@ Let $S$ be the cylinder $x^2+y^2=9$, $0\le z\le4$ (side only).
 \end{problem}
 
 \paragraph*{Solution to Problem~\ref{pe:7}}
-\parta{a} $\vr(u,v)=\ip{3\cos u,3\sin u,v}$, $D=\{0\le u\le2\pi,\ 0\le v\le4\}$.
-$\vr_u=\ip{-3\sin u,3\cos u,0}$, $\vr_v=\ip{0,0,1}$ $\Rightarrow$
-$\vr_u\times\vr_v=\ip{3\cos u,3\sin u,0}$ $\Rightarrow$ $\norm{\vr_u\times\vr_v}=3$.
-\[ A(S)=\int_0^4\!\!\int_0^{2\pi}3\,\dd u\,\dd v=\int_0^4 6\pi\,\dd v=\boxed{24\pi}. \]
+\parta{a} Every horizontal cross-section of $S$ is a circle of radius $3$, so we use the
+angle $u$ around the circle and the height $v$:
+\[ \vr(u,v)=\ip{3\cos u,\ 3\sin u,\ v},\qquad D=\{(u,v):0\le u\le2\pi,\ 0\le v\le4\}. \]
+Computing partial derivatives,
+\[ \vr_u=\ip{-3\sin u,\ 3\cos u,\ 0},\qquad\vr_v=\ip{0,0,1}, \]
+\[ \vr_u\times\vr_v=\begin{vmatrix}\vi&\vj&\vk\\-3\sin u&3\cos u&0\\0&0&1\end{vmatrix}=\ip{3\cos u,\ 3\sin u,\ 0}
+   \ \Longrightarrow\ \norm{\vr_u\times\vr_v}=\sqrt{9\cos^2u+9\sin^2u}=3 . \]
+Therefore,
+\[ A(S)=\int_0^{2\pi}\!\!\int_0^4 3\,\dd v\,\dd u=\int_0^{2\pi}\Bigl[3v\Bigr]_0^4\dd u=\int_0^{2\pi}12\,\dd u=\Bigl[12u\Bigr]_0^{2\pi}=\boxed{24\pi}. \]
 
-\parta{b} $z=v$: $\int_0^{2\pi}\!\int_0^4 3v\,\dd v\,\dd u=\int_0^{2\pi}\bigl[\tfrac32v^2\bigr]_0^4\dd u=\int_0^{2\pi}24\,\dd u=\boxed{48\pi}$.
+\parta{b} On $S$, $z=v$. Thus,
+\[ \iint_S z\dS=\int_0^{2\pi}\!\!\int_0^4 v\cdot3\,\dd v\,\dd u=\int_0^{2\pi}\Bigl[\frac{3v^2}{2}\Bigr]_0^4\dd u
+   =\int_0^{2\pi}24\,\dd u=\Bigl[24u\Bigr]_0^{2\pi}=\boxed{48\pi}. \]
 
-\parta{c} $\vr_u\times\vr_v=\ip{3\cos u,3\sin u,0}$ points away from the $z$-axis $\Rightarrow$ outward \checkmark.
-$\vF(\vr)=\ip{3\cos u,3\sin u,0}$ $\Rightarrow$ $\vF\cdot(\vr_u\times\vr_v)=9\cos^2u+9\sin^2u=9$.
-\[ \int_0^{2\pi}\!\!\int_0^4 9\,\dd v\,\dd u=\boxed{72\pi}. \]
-\begin{shortcut}
-(a) $2\pi Rh=2\pi(3)(4)$. (c) On the side $\vF\cdot\vn=\frac{x^2+y^2}{3}=3$ $\Rightarrow$ $3\cdot A(S)=3\cdot24\pi$.
-\end{shortcut}
-
-
+\parta{c} At $u=0$ the point is $(3,0,v)$ and $\vr_u\times\vr_v=\ip{3,0,0}$, which points
+away from the $z$-axis. So $\vr_u\times\vr_v$ agrees with the outward orientation. On $S$,
+$\vF(\vr(u,v))=\ip{3\cos u,\ 3\sin u,\ 0}$, so
+\[ \vF\cdot(\vr_u\times\vr_v)=9\cos^2u+9\sin^2u+0=9 . \]
+Therefore,
+\[ \iint_S\vF\cdot\dvS=\int_0^{2\pi}\!\!\int_0^4 9\,\dd v\,\dd u=\int_0^{2\pi}\Bigl[9v\Bigr]_0^4\dd u=\int_0^{2\pi}36\,\dd u
+   =\Bigl[36u\Bigr]_0^{2\pi}=\boxed{72\pi}. \]
 
 % ---------------------------------------------------------------------
 \begin{problem}[Stokes' Theorem]\label{pe:8}
@@ -206,24 +264,57 @@ $x+y+z=1$ with the cylinder $x^2+y^2=1$.
 \end{problem}
 
 \paragraph*{Solution to Problem~\ref{pe:8}}
-\parta{a} $P=-y^3$, $Q=x^3$, $R=z$:
-\[ \curl\vF=\ip{0-0,\ 0-0,\ 3x^2-(-3y^2)}=\boxed{\ip{0,0,3x^2+3y^2}}. \]
+\parta{a} Let $P=-y^3$, $Q=x^3$, $R=z$. Then
+\begin{align*}
+  \curl\vF&=\Bigl(\pd{R}{y}-\pd{Q}{z}\Bigr)\vi-\Bigl(\pd{R}{x}-\pd{P}{z}\Bigr)\vj+\Bigl(\pd{Q}{x}-\pd{P}{y}\Bigr)\vk\\
+  &=(0-0)\vi-(0-0)\vj+\bigl(3x^2-(-3y^2)\bigr)\vk=\boxed{\ip{0,\,0,\,3x^2+3y^2}}.
+\end{align*}
 
-\parta{b} $S$: $z=1-x-y$ inside the cylinder; CCW $\Rightarrow$ upward:
-$\vr_x\times\vr_y=\ip{1,1,1}$. $D$: $x^2+y^2\le1$.
-$\curl\vF\cdot\ip{1,1,1}=3x^2+3y^2=3r^2$.
-\[ \oint_C\vF\cdot\dr=\int_0^{2\pi}\!\!\int_0^1 3r^2\cdot r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[\tfrac34r^4\Bigr]_0^1\dd\theta=\tfrac34\cdot2\pi=\boxed{\tfrac{3\pi}{2}}. \]
+\parta{b} Let $S$ be the part of the plane $x+y+z=1$ inside the cylinder $x^2+y^2=1$.
+Since $S$ is a smooth, orientable surface bounded by the simple, closed, smooth curve $C$,
+and the components of $\vF$ have continuous partial derivatives on $\R^3$, Stokes'
+Theorem is applicable. Since $C$ is counterclockwise as viewed from above, we choose the
+upward orientation for $S$.
 
-\parta{c} Reversing $C$ flips the sign $\Rightarrow$ $\boxed{-\tfrac{3\pi}{2}}$.
+Parameterizing $S$, we have $\vr(x,y)=\ip{x,\,y,\,1-x-y}$, where
+$D=\{(x,y):x^2+y^2\le1\}$. Moreover,
+\[ \vr_x=\ip{1,0,-1},\quad\vr_y=\ip{0,1,-1}\ \Longrightarrow\ \vr_x\times\vr_y=\ip{1,1,1}, \]
+which agrees with the upward orientation since the $z$-component is positive. Thus,
+\[ \curl\vF\cdot(\vr_x\times\vr_y)=0(1)+0(1)+(3x^2+3y^2)(1)=3(x^2+y^2). \]
+Using polar coordinates $x=r\cos\theta$ and $y=r\sin\theta$, then
+$D=\{(r,\theta):0\le r\le1,\ 0\le\theta\le2\pi\}$ with $\dA=r\,\dd r\,\dd\theta$. Hence,
+\[ \oint_C\vF\cdot\dr=\int_0^{2\pi}\!\!\int_0^1 3r^2\cdot r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[\frac{3r^4}{4}\Bigr]_0^1\dd\theta
+   =\int_0^{2\pi}\frac34\,\dd\theta=\frac34\Bigl[\theta\Bigr]_0^{2\pi}=\boxed{\frac{3\pi}{2}}. \]
 
-\parta{d} $\vr(t)=\ip{\cos t,\sin t,1-\cos t-\sin t}$ $\Rightarrow$
-$\vr'=\ip{-\sin t,\cos t,\sin t-\cos t}$.
-\[ \vF\cdot\vr'=(-\sin^3t)(-\sin t)+(\cos^3t)(\cos t)+z\,z'=\sin^4t+\cos^4t+z\,z' . \]
-$\int_0^{2\pi}z\,z'\,\dd t=\bigl[\frac{z^2}{2}\bigr]_0^{2\pi}=0$ (closed curve). Power reduction:
-$\sin^4t=\frac38-\frac12\cos2t+\frac18\cos4t$ $\Rightarrow$ $\int_0^{2\pi}\sin^4t\,\dd t=\frac{3\pi}{4}$; same for $\cos^4$.
-\[ \oint_C\vF\cdot\dr=\tfrac{3\pi}{4}+\tfrac{3\pi}{4}+0=\boxed{\tfrac{3\pi}{2}}\ \checkmark \]
+\parta{c} If $C$ is clockwise as viewed from above, the orientation of $S$ that agrees
+with it is downward, so we use $\vr_y\times\vr_x=\ip{-1,-1,-1}$. Then
+$\curl\vF\cdot\ip{-1,-1,-1}=-3(x^2+y^2)$ and
+\[ \oint_C\vF\cdot\dr=\int_0^{2\pi}\!\!\int_0^1(-3r^2)\,r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[-\frac{3r^4}{4}\Bigr]_0^1\dd\theta
+   =-\frac34\Bigl[\theta\Bigr]_0^{2\pi}=\boxed{-\frac{3\pi}{2}}. \]
 
-
+\parta{d} $C$ lies on the cylinder $x^2+y^2=1$, so $x=\cos t$, $y=\sin t$; it lies on the
+plane, so $z=1-x-y=1-\cos t-\sin t$. A vector equation of $C$ (counterclockwise) is
+\[ \vr(t)=\ip{\cos t,\ \sin t,\ 1-\cos t-\sin t},\qquad 0\le t\le2\pi, \]
+so
+\[ \vr'(t)=\ip{-\sin t,\ \cos t,\ \sin t-\cos t},\qquad
+   \vF(\vr(t))=\ip{-\sin^3t,\ \cos^3t,\ 1-\cos t-\sin t}. \]
+Taking the dot product,
+\begin{align*}
+  \vF(\vr(t))\cdot\vr'(t)&=(-\sin^3t)(-\sin t)+(\cos^3t)(\cos t)+(1-\cos t-\sin t)(\sin t-\cos t)\\
+  &=\sin^4t+\cos^4t+\bigl(\sin t-\cos t-\sin t\cos t+\cos^2t-\sin^2t+\sin t\cos t\bigr)\\
+  &=\sin^4t+\cos^4t+\sin t-\cos t+\cos2t .
+\end{align*}
+Using $\sin^2t=\frac{1-\cos2t}{2}$, $\cos^2t=\frac{1+\cos2t}{2}$ and $\cos^22t=\frac{1+\cos4t}{2}$:
+\begin{align*}
+  \sin^4t&=\frac{1-2\cos2t+\cos^22t}{4}=\frac38-\frac12\cos2t+\frac18\cos4t,\\
+  \cos^4t&=\frac{1+2\cos2t+\cos^22t}{4}=\frac38+\frac12\cos2t+\frac18\cos4t,
+\end{align*}
+so $\sin^4t+\cos^4t=\frac34+\frac14\cos4t$. Therefore,
+\begin{align*}
+  \oint_C\vF\cdot\dr&=\int_0^{2\pi}\Bigl(\frac34+\frac14\cos4t+\sin t-\cos t+\cos2t\Bigr)\dd t\\
+  &=\Bigl[\frac34t+\frac{1}{16}\sin4t-\cos t-\sin t+\frac12\sin2t\Bigr]_0^{2\pi}\\
+  &=\Bigl(\frac{3\pi}{2}+0-1-0+0\Bigr)-(0+0-1-0+0)=\boxed{\frac{3\pi}{2}}\ \checkmark
+\end{align*}
 
 % ---------------------------------------------------------------------
 \begin{problem}[Stokes' Theorem in reverse]\label{pe:9}
@@ -236,24 +327,38 @@ $\vF=\ip{2y,\,3x,\,z^2}$.
 \end{problem}
 
 \paragraph*{Solution to Problem~\ref{pe:9}}
-\parta{a} Edge at $z=0$: $4-x^2-y^2=0$ $\Rightarrow$ $\boxed{x^2+y^2=4,\ z=0}$;
-upward normal $\Rightarrow$ $\boxed{\text{CCW from above}}$.
+\parta{a} The paraboloid ends where $z=0$: $0=4-x^2-y^2$, that is, $x^2+y^2=4$. So $C$ is
+the circle $\boxed{x^2+y^2=4,\ z=0}$. Since $S$ is oriented upward, $C$ is
+$\boxed{\text{counterclockwise as viewed from above}}$.
 
-\parta{b} $\vr(t)=\ip{2\cos t,2\sin t,0}$ $\Rightarrow$ $\vr'=\ip{-2\sin t,2\cos t,0}$,
-$\vF(\vr)=\ip{4\sin t,6\cos t,0}$.
-\[ \vF\cdot\vr'=-8\sin^2t+12\cos^2t=-4(1-\cos2t)+6(1+\cos2t)=2+10\cos2t \]
-\[ \int_0^{2\pi}(2+10\cos2t)\,\dd t=\bigl[2t+5\sin2t\bigr]_0^{2\pi}=\boxed{4\pi}. \]
+\parta{b} Since $S$ is an oriented, smooth surface bounded by the simple, closed, smooth
+curve $C$, and $\vF$ has continuous partial derivatives on $\R^3$, Stokes' Theorem is
+applicable: $\iint_S\curl\vF\cdot\dvS=\oint_C\vF\cdot\dr$. A vector equation of $C$ is
+\[ \vr(t)=\ip{2\cos t,\ 2\sin t,\ 0},\qquad 0\le t\le2\pi, \]
+so $\vr'(t)=\ip{-2\sin t,\ 2\cos t,\ 0}$ and $\vF(\vr(t))=\ip{4\sin t,\ 6\cos t,\ 0}$. Then
+\begin{align*}
+  \vF(\vr(t))\cdot\vr'(t)&=-8\sin^2t+12\cos^2t=-8\cdot\frac{1-\cos2t}{2}+12\cdot\frac{1+\cos2t}{2}\\
+  &=-4+4\cos2t+6+6\cos2t=2+10\cos2t .
+\end{align*}
+Therefore,
+\[ \iint_S\curl\vF\cdot\dvS=\int_0^{2\pi}(2+10\cos2t)\,\dd t=\Bigl[2t+5\sin2t\Bigr]_0^{2\pi}=(4\pi+0)-(0+0)=\boxed{4\pi}. \]
 
-\parta{c} $\curl\vF=\ip{0-0,\ 0-0,\ 3-2}=\ip{0,0,1}$. Disk $x^2+y^2\le4$, $z=0$, $\vn=\vk$:
-\[ \iint_D1\dA=\int_0^{2\pi}\!\!\int_0^2r\,\dd r\,\dd\theta=\int_0^{2\pi}2\,\dd\theta=\boxed{4\pi}. \]
+\parta{c} Computing the curl with $P=2y$, $Q=3x$, $R=z^2$:
+\[ \curl\vF=(0-0)\vi-(0-0)\vj+(3-2)\vk=\ip{0,0,1}. \]
+Let $S_1$ be the disk $x^2+y^2\le4$, $z=0$, oriented upward. It has the same boundary $C$
+with the same orientation, so $\iint_S\curl\vF\cdot\dvS=\iint_{S_1}\curl\vF\cdot\dvS$.
+Parameterizing $S_1$, $\vr(x,y)=\ip{x,y,0}$, so $\vr_x\times\vr_y=\ip{1,0,0}\times\ip{0,1,0}=\ip{0,0,1}$ (upward).
+Then $\curl\vF\cdot(\vr_x\times\vr_y)=1$. Using polar coordinates,
+$D=\{(r,\theta):0\le r\le2,\ 0\le\theta\le2\pi\}$, and
+\[ \iint_{S_1}\curl\vF\cdot\dvS=\int_0^{2\pi}\!\!\int_0^2 1\cdot r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[\frac{r^2}{2}\Bigr]_0^2\dd\theta
+   =\int_0^{2\pi}2\,\dd\theta=\Bigl[2\theta\Bigr]_0^{2\pi}=\boxed{4\pi}. \]
 
-\parta{d} On $z=4-x^2-y^2$: $\dvS=\ip{2x,2y,1}\dA$ $\Rightarrow$ $\ip{0,0,1}\cdot\ip{2x,2y,1}=1$
-$\Rightarrow$ same integral over $D$ $=\boxed{4\pi}$.
-\begin{shortcut}
-$\curl\vF\cdot\vk=1$ $\Rightarrow$ answer $=$ area of the disk $=\pi(2)^2$.
-\end{shortcut}
-
-
+\parta{d} Parameterizing $S$, $\vr(x,y)=\ip{x,\,y,\,4-x^2-y^2}$ with
+$D=\{(x,y):x^2+y^2\le4\}$. Moreover,
+\[ \vr_x=\ip{1,0,-2x},\quad\vr_y=\ip{0,1,-2y}\ \Longrightarrow\ \vr_x\times\vr_y=\ip{2x,\,2y,\,1}, \]
+which is upward. Thus $\curl\vF\cdot(\vr_x\times\vr_y)=0(2x)+0(2y)+1(1)=1$, and in polar coordinates
+\[ \iint_S\curl\vF\cdot\dvS=\int_0^{2\pi}\!\!\int_0^2 r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[\frac{r^2}{2}\Bigr]_0^2\dd\theta
+   =\int_0^{2\pi}2\,\dd\theta=\boxed{4\pi}. \]
 
 % ---------------------------------------------------------------------
 \begin{problem}[Divergence Theorem with pieces]\label{pe:10}
@@ -265,24 +370,39 @@ Let $E$ be the solid cylinder $x^2+y^2\le4$, $0\le z\le3$, and $\vF=\ip{x^3,\,y^
 \end{problem}
 
 \paragraph*{Solution to Problem~\ref{pe:10}}
-\parta{a} Closed, outward, smooth $\Rightarrow$ Divergence Theorem.
-$\divg\vF=3x^2+3y^2+1=3r^2+1$. $E=\{0\le r\le2,\ 0\le\theta\le2\pi,\ 0\le z\le3\}$:
-\[ \int_0^3\!\!\int_0^{2\pi}\!\!\int_0^2(3r^2+1)\,r\,\dd r\,\dd\theta\,\dd z
-   =\int_0^3\!\!\int_0^{2\pi}\Bigl[\tfrac34r^4+\tfrac12r^2\Bigr]_0^2\dd\theta\,\dd z
-   =\int_0^3\!\!\int_0^{2\pi}14\,\dd\theta\,\dd z=\boxed{84\pi}. \]
+\parta{a} Since the boundary $S$ of $E$ is a closed, piecewise smooth surface with outward
+orientation and $\vF$ has continuous partial derivatives on $\R^3$, the Divergence Theorem
+is applicable. Computing the divergence,
+\[ \divg\vF=\pd{(x^3)}{x}+\pd{(y^3)}{y}+\pd{(z)}{z}=3x^2+3y^2+1 . \]
+Using cylindrical coordinates $x=r\cos\theta$, $y=r\sin\theta$, $z=z$, we have
+$3x^2+3y^2+1=3r^2+1$, $\dV=r\,\dd z\,\dd r\,\dd\theta$ and
+$E=\{(r,\theta,z):0\le r\le2,\ 0\le\theta\le2\pi,\ 0\le z\le3\}$. Hence,
+\begin{align*}
+  \oiint_S\vF\cdot\dvS&=\int_0^{2\pi}\!\!\int_0^2\!\!\int_0^3(3r^2+1)\,r\,\dd z\,\dd r\,\dd\theta
+  =\int_0^{2\pi}\!\!\int_0^2\Bigl[(3r^3+r)z\Bigr]_0^3\dd r\,\dd\theta\\
+  &=\int_0^{2\pi}\!\!\int_0^2(9r^3+3r)\,\dd r\,\dd\theta\\
+  &=\int_0^{2\pi}\Bigl[\frac{9r^4}{4}+\frac{3r^2}{2}\Bigr]_0^2\dd\theta=\int_0^{2\pi}(36+6)\,\dd\theta=\Bigl[42\theta\Bigr]_0^{2\pi}=\boxed{84\pi}.
+\end{align*}
 
-\parta{b} Top: $z=3$, $\vn=\vk$ $\Rightarrow$ $\vF\cdot\vn=z=3$:
-$\int_0^{2\pi}\!\int_0^2 3r\,\dd r\,\dd\theta=\int_0^{2\pi}6\,\dd\theta=\boxed{12\pi}$.
+\parta{b} Parameterizing the top $S_1$, $\vr(x,y)=\ip{x,y,3}$ with $D=\{x^2+y^2\le4\}$.
+Then $\vr_x\times\vr_y=\ip{0,0,1}$, which is upward. On $S_1$, $\vF=\ip{x^3,y^3,3}$, so
+$\vF\cdot(\vr_x\times\vr_y)=3$. In polar coordinates,
+\[ \iint_{S_1}\vF\cdot\dvS=\int_0^{2\pi}\!\!\int_0^2 3r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[\frac{3r^2}{2}\Bigr]_0^2\dd\theta
+   =\int_0^{2\pi}6\,\dd\theta=\boxed{12\pi}. \]
 
-\parta{c} Bottom: $z=0$, $\vn=-\vk$ $\Rightarrow$ $\vF\cdot\vn=-z=0$ $\Rightarrow$ $\boxed{0}$.
+\parta{c} Parameterizing the bottom $S_2$, $\vr(x,y)=\ip{x,y,0}$. For the downward
+orientation we use $\vr_y\times\vr_x=\ip{0,0,-1}$. On $S_2$, $\vF=\ip{x^3,y^3,0}$, so
+$\vF\cdot\ip{0,0,-1}=0$. Therefore,
+\[ \iint_{S_2}\vF\cdot\dvS=\iint_D0\dA=\boxed{0}. \]
 
-\parta{d} Side $=$ total $-$ top $-$ bottom $=84\pi-12\pi-0=\boxed{72\pi}$.
-\begin{shortcut}
-Direct check of (d): $\vr=\ip{2\cos u,2\sin u,v}$, $\vr_u\times\vr_v=\ip{2\cos u,2\sin u,0}$,
-$\vF\cdot\vn=16(\cos^4u+\sin^4u)$ $\Rightarrow$ $16\cdot\frac{3\pi}{2}\cdot3=72\pi$.
-\end{shortcut}
-
-
+\parta{d} The boundary of $E$ is $S=S_1\cup S_2\cup S_3$, where $S_3$ is the side. So
+\[ \iint_{S_3}\vF\cdot\dvS=\oiint_S\vF\cdot\dvS-\iint_{S_1}\vF\cdot\dvS-\iint_{S_2}\vF\cdot\dvS=84\pi-12\pi-0=\boxed{72\pi}. \]
+\textit{Check (direct).} Parameterizing the side, $\vr(u,v)=\ip{2\cos u,2\sin u,v}$, $0\le u\le2\pi$,
+$0\le v\le3$. Then $\vr_u\times\vr_v=\ip{2\cos u,2\sin u,0}$ (outward) and
+$\vF(\vr)=\ip{8\cos^3u,\ 8\sin^3u,\ v}$, so
+$\vF\cdot(\vr_u\times\vr_v)=16(\cos^4u+\sin^4u)=16\bigl(\frac34+\frac14\cos4u\bigr)=12+4\cos4u$
+(power reduction as in Problem~\ref{pe:8}(d)). Thus
+\[ \int_0^{2\pi}\!\!\int_0^3(12+4\cos4u)\,\dd v\,\dd u=\int_0^{2\pi}(36+12\cos4u)\,\dd u=\Bigl[36u+3\sin4u\Bigr]_0^{2\pi}=72\pi\ \checkmark \]
 
 % ---------------------------------------------------------------------
 \begin{problem}[Divergence Theorem on a sphere]\label{pe:11}
@@ -294,34 +414,69 @@ Let $\vF=\ip{x,y,z}$ and let $S$ be the sphere $x^2+y^2+z^2=4$, outward.
 \end{problem}
 
 \paragraph*{Solution to Problem~\ref{pe:11}}
-\parta{a} $\divg\vF=1+1+1=3$. Ball radius $2$, thin shells ($0\le R\le2$):
-\[ \iiint_E3\dV=\int_0^2 3\cdot4\pi R^2\,\dd R=12\pi\Bigl[\frac{R^3}{3}\Bigr]_0^2=12\pi\cdot\frac83=\boxed{32\pi}. \]
+\parta{a} Let $E$ be the ball $x^2+y^2+z^2\le4$. Since $S$ is closed with outward
+orientation and $\vF$ has continuous partial derivatives on $\R^3$, the Divergence Theorem
+is applicable. Computing the divergence,
+\[ \divg\vF=\pd{x}{x}+\pd{y}{y}+\pd{z}{z}=1+1+1=3 . \]
+Using cylindrical coordinates, the ball is
+$E=\{(r,\theta,z):0\le\theta\le2\pi,\ 0\le r\le2,\ -\sqrt{4-r^2}\le z\le\sqrt{4-r^2}\}$ with
+$\dV=r\,\dd z\,\dd r\,\dd\theta$ (the $z$-bounds come from solving $r^2+z^2=4$ for $z$). Hence,
+\begin{align*}
+  \oiint_S\vF\cdot\dvS&=\int_0^{2\pi}\!\!\int_0^2\!\!\int_{-\sqrt{4-r^2}}^{\sqrt{4-r^2}}3r\,\dd z\,\dd r\,\dd\theta
+  =\int_0^{2\pi}\!\!\int_0^2\Bigl[3rz\Bigr]_{-\sqrt{4-r^2}}^{\sqrt{4-r^2}}\dd r\,\dd\theta\\
+  &=\int_0^{2\pi}\!\!\int_0^2 6r\sqrt{4-r^2}\,\dd r\,\dd\theta .
+\end{align*}
+For the inner integral, let $w=4-r^2$, $\dd w=-2r\,\dd r$; when $r=0$, $w=4$, and when $r=2$, $w=0$:
+\[ \int_0^2 6r\sqrt{4-r^2}\,\dd r=\int_4^0 -3\sqrt w\,\dd w=\int_0^4 3w^{1/2}\,\dd w=\Bigl[2w^{3/2}\Bigr]_0^4=2(8)=16 . \]
+Therefore,
+\[ \oiint_S\vF\cdot\dvS=\int_0^{2\pi}16\,\dd\theta=\Bigl[16\theta\Bigr]_0^{2\pi}=\boxed{32\pi}. \]
 
-\parta{b} Outward unit normal on the sphere of radius $2$: $\vn=\frac12\ip{x,y,z}$
-$\Rightarrow$ $\vF\cdot\vn=\frac12(x^2+y^2+z^2)=\frac12\cdot4=2$ on $S$ (constant).
-Each half as a graph $z=\pm\sqrt{4-r^2}$: $\dS=\frac{2}{\sqrt{4-r^2}}\,r\,\dd r\,\dd\theta$, $0\le r\le2$:
-\[ \text{one half: }\int_0^{2\pi}\!\!\int_0^2 2\cdot\frac{2r}{\sqrt{4-r^2}}\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[-4\sqrt{4-r^2}\Bigr]_0^2\dd\theta=\int_0^{2\pi}8\,\dd\theta=16\pi . \]
-Two halves: $16\pi+16\pi=\boxed{32\pi}$ \checkmark
+\parta{b} Split $S$ into the upper half $S_1$ ($z=\sqrt{4-x^2-y^2}$, outward $=$ upward) and
+the lower half $S_2$ ($z=-\sqrt{4-x^2-y^2}$, outward $=$ downward). Both project onto
+$D=\{x^2+y^2\le4\}$.
 
-\parta{c} Upper half only, from (b): $\boxed{16\pi}$.
+\emph{Upper half.} $\vr(x,y)=\ip{x,\,y,\,\sqrt{4-x^2-y^2}}$. Then
+\[ \vr_x=\Bigl\langle1,0,\frac{-x}{\sqrt{4-x^2-y^2}}\Bigr\rangle,\qquad
+   \vr_y=\Bigl\langle0,1,\frac{-y}{\sqrt{4-x^2-y^2}}\Bigr\rangle, \]
+\[ \vr_x\times\vr_y=\Bigl\langle\frac{x}{\sqrt{4-x^2-y^2}},\ \frac{y}{\sqrt{4-x^2-y^2}},\ 1\Bigr\rangle, \]
+which is upward. With $\vF=\ip{x,\,y,\,\sqrt{4-x^2-y^2}}$ on $S_1$,
+\[ \vF\cdot(\vr_x\times\vr_y)=\frac{x^2+y^2}{\sqrt{4-x^2-y^2}}+\sqrt{4-x^2-y^2}
+   =\frac{x^2+y^2+(4-x^2-y^2)}{\sqrt{4-x^2-y^2}}=\frac{4}{\sqrt{4-x^2-y^2}} . \]
+Using polar coordinates, $0\le r\le2$, $0\le\theta\le2\pi$, and substituting $w=4-r^2$ as in (a):
+\[ \iint_{S_1}\vF\cdot\dvS=\int_0^{2\pi}\!\!\int_0^2\frac{4r}{\sqrt{4-r^2}}\,\dd r\,\dd\theta
+   =\int_0^{2\pi}\Bigl[-4\sqrt{4-r^2}\Bigr]_0^2\dd\theta=\int_0^{2\pi}\bigl(0+8\bigr)\dd\theta=16\pi . \]
 
-\parta{d} Solid upper half-ball (half shells, area $2\pi R^2$):
-$\iiint3\dV=\int_0^2 3\cdot2\pi R^2\,\dd R=6\pi\bigl[\frac{R^3}{3}\bigr]_0^2=16\pi$.
-Its boundary is the hemisphere plus the bottom disk ($z=0$, $\vn=-\vk$), where
-$\vF\cdot\vn=-z=0$. So hemisphere $=16\pi-0=\boxed{16\pi}$ \checkmark.
+\emph{Lower half.} $\vr(x,y)=\ip{x,\,y,\,-\sqrt{4-x^2-y^2}}$ gives
+$\vr_x\times\vr_y=\Bigl\langle\frac{-x}{\sqrt{4-x^2-y^2}},\frac{-y}{\sqrt{4-x^2-y^2}},1\Bigr\rangle$ (upward),
+so for the downward orientation we use
+$\vr_y\times\vr_x=\Bigl\langle\frac{x}{\sqrt{4-x^2-y^2}},\frac{y}{\sqrt{4-x^2-y^2}},-1\Bigr\rangle$.
+With $z=-\sqrt{4-x^2-y^2}$,
+\[ \vF\cdot(\vr_y\times\vr_x)=\frac{x^2+y^2}{\sqrt{4-x^2-y^2}}-z=\frac{x^2+y^2}{\sqrt{4-x^2-y^2}}+\sqrt{4-x^2-y^2}=\frac{4}{\sqrt{4-x^2-y^2}}, \]
+the same integrand, so $\iint_{S_2}\vF\cdot\dvS=16\pi$. Therefore,
+\[ \oiint_S\vF\cdot\dvS=16\pi+16\pi=\boxed{32\pi}\ \checkmark \]
+
+\parta{c} From (b), the outward flux through the upper hemisphere is $\boxed{16\pi}$.
+
+\parta{d} Let $E_1$ be the solid upper half-ball. Its boundary is the hemisphere $S_1$ plus
+the bottom disk $S_0$ ($z=0$, $x^2+y^2\le4$, outward $=$ downward). The Divergence Theorem
+gives, in cylindrical coordinates with $0\le z\le\sqrt{4-r^2}$,
+\begin{align*}
+  \iiint_{E_1}3\dV&=\int_0^{2\pi}\!\!\int_0^2\!\!\int_0^{\sqrt{4-r^2}}3r\,\dd z\,\dd r\,\dd\theta
+   =\int_0^{2\pi}\!\!\int_0^2 3r\sqrt{4-r^2}\,\dd r\,\dd\theta\\
+  &=\int_0^{2\pi}\Bigl[-(4-r^2)^{3/2}\Bigr]_0^2\dd\theta=\int_0^{2\pi}(0+8)\,\dd\theta=16\pi .
+\end{align*}
+On $S_0$, $\vr(x,y)=\ip{x,y,0}$ and the downward normal is $\ip{0,0,-1}$, so
+$\vF\cdot\ip{0,0,-1}=-z=0$ and $\iint_{S_0}\vF\cdot\dvS=0$. Hence
+\[ \iint_{S_1}\vF\cdot\dvS=16\pi-0=\boxed{16\pi}\ \checkmark \]
 \begin{altmethod}
 \textbf{With spherical coordinates ($\phi$).}
-(a) $\int_0^{2\pi}\!\int_0^\pi\!\int_0^2 3\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta=8\cdot2\cdot2\pi=32\pi$.
+(a) $\int_0^{2\pi}\!\int_0^\pi\!\int_0^2 3\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta
+=\int_0^{2\pi}\!\int_0^\pi8\sin\phi\,\dd\phi\,\dd\theta=\int_0^{2\pi}16\,\dd\theta=32\pi$.
 (b) $\vr(\phi,\theta)=\ip{2\sin\phi\cos\theta,2\sin\phi\sin\theta,2\cos\phi}$,
-$\vr_\phi\times\vr_\theta=2\sin\phi\,\vr$ (outward), $\vF\cdot(\vr_\phi\times\vr_\theta)=8\sin\phi$,
-$\int_0^{2\pi}\!\int_0^\pi8\sin\phi=32\pi$. (c) same with $0\le\phi\le\frac{\pi}{2}$: $16\pi$.
+$\vr_\phi\times\vr_\theta=4\sin\phi\,\ip{\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi}$ (outward),
+$\vF\cdot(\vr_\phi\times\vr_\theta)=8\sin\phi$,
+$\int_0^{2\pi}\!\int_0^\pi8\sin\phi\,\dd\phi\,\dd\theta=32\pi$. (c) Same with $0\le\phi\le\frac{\pi}{2}$: $16\pi$.
 \end{altmethod}
-\begin{shortcut}
-$\divg\vF=3$ $\Rightarrow$ flux $=3\cdot\text{Vol}=3\cdot\frac43\pi(2)^3=32\pi$.
-On a sphere of radius $a$, $\vF\cdot\vn=a$ for $\vF=\ip{x,y,z}$ $\Rightarrow$ flux $=a\cdot4\pi a^2$.
-\end{shortcut}
-
-
 
 % ---------------------------------------------------------------------
 \begin{problem}[Which method? One field, four questions]\label{pe:12}
@@ -333,17 +488,30 @@ Let $\vF=\ip{x,y,z}$ and let $C$ be the helix $\vr(t)=\ip{\cos t,\sin t,t}$, $0\
 \end{problem}
 
 \paragraph*{Solution to Problem~\ref{pe:12}}
-\parta{a} \textit{Method: FTLI.} $\curl\vF=\vzero$; $f=\frac12(x^2+y^2+z^2)$.
-$\vr(0)=(1,0,0)$, $\vr(2\pi)=(1,0,2\pi)$:
-\[ f(1,0,2\pi)-f(1,0,0)=\tfrac12(1+4\pi^2)-\tfrac12=\boxed{2\pi^2}. \]
+\parta{a} \textit{Method: FTLI.} To use the FTLI, we verify that $\vF$ is conservative.
+Let $P=x$, $Q=y$, $R=z$. Then
+\[ P_y=0=Q_x,\qquad Q_z=0=R_y,\qquad R_x=0=P_z , \]
+so $\vF$ is conservative. Next, $f_x=x$, $f_y=y$, $f_z=z$. Integrating with respect to
+$x$, $y$ and $z$ respectively,
+\[ f=\frac{x^2}{2}+g(y,z)=\frac{y^2}{2}+h(x,z)=\frac{z^2}{2}+k(x,y)\ \Longrightarrow\ f(x,y,z)=\frac{x^2+y^2+z^2}{2}. \]
+The helix starts at $\vr(0)=\ip{1,0,0}$ and ends at $\vr(2\pi)=\ip{1,0,2\pi}$. Applying the FTLI,
+\[ \int_C\vF\cdot\dr=f(1,0,2\pi)-f(1,0,0)=\frac{1+0+4\pi^2}{2}-\frac{1+0+0}{2}=\boxed{2\pi^2}. \]
 
-\parta{b} \textit{Method: conservative field on a closed curve.} $\boxed{0}$.
+\parta{b} \textit{Method: FTLI on a closed curve.} $\vF$ is conservative by (a) and
+$C'$ is closed, so its start and end points coincide:
+\[ \oint_{C'}\vF\cdot\dr=f(\vr(b))-f(\vr(a))=\boxed{0}. \]
 
-\parta{c} \textit{Method: scalar line integral.} $\vr'=\ip{-\sin t,\cos t,1}$ $\Rightarrow$
-$\ds=\sqrt2\,\dd t$; $x^2+y^2+z^2=1+t^2$.
-\[ \int_0^{2\pi}(1+t^2)\sqrt2\,\dd t=\sqrt2\Bigl[t+\tfrac{t^3}{3}\Bigr]_0^{2\pi}=\boxed{\sqrt2\Bigl(2\pi+\tfrac{8\pi^3}{3}\Bigr)}. \]
+\parta{c} \textit{Method: scalar line integral.} $x=\cos t$, $y=\sin t$, $z=t$, so
+$x'=-\sin t$, $y'=\cos t$, $z'=1$ and
+\[ \ds=\sqrt{\sin^2t+\cos^2t+1}\,\dd t=\sqrt2\,\dd t,\qquad x^2+y^2+z^2=\cos^2t+\sin^2t+t^2=1+t^2 . \]
+Therefore,
+\[ \int_C(x^2+y^2+z^2)\ds=\int_0^{2\pi}(1+t^2)\sqrt2\,\dd t=\sqrt2\Bigl[t+\frac{t^3}{3}\Bigr]_0^{2\pi}=\boxed{\sqrt2\Bigl(2\pi+\frac{8\pi^3}{3}\Bigr)}. \]
 
-\parta{d} \textit{Method: Divergence Theorem.} $\divg\vF=3$:
-$\iiint_E3\dV=\int_0^1 3\cdot4\pi R^2\,\dd R=4\pi\bigl[R^3\bigr]_0^1=\boxed{4\pi}$
-(same as $3\cdot\text{Vol}=3\cdot\frac43\pi(1)^3$).
-
+\parta{d} \textit{Method: Divergence Theorem.} $S$ is closed and outward, $\vF$ is smooth,
+and $\divg\vF=1+1+1=3$. In cylindrical coordinates the unit ball is
+$0\le\theta\le2\pi$, $0\le r\le1$, $-\sqrt{1-r^2}\le z\le\sqrt{1-r^2}$. Hence,
+\begin{align*}
+  \oiint_S\vF\cdot\dvS&=\int_0^{2\pi}\!\!\int_0^1\!\!\int_{-\sqrt{1-r^2}}^{\sqrt{1-r^2}}3r\,\dd z\,\dd r\,\dd\theta
+  =\int_0^{2\pi}\!\!\int_0^1 6r\sqrt{1-r^2}\,\dd r\,\dd\theta\\
+  &=\int_0^{2\pi}\Bigl[-2(1-r^2)^{3/2}\Bigr]_0^1\dd\theta=\int_0^{2\pi}\bigl(0+2\bigr)\dd\theta=\boxed{4\pi}.
+\end{align*}
