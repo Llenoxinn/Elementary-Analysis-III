@@ -9,9 +9,12 @@ find bounds, parametrize curves and surfaces, take cross products, standard inte
 Then, for each of the six topics: theory, the group reporting slides' step-by-step solving
 process, every official example and the group slides' worked examples solved in full (every
 bound and parametrization explained, no skipped integrals), then a practice set (41 problems),
-an answer key, and full solutions. The official *Which method should we use?* set (fully
-evaluated) is a supplement, followed by slide typos and common mistakes.
-Answers checked by `src/lecture-notes-02/verify.py` (`py -3.13 verify.py`, SymPy, 166 checks).
+an answer key, and full solutions. Chapter 8 is the official *Which method should we use?*
+set in the module's notation (method card, short ⇒-style solution, shortcut). Chapter 9 has
+12 predicted multi-part exam problems (a)(b)(c)… with an answer key and solutions. Shortcuts
+are given as alternatives throughout (shortcut sheet in Chapter 1). Chapter 10: slide typos and
+common mistakes. Answers checked by `src/lecture-notes-02/verify.py`
+(`py -3.13 verify.py`, SymPy, 210 checks).
 
 `Group Reporting Slides/` holds the student group slides the solving process is taken from.
 

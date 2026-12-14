@@ -152,6 +152,9 @@ On $S$, $z=y+2$, so $1-z=1-(y+2)=-y-1$.
 \end{align*}
 \finalans{$-\pi$.}
 \end{solution}
+\begin{shortcut}
+$\iint_D(-y-1)\dA=-\iint_D y\dA-\iint_D1\dA=-0-\pi$ ($y$ is odd on the disk; area of the unit disk is $\pi$).
+\end{shortcut}
 
 \begin{altmethod}
 Line side. Clockwise from above: $x=\cos t$, $y=-\sin t$ (the minus makes it
@@ -349,6 +352,9 @@ vertical strip at $x$ goes from $y=0$ to $y=1-x$, and $0\le x\le1$.
 \]
 \finalans{$\dfrac32$.}
 \end{solution}
+\begin{shortcut}
+Dot product is the constant $3$ $\Rightarrow$ $3\cdot A(D)=3\cdot\frac12=\frac32$.
+\end{shortcut}
 
 \begin{example}[Group slides, practice 1]\label{ex:stokes-p1}
 $\vF=\ip{z^2,\,x,\,y^2}$; $C$ is the boundary of the part of $x+2y+z=2$ in the
@@ -405,6 +411,9 @@ $-2x-4yz+2=2-2x-4y(x^2+y^2)$. In polar: $2-2r\cos\theta-4r^3\sin\theta$.
 \end{align*}
 \finalans{$18\pi$.}
 \end{solution}
+\begin{shortcut}
+Swap to the flat disk at $z=9$: $\curl\vF\cdot\vk=2$ $\Rightarrow$ $2\cdot\pi(3)^2=18\pi$.
+\end{shortcut}
 
 \begin{example}[Group slides, practice 4]\label{ex:stokes-p4}
 $\vF=\ip{2z,\,-3x,\,5y}$; $S$ is the paraboloid $z=9-x^2-y^2$ above $z=5$,
@@ -430,6 +439,9 @@ $\curl\vF=\ip{5,\ 2,\ -3}$.
 \end{align*}
 \finalans{$-12\pi$.}
 \end{solution}
+\begin{shortcut}
+Swap to the flat disk at $z=5$: $\curl\vF\cdot\vk=-3$ $\Rightarrow$ $-3\cdot\pi(2)^2=-12\pi$.
+\end{shortcut}
 
 \subsection{Exam notes for Stokes' Theorem}
 \begin{itemize}

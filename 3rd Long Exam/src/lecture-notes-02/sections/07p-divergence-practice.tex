@@ -49,6 +49,9 @@ The bounds are the box's sides (all numbers). Integrate in $x$, then $y$, then $
   \int_0^3(3+2z)\,\dd z&=\Bigl[3z+z^2\Bigr]_0^3=9+9=18 .
 \end{align*}
 \finalans{$18$.}
+\begin{shortcut}
+$\iiint(x+y+z)\dV=(\bar x+\bar y+\bar z)\cdot\text{Vol}=\bigl(\frac12+1+\frac32\bigr)\cdot6=18$.
+\end{shortcut}
 
 \soln{6.2}{Divergence Theorem, spherical, region with a hole}
 $\divg\vF=3x^2+3y^2+3z^2=3\rho^2$. $E$ lies between the spheres $\rho=1$ and
@@ -98,6 +101,10 @@ So the inner result is $1-(x+y)^2$.
 \[ \int_0^1\Bigl(\frac23-x+\frac{x^3}{3}\Bigr)\dd x=\Bigl[\frac{2x}{3}-\frac{x^2}{2}+\frac{x^4}{12}\Bigr]_0^1
    =\frac23-\frac12+\frac1{12}=\frac{8-6+1}{12}=\frac{3}{12}. \]
 \finalans{$\dfrac14$.}
+\begin{shortcut}
+By symmetry $\iiint x=\iiint y=\iiint z=\frac1{24}$ (each is $\bar x\cdot\text{Vol}=\frac14\cdot\frac16$),
+so $2\cdot3\cdot\frac1{24}=\frac14$.
+\end{shortcut}
 
 \soln{6.6}{Divergence Theorem, cylinder along the $x$-axis}
 $\divg\vF=2+3y^2+3z^2$. The cylinder $y^2+z^2=4$ runs along the

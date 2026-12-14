@@ -1,0 +1,344 @@
+% =====================================================================
+\section{Predicted Exam Problems (Multi-Part)}\label{ch:predicted}
+% =====================================================================
+
+On the exam you may get \emph{one} problem statement with several items
+(a), (b), (c), \ldots\ that build on each other. This chapter gives twelve
+such problems, two per topic, in the style of the official set. Try each one on
+paper first; the solutions are short, in the module's notation, with
+$\Rightarrow$ instead of long sentences, and every item ends with a boxed answer.
+Shortcuts are given as alternatives.
+
+\begin{keybox}{Answer key (check after you try)}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+1. & (a) $f=xy^2$\ (b) $32$\ (c) $0$\ (d) $\frac{35}{2}$\\
+2. & (a) $\frac12$\ (b) $\frac12$\ (c) not conservative\\
+3. & (a) $12\pi$\ (b) $24\pi$\ (c) $-24\pi$\\
+4. & (a) $\ip{-y,-z,-x}$, $x+y+z$\ (b) $\ip{-2,-3,-1}$, $\sqrt{14}$\ (c) no\ (d) no\\
+5. & (a) $\vzero$\ (b) $f=x^2+y^2+z^2+xyz$\ (c) $4$\ (d) $0$\\
+6. & (a) $6$\ (b) $8$\ (c) $8$\\
+7. & (a) $24\pi$\ (b) $48\pi$\ (c) $72\pi$\\
+8. & (a) $\ip{0,0,3x^2+3y^2}$\ (b) $\frac{3\pi}{2}$\ (c) $-\frac{3\pi}{2}$\ (d) $\frac{3\pi}{2}$\\
+9. & (a) $x^2+y^2=4$, $z=0$, CCW\ (b) $4\pi$\ (c) $4\pi$\ (d) $4\pi$\\
+10. & (a) $84\pi$\ (b) $12\pi$\ (c) $0$\ (d) $72\pi$\\
+11. & (a) $32\pi$\ (b) $32\pi$\ (c) $16\pi$\ (d) $16\pi$\\
+12. & (a) $2\pi^2$\ (b) $0$\ (c) $\sqrt2\bigl(2\pi+\frac{8\pi^3}{3}\bigr)$\ (d) $4\pi$\\
+\end{tabular}
+\end{keybox}
+
+% =====================================================================
+\subsection{Problems}
+
+\begin{problem}[Line integrals]\label{pe:1}
+Let $\vF(x,y)=\ip{y^2,\,2xy}$.
+\partq{a} Show that $\vF$ is conservative and find a potential function $f$.
+\partq{b} Evaluate $\int_C\vF\cdot\dr$, where $C$ is the parabola $y=x^2$ from $(0,0)$ to $(2,4)$.
+\partq{c} Evaluate $\oint_C\vF\cdot\dr$, where $C$ is the unit circle, counterclockwise.
+\partq{d} Evaluate $\int_C(x+y)\ds$, where $C$ is the line segment from $(0,0)$ to $(3,4)$.
+\end{problem}
+
+\begin{problem}[Green's Theorem, both ways]\label{pe:2}
+Let $\vF=\ip{xy,\,x^2}$ and let $C$ be the boundary of the square
+$[0,1]\times[0,1]$, counterclockwise.
+\partq{a} Evaluate $\oint_C\vF\cdot\dr$ directly (four sides).
+\partq{b} Evaluate it again using Green's Theorem.
+\partq{c} Is $\vF$ conservative? Explain using (a).
+\end{problem}
+
+\begin{problem}[Green's Theorem, area and orientation]\label{pe:3}
+Let $C$ be the ellipse $\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$.
+\partq{a} Use Green's Theorem to find the area enclosed by $C$.
+\partq{b} Evaluate $\oint_C(x-y)\,\dd x+(x+y)\,\dd y$, $C$ counterclockwise.
+\partq{c} Evaluate the same integral with $C$ clockwise.
+\end{problem}
+
+\begin{problem}[Curl and divergence]\label{pe:4}
+Let $\vF(x,y,z)=\ip{xy,\,yz,\,xz}$.
+\partq{a} Find $\curl\vF$ and $\divg\vF$.
+\partq{b} Find $\curl\vF$ at $(1,2,3)$ and its magnitude.
+\partq{c} Is $\vF$ conservative?
+\partq{d} Is there a vector field $\vG$ with $\curl\vG=\vF$?
+\end{problem}
+
+\begin{problem}[Conservative field in space]\label{pe:5}
+Let $\vF=\ip{2x+yz,\ 2y+xz,\ 2z+xy}$.
+\partq{a} Compute $\curl\vF$.
+\partq{b} Find a potential function $f$.
+\partq{c} Evaluate $\int_C\vF\cdot\dr$, $C$: $\vr(t)=\ip{t,t^2,t^3}$, $0\le t\le1$.
+\partq{d} Evaluate $\oint_C\vF\cdot\dr$ for any closed curve $C$.
+\end{problem}
+
+\begin{problem}[Surface of a plane]\label{pe:6}
+Let $S$ be the part of the plane $2x+2y+z=4$ in the first octant.
+\partq{a} Find the area of $S$.
+\partq{b} Evaluate $\iint_S z\dS$.
+\partq{c} Find the upward flux of $\vF=\ip{x,y,z}$ through $S$.
+\end{problem}
+
+\begin{problem}[Surface of a cylinder]\label{pe:7}
+Let $S$ be the cylinder $x^2+y^2=9$, $0\le z\le4$ (side only).
+\partq{a} Parametrize $S$ and find its area.
+\partq{b} Evaluate $\iint_S z\dS$.
+\partq{c} Find the outward flux of $\vF=\ip{x,\,y,\,0}$ through $S$.
+\end{problem}
+
+\begin{problem}[Stokes' Theorem]\label{pe:8}
+Let $\vF=\ip{-y^3,\,x^3,\,z}$ and let $C$ be the intersection of the plane
+$x+y+z=1$ with the cylinder $x^2+y^2=1$.
+\partq{a} Find $\curl\vF$.
+\partq{b} Use Stokes' Theorem to evaluate $\oint_C\vF\cdot\dr$, $C$ counterclockwise from above.
+\partq{c} What is the answer if $C$ is clockwise from above?
+\partq{d} Verify (b) by computing the line integral directly.
+\end{problem}
+
+\begin{problem}[Stokes' Theorem in reverse]\label{pe:9}
+Let $S$ be the paraboloid $z=4-x^2-y^2$, $z\ge0$, oriented upward, and
+$\vF=\ip{2y,\,3x,\,z^2}$.
+\partq{a} Describe the boundary $C$ of $S$ and its orientation.
+\partq{b} Evaluate $\iint_S\curl\vF\cdot\dvS$ using the line integral around $C$.
+\partq{c} Evaluate it again by replacing $S$ with a flat disk.
+\partq{d} Evaluate it a third time directly on the paraboloid.
+\end{problem}
+
+\begin{problem}[Divergence Theorem with pieces]\label{pe:10}
+Let $E$ be the solid cylinder $x^2+y^2\le4$, $0\le z\le3$, and $\vF=\ip{x^3,\,y^3,\,z}$.
+\partq{a} Find the outward flux of $\vF$ through the whole boundary of $E$.
+\partq{b} Find the flux through the top disk ($z=3$, upward).
+\partq{c} Find the flux through the bottom disk ($z=0$, downward).
+\partq{d} Find the outward flux through the curved side only.
+\end{problem}
+
+\begin{problem}[Divergence Theorem on a sphere]\label{pe:11}
+Let $\vF=\ip{x,y,z}$ and let $S$ be the sphere $x^2+y^2+z^2=4$, outward.
+\partq{a} Use the Divergence Theorem to find $\oiint_S\vF\cdot\dvS$.
+\partq{b} Verify (a) by computing the flux directly.
+\partq{c} Find the outward flux through the upper hemisphere only.
+\partq{d} Check (c) with the Divergence Theorem on the solid upper half-ball.
+\end{problem}
+
+\begin{problem}[Which method? One field, four questions]\label{pe:12}
+Let $\vF=\ip{x,y,z}$ and let $C$ be the helix $\vr(t)=\ip{\cos t,\sin t,t}$, $0\le t\le2\pi$.
+\partq{a} Evaluate $\int_C\vF\cdot\dr$.
+\partq{b} Evaluate $\oint_{C'}\vF\cdot\dr$ for any closed curve $C'$.
+\partq{c} Evaluate $\int_C(x^2+y^2+z^2)\ds$.
+\partq{d} Evaluate $\oiint_S\vF\cdot\dvS$, $S$ the unit sphere, outward.
+\end{problem}
+
+% =====================================================================
+\clearpage
+\subsection{Solutions}
+
+% ---------------------------------------------------------------------
+\subsubsection*{Solution to Problem~\ref{pe:1}}
+\parta{a} $P=y^2$, $Q=2xy$ $\Rightarrow$ $P_y=2y=Q_x$; $P,Q$ continuous partials on
+$\R^2$ (open, simply connected) $\Rightarrow$ conservative.
+$f_x=y^2\Rightarrow f=xy^2+g(y)$; $f_y=2xy+g'(y)=2xy\Rightarrow g'=0$.
+\ $\boxed{f=xy^2}$
+
+\parta{b} FTLI: $\int_C\vF\cdot\dr=f(2,4)-f(0,0)=2\cdot16-0=\boxed{32}$.
+
+\parta{c} Conservative and $C$ closed $\Rightarrow$ start $=$ end
+$\Rightarrow$ $f(\text{end})-f(\text{start})=\boxed{0}$.
+
+\parta{d} Scalar integral. $\vr(t)=(1-t)(0,0)+t(3,4)=\ip{3t,4t}$, $0\le t\le1$
+$\Rightarrow$ $\ds=\sqrt{9+16}\,\dd t=5\,\dd t$; $x+y=7t$.
+\[ \int_C(x+y)\ds=\int_0^1 7t\cdot5\,\dd t=\Bigl[\tfrac{35}{2}t^2\Bigr]_0^1=\boxed{\tfrac{35}{2}}. \]
+\begin{shortcut}
+(b) any path works, so you never parametrize the parabola.
+(d) $\int_C f\ds=(\text{average of }f)\times L$ when $f$ is linear on a segment:
+$\frac{0+7}{2}\cdot5=\frac{35}{2}$.
+\end{shortcut}
+
+% ---------------------------------------------------------------------
+\subsubsection*{Solution to Problem~\ref{pe:2}}
+\parta{a} $\vF\cdot\dr=xy\,\dd x+x^2\,\dd y$. Four sides, CCW:
+\begin{align*}
+  C_1&:\ (0,0)\to(1,0):\ y=0,\ \dd y=0 &&\Rightarrow\ \textstyle\int_0^1 x\cdot0\,\dd x=0\\
+  C_2&:\ (1,0)\to(1,1):\ x=1,\ \dd x=0 &&\Rightarrow\ \textstyle\int_0^1 1\,\dd y=1\\
+  C_3&:\ (1,1)\to(0,1):\ y=1,\ \dd y=0,\ x:1\to0 &&\Rightarrow\ \textstyle\int_1^0 x\,\dd x=-\frac12\\
+  C_4&:\ (0,1)\to(0,0):\ x=0 &&\Rightarrow\ 0
+\end{align*}
+$\oint_C\vF\cdot\dr=0+1-\frac12+0=\boxed{\tfrac12}$.
+
+\parta{b} $P=xy$, $Q=x^2$ $\Rightarrow$ $Q_x-P_y=2x-x=x$. Square, CCW, polynomials
+$\Rightarrow$ Green applies. $D=\{0\le x\le1,\ 0\le y\le1\}$:
+\[ \int_0^1\!\!\int_0^1x\,\dd x\,\dd y=\int_0^1\Bigl[\tfrac{x^2}{2}\Bigr]_0^1\dd y=\int_0^1\tfrac12\,\dd y=\boxed{\tfrac12}. \]
+
+\parta{c} A conservative field gives $0$ around every closed curve; here we got
+$\frac12\ne0$ $\Rightarrow$ $\boxed{\text{not conservative}}$.
+(Also $P_y=x\ne2x=Q_x$.)
+
+% ---------------------------------------------------------------------
+\subsubsection*{Solution to Problem~\ref{pe:3}}
+\parta{a} $a=4$, $b=3$: $x=4\cos t$, $y=3\sin t$, $0\le t\le2\pi$ (CCW)
+$\Rightarrow$ $\dd x=-4\sin t\,\dd t$, $\dd y=3\cos t\,\dd t$.
+\[ A=\tfrac12\oint_C(x\,\dd y-y\,\dd x)=\tfrac12\int_0^{2\pi}\bigl(12\cos^2t+12\sin^2t\bigr)\dd t=\tfrac12\int_0^{2\pi}12\,\dd t=\boxed{12\pi}. \]
+
+\parta{b} $P=x-y$, $Q=x+y$ $\Rightarrow$ $Q_x-P_y=1-(-1)=2$. Ellipse: simple,
+closed, smooth, CCW; polynomials $\Rightarrow$ Green applies.
+\[ \oint_C=\iint_D2\dA=2\cdot A(D)\overset{(a)}{=}2\cdot12\pi=\boxed{24\pi}. \]
+
+\parta{c} Clockwise $\Rightarrow$ $-\iint_D(Q_x-P_y)\dA=\boxed{-24\pi}$.
+\begin{shortcut}
+Ellipse area $=\pi ab=\pi(4)(3)$. Direct check of (b):
+$(x-y)\dd x+(x+y)\dd y=(12-7\sin t\cos t)\,\dd t$ $\Rightarrow$ $\int_0^{2\pi}=24\pi$.
+\end{shortcut}
+
+% ---------------------------------------------------------------------
+\subsubsection*{Solution to Problem~\ref{pe:4}}
+\parta{a} $P=xy$, $Q=yz$, $R=xz$:
+$R_y=0,\ Q_z=y,\ P_z=0,\ R_x=z,\ Q_x=0,\ P_y=x$.
+\[ \curl\vF=\ip{0-y,\ 0-z,\ 0-x}=\boxed{\ip{-y,-z,-x}},\qquad \divg\vF=y+z+x=\boxed{x+y+z}. \]
+
+\parta{b} At $(1,2,3)$: $\boxed{\ip{-2,-3,-1}}$, magnitude $\sqrt{4+9+1}=\boxed{\sqrt{14}}$.
+
+\parta{c} $\curl\vF\ne\vzero$ $\Rightarrow$ $\boxed{\text{not conservative}}$.
+
+\parta{d} $\divg(\curl\vG)=0$ always, but $\divg\vF=x+y+z\ne0$ $\Rightarrow$ $\boxed{\text{no}}$.
+
+% ---------------------------------------------------------------------
+\subsubsection*{Solution to Problem~\ref{pe:5}}
+\parta{a} $P=2x+yz$, $Q=2y+xz$, $R=2z+xy$:
+\[ R_y-Q_z=x-x=0,\quad P_z-R_x=y-y=0,\quad Q_x-P_y=z-z=0\ \Rightarrow\ \boxed{\curl\vF=\vzero}. \]
+Polynomials on $\R^3$ $\Rightarrow$ conservative.
+
+\parta{b} $f_x=2x+yz\Rightarrow f=x^2+xyz+g(y,z)$;
+$f_y=xz+g_y=2y+xz\Rightarrow g=y^2+h(z)$;
+$f_z=xy+h'(z)=2z+xy\Rightarrow h=z^2$.
+\ $\boxed{f=x^2+y^2+z^2+xyz}$
+
+\parta{c} $\vr(0)=(0,0,0)$, $\vr(1)=(1,1,1)$ $\Rightarrow$
+$f(1,1,1)-f(0,0,0)=(1+1+1+1)-0=\boxed{4}$.
+
+\parta{d} Conservative, closed $\Rightarrow$ $\boxed{0}$.
+
+% ---------------------------------------------------------------------
+\subsubsection*{Solution to Problem~\ref{pe:6}}
+$z=4-2x-2y$ $\Rightarrow$ $z_x=-2$, $z_y=-2$ $\Rightarrow$ $\dS=\sqrt{1+4+4}\dA=3\dA$.
+
+First octant: $z\ge0$ $\Rightarrow$ $x+y\le2$ $\Rightarrow$
+$D=\{(x,y):0\le x\le2,\ 0\le y\le2-x\}$.
+
+\parta{a} $A(S)=\int_0^2\!\int_0^{2-x}3\,\dd y\,\dd x=\int_0^2(6-3x)\,\dd x=\bigl[6x-\tfrac32x^2\bigr]_0^2=12-6=\boxed{6}$.
+
+\parta{b} $\iint_S z\dS=3\int_0^2\!\int_0^{2-x}(4-2x-2y)\,\dd y\,\dd x$. Inner:
+$\bigl[(4-2x)y-y^2\bigr]_0^{2-x}=2(2-x)^2-(2-x)^2=(2-x)^2$.
+\[ 3\int_0^2(2-x)^2\,\dd x=3\Bigl[-\tfrac{(2-x)^3}{3}\Bigr]_0^2=3\cdot\tfrac83=\boxed{8}. \]
+
+\parta{c} $\vr(x,y)=\ip{x,y,4-2x-2y}$ $\Rightarrow$ $\vr_x\times\vr_y=\ip{-z_x,-z_y,1}=\ip{2,2,1}$ (up \checkmark).
+$\vF\cdot\ip{2,2,1}=2x+2y+z=2x+2y+(4-2x-2y)=4$.
+\[ \int_0^2\!\!\int_0^{2-x}4\,\dd y\,\dd x=\int_0^2(8-4x)\,\dd x=\bigl[8x-2x^2\bigr]_0^2=\boxed{8}. \]
+\begin{shortcut}
+$A(D)=\frac12(2)(2)=2$. (a) $3\cdot2=6$. (c) constant $4$ $\Rightarrow$ $4\cdot2=8$.
+\end{shortcut}
+
+% ---------------------------------------------------------------------
+\subsubsection*{Solution to Problem~\ref{pe:7}}
+\parta{a} $\vr(u,v)=\ip{3\cos u,3\sin u,v}$, $D=\{0\le u\le2\pi,\ 0\le v\le4\}$.
+$\vr_u=\ip{-3\sin u,3\cos u,0}$, $\vr_v=\ip{0,0,1}$ $\Rightarrow$
+$\vr_u\times\vr_v=\ip{3\cos u,3\sin u,0}$ $\Rightarrow$ $\norm{\vr_u\times\vr_v}=3$.
+\[ A(S)=\int_0^4\!\!\int_0^{2\pi}3\,\dd u\,\dd v=\int_0^4 6\pi\,\dd v=\boxed{24\pi}. \]
+
+\parta{b} $z=v$: $\int_0^{2\pi}\!\int_0^4 3v\,\dd v\,\dd u=\int_0^{2\pi}\bigl[\tfrac32v^2\bigr]_0^4\dd u=\int_0^{2\pi}24\,\dd u=\boxed{48\pi}$.
+
+\parta{c} $\vr_u\times\vr_v=\ip{3\cos u,3\sin u,0}$ points away from the $z$-axis $\Rightarrow$ outward \checkmark.
+$\vF(\vr)=\ip{3\cos u,3\sin u,0}$ $\Rightarrow$ $\vF\cdot(\vr_u\times\vr_v)=9\cos^2u+9\sin^2u=9$.
+\[ \int_0^{2\pi}\!\!\int_0^4 9\,\dd v\,\dd u=\boxed{72\pi}. \]
+\begin{shortcut}
+(a) $2\pi Rh=2\pi(3)(4)$. (c) On the side $\vF\cdot\vn=\frac{x^2+y^2}{3}=3$ $\Rightarrow$ $3\cdot A(S)=3\cdot24\pi$.
+\end{shortcut}
+
+% ---------------------------------------------------------------------
+\subsubsection*{Solution to Problem~\ref{pe:8}}
+\parta{a} $P=-y^3$, $Q=x^3$, $R=z$:
+$\curl\vF=\ip{0-0,\ 0-0,\ 3x^2-(-3y^2)}=\boxed{\ip{0,0,3x^2+3y^2}}$.
+
+\parta{b} $S$: $z=1-x-y$ inside the cylinder; CCW $\Rightarrow$ upward:
+$\vr_x\times\vr_y=\ip{1,1,1}$. $D$: $x^2+y^2\le1$.
+$\curl\vF\cdot\ip{1,1,1}=3x^2+3y^2=3r^2$.
+\[ \oint_C\vF\cdot\dr=\int_0^{2\pi}\!\!\int_0^1 3r^2\cdot r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[\tfrac34r^4\Bigr]_0^1\dd\theta=\tfrac34\cdot2\pi=\boxed{\tfrac{3\pi}{2}}. \]
+
+\parta{c} Reversing $C$ flips the sign $\Rightarrow$ $\boxed{-\tfrac{3\pi}{2}}$.
+
+\parta{d} $\vr(t)=\ip{\cos t,\sin t,1-\cos t-\sin t}$ $\Rightarrow$
+$\vr'=\ip{-\sin t,\cos t,\sin t-\cos t}$.
+\[ \vF\cdot\vr'=(-\sin^3t)(-\sin t)+(\cos^3t)(\cos t)+z\,z'=\sin^4t+\cos^4t+z\,z' . \]
+$\int_0^{2\pi}z\,z'\,\dd t=\bigl[\frac{z^2}{2}\bigr]_0^{2\pi}=0$ (closed curve). Power reduction:
+$\sin^4t=\frac38-\frac12\cos2t+\frac18\cos4t$ $\Rightarrow$ $\int_0^{2\pi}\sin^4t\,\dd t=\frac{3\pi}{4}$; same for $\cos^4$.
+\[ \oint_C\vF\cdot\dr=\tfrac{3\pi}{4}+\tfrac{3\pi}{4}+0=\boxed{\tfrac{3\pi}{2}}\ \checkmark \]
+
+% ---------------------------------------------------------------------
+\subsubsection*{Solution to Problem~\ref{pe:9}}
+\parta{a} Edge at $z=0$: $4-x^2-y^2=0$ $\Rightarrow$ $\boxed{x^2+y^2=4,\ z=0}$;
+upward normal $\Rightarrow$ $\boxed{\text{CCW from above}}$.
+
+\parta{b} $\vr(t)=\ip{2\cos t,2\sin t,0}$ $\Rightarrow$ $\vr'=\ip{-2\sin t,2\cos t,0}$,
+$\vF(\vr)=\ip{4\sin t,6\cos t,0}$.
+\[ \vF\cdot\vr'=-8\sin^2t+12\cos^2t\ \Rightarrow\ \int_0^{2\pi}=-8\pi+12\pi=\boxed{4\pi}. \]
+
+\parta{c} $\curl\vF=\ip{0-0,\ 0-0,\ 3-2}=\ip{0,0,1}$. Disk $x^2+y^2\le4$, $z=0$, $\vn=\vk$:
+\[ \iint_D1\dA=\int_0^{2\pi}\!\!\int_0^2r\,\dd r\,\dd\theta=\int_0^{2\pi}2\,\dd\theta=\boxed{4\pi}. \]
+
+\parta{d} On $z=4-x^2-y^2$: $\dvS=\ip{2x,2y,1}\dA$ $\Rightarrow$ $\ip{0,0,1}\cdot\ip{2x,2y,1}=1$
+$\Rightarrow$ same integral over $D$ $=\boxed{4\pi}$.
+\begin{shortcut}
+$\curl\vF\cdot\vk=1$ $\Rightarrow$ answer $=$ area of the disk $=\pi(2)^2$.
+\end{shortcut}
+
+% ---------------------------------------------------------------------
+\subsubsection*{Solution to Problem~\ref{pe:10}}
+\parta{a} Closed, outward, smooth $\Rightarrow$ Divergence Theorem.
+$\divg\vF=3x^2+3y^2+1=3r^2+1$. $E=\{0\le r\le2,\ 0\le\theta\le2\pi,\ 0\le z\le3\}$:
+\[ \int_0^3\!\!\int_0^{2\pi}\!\!\int_0^2(3r^2+1)\,r\,\dd r\,\dd\theta\,\dd z
+   =\int_0^3\!\!\int_0^{2\pi}\Bigl[\tfrac34r^4+\tfrac12r^2\Bigr]_0^2\dd\theta\,\dd z
+   =\int_0^3\!\!\int_0^{2\pi}14\,\dd\theta\,\dd z=\boxed{84\pi}. \]
+
+\parta{b} Top: $z=3$, $\vn=\vk$ $\Rightarrow$ $\vF\cdot\vn=z=3$:
+$\int_0^{2\pi}\!\int_0^2 3r\,\dd r\,\dd\theta=\int_0^{2\pi}6\,\dd\theta=\boxed{12\pi}$.
+
+\parta{c} Bottom: $z=0$, $\vn=-\vk$ $\Rightarrow$ $\vF\cdot\vn=-z=0$ $\Rightarrow$ $\boxed{0}$.
+
+\parta{d} Side $=$ total $-$ top $-$ bottom $=84\pi-12\pi-0=\boxed{72\pi}$.
+\begin{shortcut}
+Direct check of (d): $\vr=\ip{2\cos u,2\sin u,v}$, $\vr_u\times\vr_v=\ip{2\cos u,2\sin u,0}$,
+$\vF\cdot\vn=16(\cos^4u+\sin^4u)$ $\Rightarrow$ $16\cdot\frac{3\pi}{2}\cdot3=72\pi$.
+\end{shortcut}
+
+% ---------------------------------------------------------------------
+\subsubsection*{Solution to Problem~\ref{pe:11}}
+\parta{a} $\divg\vF=1+1+1=3$. Ball radius $2$:
+\[ \int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^2 3\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta
+   =\int_0^{2\pi}\!\!\int_0^{\pi}8\sin\phi\,\dd\phi\,\dd\theta=\int_0^{2\pi}16\,\dd\theta=\boxed{32\pi}. \]
+
+\parta{b} $\vr(\phi,\theta)=\ip{2\sin\phi\cos\theta,2\sin\phi\sin\theta,2\cos\phi}$,
+$\vr_\phi\times\vr_\theta=2\sin\phi\,\vr$ (outward \checkmark).
+$\vF\cdot(\vr_\phi\times\vr_\theta)=2\sin\phi\,(\vr\cdot\vr)=2\sin\phi\cdot4=8\sin\phi$.
+\[ \int_0^{2\pi}\!\!\int_0^{\pi}8\sin\phi\,\dd\phi\,\dd\theta=8\cdot2\cdot2\pi=\boxed{32\pi}\ \checkmark \]
+
+\parta{c} Same integrand, $0\le\phi\le\frac{\pi}{2}$:
+$\int_0^{2\pi}\!\int_0^{\pi/2}8\sin\phi\,\dd\phi\,\dd\theta=8\cdot1\cdot2\pi=\boxed{16\pi}$.
+
+\parta{d} Half-ball: $\iiint3\dV$ with $0\le\phi\le\frac{\pi}{2}$:
+$\int_0^{2\pi}\!\int_0^{\pi/2}\!\int_0^2 3\rho^2\sin\phi=8\cdot1\cdot2\pi=16\pi$.
+Bottom disk ($z=0$, $\vn=-\vk$): $\vF\cdot\vn=-z=0$. So hemisphere $=16\pi-0=\boxed{16\pi}$ \checkmark.
+\begin{shortcut}
+$\divg\vF=3$ $\Rightarrow$ flux $=3\cdot\text{Vol}=3\cdot\frac43\pi(2)^3=32\pi$.
+On a sphere of radius $a$, $\vF\cdot\vn=a$ for $\vF=\ip{x,y,z}$ $\Rightarrow$ flux $=a\cdot4\pi a^2$.
+\end{shortcut}
+
+% ---------------------------------------------------------------------
+\subsubsection*{Solution to Problem~\ref{pe:12}}
+\parta{a} \textit{Method: FTLI.} $\curl\vF=\vzero$; $f=\frac12(x^2+y^2+z^2)$.
+$\vr(0)=(1,0,0)$, $\vr(2\pi)=(1,0,2\pi)$:
+\[ f(1,0,2\pi)-f(1,0,0)=\tfrac12(1+4\pi^2)-\tfrac12=\boxed{2\pi^2}. \]
+
+\parta{b} \textit{Method: conservative field on a closed curve.} $\boxed{0}$.
+
+\parta{c} \textit{Method: scalar line integral.} $\vr'=\ip{-\sin t,\cos t,1}$ $\Rightarrow$
+$\ds=\sqrt2\,\dd t$; $x^2+y^2+z^2=1+t^2$.
+\[ \int_0^{2\pi}(1+t^2)\sqrt2\,\dd t=\sqrt2\Bigl[t+\tfrac{t^3}{3}\Bigr]_0^{2\pi}=\boxed{\sqrt2\Bigl(2\pi+\tfrac{8\pi^3}{3}\Bigr)}. \]
+
+\parta{d} \textit{Method: Divergence Theorem.} $\divg\vF=3$:
+$3\cdot\text{Vol}=3\cdot\frac43\pi(1)^3=\boxed{4\pi}$
+(or $\int_0^{2\pi}\!\int_0^\pi\!\int_0^1 3\rho^2\sin\phi=1\cdot2\cdot2\pi$).

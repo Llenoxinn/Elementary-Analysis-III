@@ -85,6 +85,10 @@ Outer integral (in $y$), with the minus sign:
 \]
 \finalans{$-2$, the same as Example~\ref{ex:1-2} (three parametrizations) with one double integral.}
 \end{solution}
+\begin{shortcut}
+$A(D)=\frac12(3)(1)=\frac32$ and the centre of the triangle has
+$\bar x=\frac{0+2+3}{3}=\frac53$, so $\iint_D(2x-2)\dA=\bigl(2\cdot\frac53-2\bigr)\cdot\frac32=2$; clockwise $\Rightarrow-2$.
+\end{shortcut}
 
 \subsection{Green's Theorem in reverse, and area}
 
@@ -229,6 +233,9 @@ $0\le r\le3$, $0\le\theta\le2\pi$, $\dA=r\,\dd r\,\dd\theta$.
 \]
 \finalans{$36\pi$.}
 \end{solution}
+\begin{shortcut}
+Spin $=4$ constant $\Rightarrow$ $4\cdot A(D)=4\cdot\pi(3)^2=36\pi$.
+\end{shortcut}
 
 \begin{example}[Group slides: clockwise rectangle 1]\label{ex:greens-cw1}
 A runner goes \emph{clockwise} around the rectangle $0\le x\le4$, $0\le y\le3$:
@@ -251,6 +258,9 @@ the left side first, the rectangle is on the right: \textbf{clockwise}, sign $-$
 \end{align*}
 \finalans{$-12$.}
 \end{solution}
+\begin{shortcut}
+$\iint_D x\dA=\bar x\cdot A(D)=2\cdot12=24$, so $\iint_D(2x-3)\dA=48-36=12$; clockwise $\Rightarrow-12$.
+\end{shortcut}
 
 \begin{example}[Group slides: clockwise rectangle 2]\label{ex:greens-cw2}
 Same clockwise rectangle with $\vF=\ip{5y,\,x^2}$.

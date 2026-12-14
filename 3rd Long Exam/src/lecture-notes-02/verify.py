@@ -312,4 +312,63 @@ check("WM8 faces", 1*2*3 + 4*1*3 + 9*1*2, 36)
 check("WM8 flux", sum(integrate(integrate(c, a), b) for c, a, b in
       [(1, (y, 0, 2), (z, 0, 3)), (4, (x, 0, 1), (z, 0, 3)), (9, (x, 0, 1), (y, 0, 2))]), 36)
 
+
+# =====================================================================
+#  CHAPTER 9: PREDICTED MULTI-PART PROBLEMS
+# =====================================================================
+fp1 = x*y**2
+check("PE1a grad", grad(fp1) - Matrix([y**2, 2*x*y, 0]), Matrix([0, 0, 0]))
+check("PE1b", line([y**2, 2*x*y, 0], [t, t**2, 0], 0, 2), 32)
+check("PE1c", line([y**2, 2*x*y, 0], [cos(t), sin(t), 0], 0, 2*pi), 0)
+check("PE1d", sline(x + y, [3*t, 4*t, 0], 0, 1), Rational(35, 2))
+FP2 = [x*y, x**2, 0]
+check("PE2a", sum(line(FP2, s_, 0, 1) for s_ in ([t, 0, 0], [1, t, 0], [1 - t, 1, 0], [0, 1 - t, 0])), Rational(1, 2))
+check("PE2b", integrate(x, (x, 0, 1), (y, 0, 1)), Rational(1, 2))
+check("PE3a", Rational(1, 2)*line([-y, x, 0], [4*cos(t), 3*sin(t), 0], 0, 2*pi), 12*pi)
+check("PE3b", line([x - y, x + y, 0], [4*cos(t), 3*sin(t), 0], 0, 2*pi), 24*pi)
+check("PE3c", line([x - y, x + y, 0], [4*cos(t), -3*sin(t), 0], 0, 2*pi), -24*pi)
+FP4 = [x*y, y*z, x*z]
+check("PE4a curl", curl(FP4), Matrix([-y, -z, -x]))
+check("PE4a div", div(FP4), x + y + z)
+check("PE4b", curl(FP4).subs({x: 1, y: 2, z: 3}), Matrix([-2, -3, -1]))
+check("PE4b norm", curl(FP4).subs({x: 1, y: 2, z: 3}).norm(), sqrt(14))
+FP5 = [2*x + y*z, 2*y + x*z, 2*z + x*y]
+fp5 = x**2 + y**2 + z**2 + x*y*z
+check("PE5a", curl(FP5), Matrix([0, 0, 0]))
+check("PE5b", grad(fp5) - Matrix(FP5), Matrix([0, 0, 0]))
+check("PE5c", line(FP5, [t, t**2, t**3], 0, 1), 4)
+gp6 = 4 - 2*x - 2*y
+check("PE6a", integrate(3, (y, 0, 2 - x), (x, 0, 2)), 6)
+check("PE6b", integrate(3*gp6, (y, 0, 2 - x), (x, 0, 2)), 8)
+check("PE6c", -flux([x, y, z], [x, y, gp6], (y, 0, 2 - x), (x, 0, 2)), 8)  # (y,x) order gives r_y x r_x; negate for upward
+cylP = [3*cos(u), 3*sin(u), v]
+nP = Matrix(cylP).diff(u).cross(Matrix(cylP).diff(v))
+check("PE7a", integrate(sqrt(simplify(nP.dot(nP))), (u, 0, 2*pi), (v, 0, 4)), 24*pi)
+check("PE7b", integrate(v*3, (v, 0, 4), (u, 0, 2*pi)), 48*pi)
+check("PE7c", flux([x, y, 0], cylP, (u, 0, 2*pi), (v, 0, 4)), 72*pi)
+FP8 = [-y**3, x**3, z]
+check("PE8a", curl(FP8), Matrix([0, 0, 3*x**2 + 3*y**2]))
+check("PE8b", integrate(3*r**3, (r, 0, 1), (th, 0, 2*pi)), Rational(3, 2)*pi)
+check("PE8d", line(FP8, [cos(t), sin(t), 1 - cos(t) - sin(t)], 0, 2*pi), Rational(3, 2)*pi)
+check("PE8 sin4", integrate(sin(t)**4, (t, 0, 2*pi)), Rational(3, 4)*pi)
+FP9 = [2*y, 3*x, z**2]
+check("PE9b", line(FP9, [2*cos(t), 2*sin(t), 0], 0, 2*pi), 4*pi)
+check("PE9c curl", curl(FP9), Matrix([0, 0, 1]))
+check("PE9d", flux(curl(FP9), [r*cos(th), r*sin(th), 4 - r**2], (r, 0, 2), (th, 0, 2*pi)), 4*pi)
+FP10 = [x**3, y**3, z]
+check("PE10a", integrate((3*r**2 + 1)*r, (r, 0, 2), (th, 0, 2*pi), (z, 0, 3)), 84*pi)
+check("PE10b", integrate(3*r, (r, 0, 2), (th, 0, 2*pi)), 12*pi)
+check("PE10d", flux(FP10, [2*cos(u), 2*sin(u), v], (u, 0, 2*pi), (v, 0, 3)), 72*pi)
+sph2P = [2*sin(ph)*cos(th), 2*sin(ph)*sin(th), 2*cos(ph)]
+check("PE11a", integrate(3*rho**2*sin(ph), (rho, 0, 2), (ph, 0, pi), (th, 0, 2*pi)), 32*pi)
+check("PE11b", flux([x, y, z], sph2P, (ph, 0, pi), (th, 0, 2*pi)), 32*pi)
+check("PE11c", flux([x, y, z], sph2P, (ph, 0, pi/2), (th, 0, 2*pi)), 16*pi)
+check("PE11d", integrate(3*rho**2*sin(ph), (rho, 0, 2), (ph, 0, pi/2), (th, 0, 2*pi)), 16*pi)
+check("PE12a", line([x, y, z], [cos(t), sin(t), t], 0, 2*pi), 2*pi**2)
+check("PE12c", sline(x**2 + y**2 + z**2, [cos(t), sin(t), t], 0, 2*pi), sqrt(2)*(2*pi + 8*pi**3/3))
+check("PE12d", integrate(3*rho**2*sin(ph), (rho, 0, 1), (ph, 0, pi), (th, 0, 2*pi)), 4*pi)
+# Chapter 8 shortcut formulas
+check("WM6 dirichlet", integrate(x*y*(4 - x - y), (y, 0, 4 - x), (x, 0, 4)), Rational(4**5, 120))
+check("Ex2.1 centroid", (2*Rational(5, 3) - 2)*Rational(3, 2), 2)
+
 print(f"\n{sum(results)}/{len(results)} checks passed")
