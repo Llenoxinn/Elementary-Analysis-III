@@ -1,138 +1,94 @@
 % ---------------------------------------------------------------------
 \subsection{Practice problems: line integrals}\label{pr:line}
 % ---------------------------------------------------------------------
-Solve these on paper first. The tag in brackets names the official example
-each problem copies. Answers are at the end of the list; full solutions follow.
 
-\practice{1.1}{like Ex.~1.1} Evaluate $\displaystyle\int_C x\ds$, where $C$ is
-the arc of the parabola $y=x^2$ from $(0,0)$ to $(1,1)$.
+\practice{1.1}{like Ex.~1.1} $\displaystyle\int_C x\ds$, $C$: $y=x^2$ from $(0,0)$ to $(1,1)$.
 
-\practice{1.2}{like Ex.~1.1} Evaluate $\displaystyle\int_C(2+x^2y)\ds$, where
-$C$ is the upper half of the unit circle $x^2+y^2=1$.
+\soln{1.1}{scalar line integral}
+\step{1}{Parametrize.} $x=t$, $y=t^2$, $0\le t\le1$ ($t=0\to(0,0)$, $t=1\to(1,1)$).
 
-\practice{1.3}{like Ex.~1.1, space curve} Evaluate
-$\displaystyle\int_C xe^{yz}\ds$, where $C$ is the line segment from $(0,0,0)$
-to $(1,2,3)$.
+\step{2}{Speed.} $x'=1$, $y'=2t$ $\Rightarrow$ $\ds=\sqrt{1+4t^2}\,\dd t$.
 
-\practice{1.4}{like Ex.~1.2} Evaluate $\displaystyle\int_C y^2\,\dd x+x\,\dd y$,
-where $C$ is the arc of the parabola $x=4-y^2$ from $(-5,-3)$ to $(0,2)$.
-
-\practice{1.5}{like Ex.~1.2, pieces} Evaluate
-$\displaystyle\int_C y\,\dd x+z\,\dd y+x\,\dd z$, where $C$ consists of the
-line segments from $(0,0,0)$ to $(1,1,0)$ and from $(1,1,0)$ to $(1,1,1)$.
-
-\practice{1.6}{like Ex.~1.2, given $\vr(t)$} Evaluate
-$\displaystyle\int_C\vF\cdot\dr$, where $\vF(x,y,z)=\ip{xy,\,yz,\,zx}$ and $C$ is
-$\vr(t)=\ip{t,\,t^2,\,t^3}$, $0\le t\le1$.
-
-\practice{1.7}{like Ex.~1.3 and~1.4} Let $\vF(x,y)=\ip{3+2xy,\,x^2-3y^2}$.
-(a)~Show that $\vF$ is conservative. (b)~Find a potential function $f$.
-(c)~Evaluate $\int_C\vF\cdot\dr$, where $C$ is
-$\vr(t)=\ip{e^t\sin t,\,e^t\cos t}$, $0\le t\le\pi$.
-
-\practice{1.8}{like Ex.~1.3} Evaluate $\displaystyle\int_C\vF\cdot\dr$, where
-$\vF(x,y,z)=\ip{2xz+y^2,\,2xy,\,x^2+3z^2}$ and $C$ is any smooth curve from
-$(0,1,2)$ to $(2,1,-1)$.
-
-\begin{keybox}{Answers}
-1.1~$\frac{5\sqrt5-1}{12}$ \quad 1.2~$2\pi+\frac23$ \quad
-1.3~$\frac{\sqrt{14}}{12}(e^6-1)$ \quad 1.4~$\frac{245}{6}$ \quad
-1.5~$\frac32$ \quad 1.6~$\frac{27}{28}$ \quad
-1.7~$f=3x+x^2y-y^3$;\ $e^{3\pi}+1$ \quad 1.8~$-11$
-\end{keybox}
-
-\clearpage
-\subsection{Solutions: line integrals}
-
-\soln{1.1}{scalar line integral, plane curve}
-Parametrizing $C$ with $x$ as the parameter, we have
-\[ x=t,\qquad y=t^2,\qquad 0\le t\le1. \]
-Thus $x'(t)=1$ and $y'(t)=2t$, so
-$\ds=\sqrt{[x'(t)]^2+[y'(t)]^2}\,\dd t=\sqrt{1+4t^2}\,\dd t$.
-Substituting into the formula,
-\[ \int_C x\ds=\int_0^1 t\sqrt{1+4t^2}\,\dd t . \]
-Let $w=1+4t^2$, $\dd w=8t\,\dd t$; when $t=0$, $w=1$ and when $t=1$, $w=5$:
-\[ \frac18\int_1^5 w^{1/2}\,\dd w=\frac18\cdot\frac23\Bigl[w^{3/2}\Bigr]_1^5=\frac{1}{12}\bigl(5\sqrt5-1\bigr). \]
+\step{3}{Integrate} ($w=1+4t^2$, $\dd w=8t\,\dd t$; $t=0\Rightarrow w=1$, $t=1\Rightarrow w=5$):
+\[ \int_0^1t\sqrt{1+4t^2}\,\dd t=\frac18\int_1^5w^{1/2}\,\dd w=\frac18\cdot\frac23\Bigl[w^{3/2}\Bigr]_1^5=\frac1{12}\bigl(5^{3/2}-1\bigr)=\frac{5\sqrt5-1}{12}. \]
 \finalans{$\dfrac{5\sqrt5-1}{12}$.}
 
-\soln{1.2}{scalar line integral, plane curve}
-The upper half of the unit circle is
-\[ x=\cos t,\qquad y=\sin t,\qquad 0\le t\le\pi \]
-(on this interval $\sin t\ge0$, so $y\ge0$). Then $x'=-\sin t$, $y'=\cos t$ and
-$\ds=\sqrt{\sin^2t+\cos^2t}\,\dd t=\dd t$. Hence
-\[ \int_C(2+x^2y)\ds=\int_0^\pi\bigl(2+\cos^2t\sin t\bigr)\dd t
-   =\Bigl[2t-\frac{\cos^3t}{3}\Bigr]_0^\pi=2\pi+\frac13+\frac13 . \]
+\practice{1.2}{like Ex.~1.1} $\displaystyle\int_C(2+x^2y)\ds$, $C$: upper half of $x^2+y^2=1$.
+
+\soln{1.2}{scalar line integral}
+\step{1}{Parametrize.} $x=\cos t$, $y=\sin t$, $0\le t\le\pi$ (upper half: $y\ge0$).
+
+\step{2}{Speed.} $x'=-\sin t$, $y'=\cos t$ $\Rightarrow$ $\ds=\sqrt{\sin^2t+\cos^2t}\,\dd t=\dd t$.
+
+\step{3}{Integrate} ($\int\cos^2t\sin t\,\dd t=-\frac13\cos^3t$):
+\[ \int_0^\pi(2+\cos^2t\sin t)\,\dd t=\Bigl[2t-\frac13\cos^3t\Bigr]_0^\pi=\Bigl(2\pi+\frac13\Bigr)-\Bigl(0-\frac13\Bigr)=2\pi+\frac23 . \]
 \finalans{$2\pi+\dfrac23$.}
 
-\soln{1.3}{scalar line integral, space curve}
-The segment from $P_0=(0,0,0)$ to $P_1=(1,2,3)$ is
-$\vr(t)=(1-t)P_0+tP_1=\ip{t,\,2t,\,3t}$, $0\le t\le1$. Then
-\[ \ds=\sqrt{[x']^2+[y']^2+[z']^2}\,\dd t=\sqrt{1+4+9}\,\dd t=\sqrt{14}\,\dd t,
-   \qquad yz=(2t)(3t)=6t^2 . \]
-Substituting,
-\[ \int_C xe^{yz}\ds=\sqrt{14}\int_0^1 t\,e^{6t^2}\,\dd t . \]
-Let $w=6t^2$, $\dd w=12t\,\dd t$ (limits $0$ to $6$):
-$\displaystyle\frac{\sqrt{14}}{12}\int_0^6e^w\,\dd w=\frac{\sqrt{14}}{12}\bigl(e^6-1\bigr)$.
-\finalans{$\dfrac{\sqrt{14}}{12}\,(e^6-1)$.}
+\practice{1.3}{like Ex.~1.1, space curve} $\displaystyle\int_C xe^{yz}\ds$, $C$: segment $(0,0,0)\to(1,2,3)$.
 
-\soln{1.4}{vector line integral by parametrization}
-Use $y$ as the parameter:
-\[ x=4-t^2,\qquad y=t,\qquad -3\le t\le2 . \]
-Check the endpoints: $t=-3$ gives $(4-9,-3)=(-5,-3)$ and $t=2$ gives
-$(0,2)$. Thus $\dd x=-2t\,\dd t$ and $\dd y=\dd t$. Substituting,
-\begin{align*}
-  \int_C y^2\,\dd x+x\,\dd y&=\int_{-3}^{2}\Bigl[t^2(-2t)+(4-t^2)\Bigr]\dd t
-  =\int_{-3}^{2}\bigl(-2t^3-t^2+4\bigr)\dd t\\
-  &=\Bigl[-\frac{t^4}{2}-\frac{t^3}{3}+4t\Bigr]_{-3}^{2}
-  =\Bigl(-\frac83\Bigr)-\Bigl(-\frac{87}{2}\Bigr)=\frac{-16+261}{6}.
-\end{align*}
+\soln{1.3}{scalar line integral, space}
+\step{1}{Parametrize.} $\vr(t)=(1-t)\ip{0,0,0}+t\ip{1,2,3}=\ip{t,2t,3t}$, $0\le t\le1$.
+
+\step{2}{Speed.} $\vr'=\ip{1,2,3}$ $\Rightarrow$ $\ds=\sqrt{1+4+9}\,\dd t=\sqrt{14}\,\dd t$. \quad $yz=(2t)(3t)=6t^2$.
+
+\step{3}{Integrate} ($w=6t^2$, $\dd w=12t\,\dd t$; $w:0\to6$):
+\[ \sqrt{14}\int_0^1te^{6t^2}\,\dd t=\frac{\sqrt{14}}{12}\int_0^6e^w\,\dd w=\frac{\sqrt{14}}{12}\Bigl[e^w\Bigr]_0^6=\frac{\sqrt{14}}{12}(e^6-1). \]
+\finalans{$\dfrac{\sqrt{14}}{12}(e^6-1)$.}
+
+\practice{1.4}{like Ex.~1.2} $\displaystyle\int_C y^2\,\dd x+x\,\dd y$, $C$: $x=4-y^2$ from $(-5,-3)$ to $(0,2)$.
+
+\soln{1.4}{vector line integral}
+\step{1}{Parametrize.} $y=t$, $x=4-t^2$; start $y=-3$, end $y=2$ $\Rightarrow$ $-3\le t\le2$.
+
+\step{2}{Differentials.} $\dd x=-2t\,\dd t$, $\dd y=\dd t$.
+
+\step{3}{Substitute.} $y^2\,\dd x+x\,\dd y=t^2(-2t)\,\dd t+(4-t^2)\,\dd t=(-2t^3-t^2+4)\,\dd t$.
+
+\step{4}{Integrate.}
+\[ \Bigl[-\frac{t^4}{2}-\frac{t^3}{3}+4t\Bigr]_{-3}^{2}=\Bigl(-8-\frac83+8\Bigr)-\Bigl(-\frac{81}{2}+9-12\Bigr)=-\frac83+\frac{87}{2}=\frac{-16+261}{6}=\frac{245}{6}. \]
 \finalans{$\dfrac{245}{6}$.}
 
-\soln{1.5}{vector line integral over pieces}
-Let $C=C_1\cup C_2$.
+\practice{1.5}{like Ex.~1.2, pieces} $\displaystyle\int_C y\,\dd x+z\,\dd y+x\,\dd z$,
+$C$: $(0,0,0)\to(1,1,0)\to(1,1,1)$.
 
-\textbf{$C_1$:} $(0,0,0)\to(1,1,0)$: $x=t$, $y=t$, $z=0$, $0\le t\le1$. Thus
-$\dd x=\dd t$, $\dd y=\dd t$, $\dd z=0$, and
-\[ \int_{C_1}y\,\dd x+z\,\dd y+x\,\dd z=\int_0^1\bigl(t+0+0\bigr)\dd t=\frac12 . \]
-\textbf{$C_2$:} $(1,1,0)\to(1,1,1)$: $x=1$, $y=1$, $z=t$, $0\le t\le1$. Thus
-$\dd x=\dd y=0$, $\dd z=\dd t$, and
-\[ \int_{C_2}y\,\dd x+z\,\dd y+x\,\dd z=\int_0^1 1\,\dd t=1 . \]
-Therefore $\int_C=\frac12+1$.
+\soln{1.5}{vector line integral, pieces}
+\step{$C_1$}{} $x=t$, $y=t$, $z=0$, $0\le t\le1$ $\Rightarrow$ $\dd x=\dd t$, $\dd y=\dd t$, $\dd z=0$:
+\[ \int_0^1(t+0+0)\,\dd t=\Bigl[\frac{t^2}{2}\Bigr]_0^1=\frac12 . \]
+\step{$C_2$}{} $x=1$, $y=1$, $z=t$ $\Rightarrow$ $\dd x=\dd y=0$, $\dd z=\dd t$:
+\[ \int_0^1(0+0+1)\,\dd t=\bigl[t\bigr]_0^1=1 . \]
+\step{Add}{} $\frac12+1=\frac32$.
 \finalans{$\dfrac32$.}
 
-\soln{1.6}{vector line integral, $\int_a^b\vF(\vr(t))\cdot\vr'(t)\,\dd t$}
-$\vr'(t)=\ip{1,\,2t,\,3t^2}$ and, with $x=t$, $y=t^2$, $z=t^3$,
-\[ \vF(\vr(t))=\ip{t\cdot t^2,\ t^2\cdot t^3,\ t^3\cdot t}=\ip{t^3,\,t^5,\,t^4}. \]
-So $\vF(\vr(t))\cdot\vr'(t)=t^3+2t^6+3t^6=t^3+5t^6$ and
-\[ \int_C\vF\cdot\dr=\int_0^1\bigl(t^3+5t^6\bigr)\dd t=\frac14+\frac57 . \]
+\practice{1.6}{like Ex.~1.2} $\displaystyle\int_C\vF\cdot\dr$, $\vF=\ip{xy,yz,zx}$, $\vr(t)=\ip{t,t^2,t^3}$, $0\le t\le1$.
+
+\soln{1.6}{vector line integral}
+$\vr'(t)=\ip{1,2t,3t^2}$; \ $\vF(\vr(t))=\ip{t\cdot t^2,\ t^2\cdot t^3,\ t^3\cdot t}=\ip{t^3,t^5,t^4}$.
+\[ \vF\cdot\vr'=t^3+2t^6+3t^6=t^3+5t^6 \ \Rightarrow\ \int_0^1(t^3+5t^6)\,\dd t=\Bigl[\frac{t^4}{4}+\frac{5t^7}{7}\Bigr]_0^1=\frac14+\frac57=\frac{27}{28}. \]
 \finalans{$\dfrac{27}{28}$.}
 
-\soln{1.7}{FTLI}
-(a) $P=3+2xy$, $Q=x^2-3y^2$, so $P_y=2x=Q_x$. $P$ and $Q$ have continuous
-first-order partial derivatives on the open, simply connected domain $\R^2$,
-so $\vF$ is conservative.
+\practice{1.7}{like Ex.~1.3--1.4} $\vF=\ip{3+2xy,\,x^2-3y^2}$: (a)~conservative? (b)~$f$?
+(c)~$\int_C\vF\cdot\dr$, $\vr(t)=\ip{e^t\sin t,e^t\cos t}$, $0\le t\le\pi$.
 
-(b) $f_x=3+2xy$ gives $f=3x+x^2y+g(y)$. Then $f_y=x^2+g'(y)=x^2-3y^2$, so
-$g'(y)=-3y^2$ and $g(y)=-y^3$. A potential function is
-\[ f(x,y)=3x+x^2y-y^3 . \]
-(c) Only the endpoints matter:
-\[ \vr(0)=\ip{e^0\sin0,\,e^0\cos0}=(0,1),\qquad
-   \vr(\pi)=\ip{e^\pi\sin\pi,\,e^\pi\cos\pi}=(0,-e^\pi). \]
-By the FTLI,
-\[ \int_C\vF\cdot\dr=f(0,-e^\pi)-f(0,1)=\bigl(0+0+e^{3\pi}\bigr)-\bigl(0+0-1\bigr). \]
-\finalans{$e^{3\pi}+1$. (Parametrizing directly would be very painful.)}
+\soln{1.7}{FTLI}
+(a) $P_y=2x$, $Q_x=2x$ $\Rightarrow$ $P_y=Q_x$ on $\R^2$ $\Rightarrow$ conservative.
+
+(b) $f_x=3+2xy\Rightarrow f=3x+x^2y+g(y)$; \ $f_y=x^2+g'(y)=x^2-3y^2\Rightarrow g'=-3y^2\Rightarrow g=-y^3$.
+\ $f=3x+x^2y-y^3$.
+
+(c) $\vr(0)=\ip{0,1}$, $\vr(\pi)=\ip{e^\pi\cdot0,\ e^\pi\cdot(-1)}=\ip{0,-e^\pi}$:
+\[ f(0,-e^\pi)-f(0,1)=\bigl(0+0-(-e^\pi)^3\bigr)-\bigl(0+0-1\bigr)=e^{3\pi}+1 . \]
+\finalans{(b) $f=3x+x^2y-y^3$; (c) $e^{3\pi}+1$.}
+
+\practice{1.8}{like Ex.~1.3} $\displaystyle\int_C\vF\cdot\dr$, $\vF=\ip{2xz+y^2,\,2xy,\,x^2+3z^2}$,
+any curve $(0,1,2)\to(2,1,-1)$.
 
 \soln{1.8}{FTLI}
-To use the FTLI we check that $\vF$ is conservative. With
-$P=2xz+y^2$, $Q=2xy$, $R=x^2+3z^2$ (polynomials on $\R^3$):
-\[ P_y=2y=Q_x,\qquad Q_z=0=R_y,\qquad R_x=2x=P_z . \]
-Hence $\vF$ is conservative. Next, $\vF=\grad f$ means
-$f_x=2xz+y^2$, $f_y=2xy$, $f_z=x^2+3z^2$.
-\begin{itemize}
-  \item From $f_x$: $f=x^2z+xy^2+g(y,z)$.
-  \item $f_y=2xy+g_y=2xy\Rightarrow g_y=0$, so $g=h(z)$.
-  \item $f_z=x^2+h'(z)=x^2+3z^2\Rightarrow h(z)=z^3$.
-\end{itemize}
-So $f(x,y,z)=x^2z+xy^2+z^3$. Applying the FTLI,
-\[ \int_C\vF\cdot\dr=f(2,1,-1)-f(0,1,2)=(-4+2-1)-(0+0+8)=-3-8 . \]
+\step{1}{Test.} $P_y=2y=Q_x$, \ $Q_z=0=R_y$, \ $R_x=2x=P_z$ $\Rightarrow$ conservative.
+
+\step{2}{Potential.} $f_x=2xz+y^2\Rightarrow f=x^2z+xy^2+g(y,z)$; \
+$f_y=2xy+g_y=2xy\Rightarrow g=h(z)$; \
+$f_z=x^2+h'(z)=x^2+3z^2\Rightarrow h=z^3$. \ $f=x^2z+xy^2+z^3$.
+
+\step{3}{FTLI.}
+\[ f(2,1,-1)-f(0,1,2)=\bigl(4(-1)+2(1)+(-1)\bigr)-\bigl(0+0+8\bigr)=-3-8=-11 . \]
 \finalans{$-11$.}

@@ -1,123 +1,89 @@
 % ---------------------------------------------------------------------
-\subsection{Practice problems: Stokes' Theorem}\label{pr:stokes}
+\subsection{More practice problems: Stokes' Theorem}\label{pr:stokes}
 % ---------------------------------------------------------------------
-Follow the slide's steps: conditions $\to$ orientation of $S$ $\to$
-parametrize $S$ and fix $\vr_x\times\vr_y$ $\to$ $\curl\vF$ $\to$ dot product
-$\to$ integrate over $D$.
 
-\practice{5.1}{like Ex.~5.1} Evaluate $\displaystyle\oint_C\vF\cdot\dr$, where
-$\vF=\ip{xy,\,yz,\,zx}$ and $C$ is the triangle with vertices $(1,0,0)$,
-$(0,1,0)$, $(0,0,1)$, oriented counterclockwise as viewed from above.
+\practice{5.1}{like Extra Ex.~3} $\displaystyle\oint_C\vF\cdot\dr$, $\vF=\ip{xy,\,yz,\,zx}$, $C$: triangle
+$(1,0,0)$, $(0,1,0)$, $(0,0,1)$, counterclockwise from above.
 
-\practice{5.2}{like Ex.~5.1, clockwise} Evaluate $\displaystyle\oint_C\vF\cdot\dr$,
-where $\vF=\ip{yz,\,2xz,\,e^{xy}}$ and $C$ is the circle $x^2+y^2=16$, $z=5$,
-oriented clockwise as viewed from above.
+\soln{5.1}{Stokes, surface side}
+\step{1}{Curl.} $P=xy$, $Q=yz$, $R=zx$: $R_y=0$, $Q_z=y$, $P_z=0$, $R_x=z$, $Q_x=0$, $P_y=x$
+$\Rightarrow$ $\curl\vF=\ip{0-y,\ 0-z,\ 0-x}=\ip{-y,-z,-x}$.
 
-\practice{5.3}{like Ex.~5.1} Evaluate $\displaystyle\oint_C\vF\cdot\dr$, where
-$\vF=\ip{y^2,\,x,\,z^2}$ and $C$ is the curve of intersection of the plane
-$x+z=3$ and the cylinder $x^2+y^2=4$, oriented counterclockwise as viewed from
-above.
+\step{2}{Surface, $\dvS$.} $z=g=1-x-y$, CCW $\Rightarrow$ up: $g_x=g_y=-1$ $\Rightarrow$ $\dvS=\ip{1,1,1}\dA$.
 
-\practice{5.4}{Stokes in reverse} Evaluate
-$\displaystyle\iint_S\curl\vF\cdot\dvS$, where $\vF=\ip{2y\cos z,\,e^x\sin z,\,xe^y}$
-and $S$ is the hemisphere $x^2+y^2+z^2=9$, $z\ge0$, oriented upward.
+\step{3}{Region.} $z=0\Rightarrow x+y=1$ $\Rightarrow$ $D=\{0\le x\le1,\ 0\le y\le1-x\}$.
 
-\practice{5.5}{Stokes in reverse} Evaluate
-$\displaystyle\iint_S\curl\vF\cdot\dvS$, where $\vF=\ip{x^2z^2,\,y^2z^2,\,xyz}$ and
-$S$ is the part of the paraboloid $z=x^2+y^2$ inside the cylinder
-$x^2+y^2=4$, oriented upward.
+\step{4}{Dot, $z\to g$.} $-y-z-x=-(x+y+z)=-(x+y+1-x-y)=-1$.
 
-\begin{keybox}{Answers}
-5.1~$-\frac12$ \quad 5.2~$-80\pi$ \quad 5.3~$4\pi$ \quad 5.4~$-18\pi$ \quad 5.5~$0$
-\end{keybox}
+\step{5}{Integrate.}
+\[ \int_0^1\!\!\int_0^{1-x}(-1)\,\dd y\,\dd x=\int_0^1-(1-x)\,\dd x=\Bigl[-x+\frac{x^2}{2}\Bigr]_0^1=-1+\frac12=-\frac12 . \]
+\finalans{$-\dfrac12$.}
 
-\clearpage
-\subsection{Solutions: Stokes' Theorem}
+\practice{5.2}{like Ex.~5.1, clockwise} $\displaystyle\oint_C\vF\cdot\dr$, $\vF=\ip{yz,\,2xz,\,e^{xy}}$,
+$C$: $x^2+y^2=16$, $z=5$, clockwise from above.
 
-\soln{5.1}{Stokes' Theorem on a flat triangle}
-Let $S$ be the part of the plane $x+y+z=1$ in the first octant, i.e.\
-$z=1-x-y$ over the triangle $D$ with vertices $(0,0)$, $(1,0)$, $(0,1)$. $S$ is
-smooth and orientable, its boundary is the simple closed piecewise-smooth $C$,
-and $\vF$ is polynomial, so Stokes' Theorem applies. Since $C$ is
-counterclockwise from above, choose the \textbf{upward} normal.
+\soln{5.2}{Stokes, downward normal}
+\step{1}{Curl.} $P=yz$, $Q=2xz$, $R=e^{xy}$: $R_y=xe^{xy}$, $Q_z=2x$, $P_z=y$, $R_x=ye^{xy}$, $Q_x=2z$, $P_y=z$
+$\Rightarrow$ $\curl\vF=\ip{xe^{xy}-2x,\ y-ye^{xy},\ 2z-z}=\ip{xe^{xy}-2x,\ y-ye^{xy},\ z}$.
 
-\textbf{Curl.} $P=xy$, $Q=yz$, $R=zx$:
-\[ \curl\vF=\ip{R_y-Q_z,\ P_z-R_x,\ Q_x-P_y}=\ip{0-y,\ 0-z,\ 0-x}=\ip{-y,\,-z,\,-x}. \]
+\step{2}{Surface, $\dvS$.} Disk $z=5$; CW $\Rightarrow$ down: $\dvS=\ip{0,0,-1}\dA$.
 
-\textbf{Normal.} $\vr(x,y)=\ip{x,\,y,\,1-x-y}$:
-$\vr_x=\ip{1,0,-1}$, $\vr_y=\ip{0,1,-1}$, so
-$\vr_x\times\vr_y=\ip{1,\,1,\,1}$, upward. \checkok
+\step{3}{Region.} $x^2+y^2\le16$ $\Rightarrow$ $0\le r\le4$, $0\le\theta\le2\pi$.
 
-\textbf{Region.} The plane meets the floor $z=0$ along $x+y=1$, so the shadow
-is the triangle $(0,0)$, $(1,0)$, $(0,1)$: $0\le x\le1$, $0\le y\le1-x$.
+\step{4}{Dot.} $\curl\vF\cdot\ip{0,0,-1}=-z=-5$.
 
-\textbf{Dot product.} $\curl\vF\cdot\ip{1,1,1}=-(x+y+z)=-1$, because
-$x+y+z=1$ on $S$. Therefore
-\[ \oint_C\vF\cdot\dr=\int_0^1\!\!\int_0^{1-x}(-1)\,\dd y\,\dd x=\int_0^1-(1-x)\,\dd x
-   =\Bigl[-x+\frac{x^2}{2}\Bigr]_0^1=-1+\frac12 . \]
-\finalans{$-\dfrac12$. (Direct check over the three edges gives the same.)}
-\begin{shortcut}
-Constant $-1$ $\Rightarrow$ $-A(D)=-\frac12(1)(1)=-\frac12$.
-\end{shortcut}
+\step{5}{Integrate.}
+\[ \int_0^{2\pi}\!\!\int_0^4-5r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[-\frac{5r^2}{2}\Bigr]_0^4\dd\theta=\int_0^{2\pi}(-40)\,\dd\theta=\bigl[-40\theta\bigr]_0^{2\pi}=-80\pi . \]
+\finalans{$-80\pi$.}
 
-\soln{5.2}{Stokes' Theorem, downward normal}
-Let $S$ be the disk $x^2+y^2\le16$ in the plane $z=5$. Its boundary is $C$ and
-$\vF$ has continuous partials on $\R^3$. $C$ is clockwise from above, so we
-choose the \textbf{downward} orientation for $S$.
+\practice{5.3}{like Ex.~6.5.2} $\displaystyle\oint_C\vF\cdot\dr$, $\vF=\ip{y^2,\,x,\,z^2}$, $C$: plane $x+z=3$
+meets cylinder $x^2+y^2=4$, counterclockwise from above.
 
-\textbf{Curl.} $P=yz$, $Q=2xz$, $R=e^{xy}$:
-\[ \curl\vF=\ip{xe^{xy}-2x,\ \ y-ye^{xy},\ \ 2z-z}=\ip{xe^{xy}-2x,\ y-ye^{xy},\ z}. \]
-\textbf{Normal.} $\vr(x,y)=\ip{x,y,5}$: $\vr_x\times\vr_y=\ip{0,0,1}$ points up,
-which does not agree with the downward orientation, so use
-$\vr_y\times\vr_x=\ip{0,0,-1}$.
+\soln{5.3}{Stokes, surface side}
+\step{1}{Curl.} $R_y=0$, $Q_z=0$, $P_z=0$, $R_x=0$, $Q_x=1$, $P_y=2y$ $\Rightarrow$ $\curl\vF=\ip{0,0,1-2y}$.
 
-\textbf{Region.} The disk $x^2+y^2\le16$: $0\le r\le4$, $0\le\theta\le2\pi$.
+\step{2}{Surface, $\dvS$.} $z=g=3-x$, up: $g_x=-1$, $g_y=0$ $\Rightarrow$ $\dvS=\ip{1,0,1}\dA$.
 
-\textbf{Dot product.} $\curl\vF\cdot\ip{0,0,-1}=-z=-5$ on $S$. Hence
-\[ \oint_C\vF\cdot\dr=\int_0^{2\pi}\!\!\int_0^4(-5)\,r\,\dd r\,\dd\theta
-   =\int_0^{2\pi}\Bigl[-\frac{5r^2}{2}\Bigr]_0^4\dd\theta=\int_0^{2\pi}(-40)\,\dd\theta=-40\cdot2\pi . \]
-\finalans{$-80\pi$. (Note how the messy $e^{xy}$ terms never matter.)}
-\begin{shortcut}
-Constant $-5$ $\Rightarrow$ $-5\cdot A(D)=-5\cdot\pi(4)^2=-80\pi$.
-\end{shortcut}
+\step{3}{Region.} $x^2+y^2\le4$ $\Rightarrow$ $0\le r\le2$, $0\le\theta\le2\pi$.
 
-\soln{5.3}{Stokes' Theorem on a tilted ellipse}
-Let $S$ be the part of the plane $z=3-x$ inside the cylinder; $D$ is the disk
-$x^2+y^2\le4$. Conditions hold as in Example~\ref{ex:5-1}. $C$ is
-counterclockwise from above, so $S$ gets the \textbf{upward} normal.
+\step{4}{Dot.} $\ip{0,0,1-2y}\cdot\ip{1,0,1}=1-2y=1-2r\sin\theta$.
 
-\textbf{Curl.} $P=y^2$, $Q=x$, $R=z^2$:
-$\curl\vF=\ip{0-0,\ 0-0,\ 1-2y}=\ip{0,\,0,\,1-2y}$.
-
-\textbf{Normal.} $\vr(x,y)=\ip{x,\,y,\,3-x}$: $\vr_x=\ip{1,0,-1}$,
-$\vr_y=\ip{0,1,0}$, so $\vr_x\times\vr_y=\ip{1,\,0,\,1}$, upward. \checkok
-
-\textbf{Dot product.} $\curl\vF\cdot\ip{1,0,1}=1-2y$. In polar coordinates,
-\[ \oint_C\vF\cdot\dr=\int_0^{2\pi}\!\!\int_0^2\bigl(1-2r\sin\theta\bigr)r\,\dd r\,\dd\theta
-   =\int_0^{2\pi}\Bigl(2-\frac{16}{3}\sin\theta\Bigr)\dd\theta=4\pi-0 . \]
+\step{5}{Integrate.}
+\begin{align*}
+  \int_0^{2\pi}\!\!\int_0^2(1-2r\sin\theta)\,r\,\dd r\,\dd\theta&=\int_0^{2\pi}\Bigl[\frac{r^2}{2}-\frac{2r^3}{3}\sin\theta\Bigr]_0^2\dd\theta
+  =\int_0^{2\pi}\Bigl(2-\frac{16}{3}\sin\theta\Bigr)\dd\theta\\
+  &=\Bigl[2\theta+\frac{16}{3}\cos\theta\Bigr]_0^{2\pi}=\Bigl(4\pi+\frac{16}{3}\Bigr)-\frac{16}{3}=4\pi .
+\end{align*}
 \finalans{$4\pi$.}
 
-\soln{5.4}{Stokes in reverse: walk the boundary}
-The hemisphere $S$ (upward) is bounded by the circle $C:x^2+y^2=9$, $z=0$; by
-the right-hand rule $C$ is traversed counterclockwise from above. $\vF$ is
-smooth on $\R^3$. By Stokes' Theorem,
-$\iint_S\curl\vF\cdot\dvS=\oint_C\vF\cdot\dr$, so we never compute the curl.
+\practice{5.4}{like Ex.~6.5.3} $\displaystyle\iint_S\curl\vF\cdot\dvS$, $\vF=\ip{2y\cos z,\,e^x\sin z,\,xe^y}$,
+$S$: hemisphere $x^2+y^2+z^2=9$, $z\ge0$, upward.
 
-Parametrize $C$: $\vr(t)=\ip{3\cos t,\,3\sin t,\,0}$, $0\le t\le2\pi$,
-$\vr'(t)=\ip{-3\sin t,\,3\cos t,\,0}$. On $C$, $z=0$, so $\cos z=1$,
-$\sin z=0$ and
-\[ \vF(\vr(t))=\ip{2y,\ 0,\ xe^y}=\ip{6\sin t,\ 0,\ 3\cos t\,e^{3\sin t}}. \]
-Then $\vF\cdot\vr'=-18\sin^2t+0+0$ and
-\[ \iint_S\curl\vF\cdot\dvS=\int_0^{2\pi}-18\sin^2t\,\dd t=-18\pi . \]
-\finalans{$-18\pi$. (Swapping $S$ for the flat disk $z=0$, $\curl\vF\cdot\vk=e^x\sin z-2\cos z=-2$ there, gives $-2\cdot9\pi$ too.)}
+\soln{5.4}{Stokes, line side}
+\step{1}{Boundary.} $z=0$ $\Rightarrow$ $x^2+y^2=9$; upward $\Rightarrow$ CCW.
 
-\soln{5.5}{Stokes in reverse: walk the boundary}
-The paraboloid meets the cylinder where $z=4$, so the boundary is
-$C:x^2+y^2=4$, $z=4$. The upward normal on $S$ makes $C$ counterclockwise from
-above. Parametrize: $\vr(t)=\ip{2\cos t,\,2\sin t,\,4}$,
-$\vr'(t)=\ip{-2\sin t,\,2\cos t,\,0}$. On $C$ ($z^2=16$):
-\[ \vF(\vr(t))=\ip{16x^2,\ 16y^2,\ 4xy}=\ip{64\cos^2t,\ 64\sin^2t,\ 16\sin t\cos t}. \]
-\[ \vF\cdot\vr'=-128\cos^2t\sin t+128\sin^2t\cos t, \]
-\[ \iint_S\curl\vF\cdot\dvS=\oint_C\vF\cdot\dr
-   =\Bigl[\frac{128\cos^3t}{3}+\frac{128\sin^3t}{3}\Bigr]_0^{2\pi}=0 . \]
+\step{2}{} $\vr(t)=\ip{3\cos t,3\sin t,0}$, $0\le t\le2\pi$; $\vr'(t)=\ip{-3\sin t,3\cos t,0}$.
+
+\step{3}{} $z=0$: $\vF(\vr(t))=\ip{2(3\sin t)(1),\ e^{3\cos t}\cdot0,\ 3\cos t\,e^{3\sin t}}=\ip{6\sin t,\ 0,\ 3\cos t\,e^{3\sin t}}$.
+
+\step{4}{Dot.} $\vF\cdot\vr'=(6\sin t)(-3\sin t)+0+0=-18\sin^2t$.
+
+\step{5}{Integrate} ($\sin^2t=\frac{1-\cos2t}{2}$):
+\[ \int_0^{2\pi}-18\sin^2t\,\dd t=-9\int_0^{2\pi}(1-\cos2t)\,\dd t=-9\Bigl[t-\frac{\sin2t}{2}\Bigr]_0^{2\pi}=-9(2\pi)=-18\pi . \]
+\finalans{$-18\pi$.}
+
+\practice{5.5}{like PP~3} $\displaystyle\iint_S\curl\vF\cdot\dvS$, $\vF=\ip{x^2z^2,\,y^2z^2,\,xyz}$,
+$S$: $z=x^2+y^2$ inside $x^2+y^2=4$, upward.
+
+\soln{5.5}{Stokes, line side}
+\step{1}{Boundary.} $x^2+y^2=4$ $\Rightarrow$ $z=4$: circle radius $2$ at $z=4$; upward $\Rightarrow$ CCW.
+
+\step{2}{} $\vr(t)=\ip{2\cos t,2\sin t,4}$; $\vr'(t)=\ip{-2\sin t,2\cos t,0}$.
+
+\step{3}{} $\vF(\vr(t))=\ip{16\cdot4\cos^2t,\ 16\cdot4\sin^2t,\ 16\cos t\sin t}=\ip{64\cos^2t,\ 64\sin^2t,\ 16\cos t\sin t}$.
+
+\step{4}{Dot.} $\vF\cdot\vr'=-128\cos^2t\sin t+128\sin^2t\cos t$.
+
+\step{5}{Integrate} ($\int\cos^2t\sin t=-\frac{\cos^3t}{3}$, $\int\sin^2t\cos t=\frac{\sin^3t}{3}$):
+\[ \Bigl[\frac{128}{3}\cos^3t+\frac{128}{3}\sin^3t\Bigr]_0^{2\pi}=\Bigl(\frac{128}{3}+0\Bigr)-\Bigl(\frac{128}{3}+0\Bigr)=0 . \]
 \finalans{$0$.}

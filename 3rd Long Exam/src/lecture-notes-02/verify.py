@@ -390,4 +390,16 @@ check("noPhi P4.8 y^2 part", integrate(integrate((sin(ph)*sin(th))**2*sin(ph), (
 check("noPhi P4.8 xz part", integrate(integrate(2*sin(ph)*cos(th)*cos(ph)*sin(ph), (ph, 0, pi)), (th, 0, 2*pi)), 0)
 check("noPhi PE11b", 2*4*pi*2**2, 32*pi)
 
+
+# Stokes deck, Practice Problem 2 (parametrized surface) and full-step expansions
+RR = Matrix([u*cos(v), u*sin(v), u**2*cos(v)**2])
+nRR = RR.diff(u).cross(RR.diff(v))
+check("PP2 normal", simplify(nRR - Matrix([-2*u**2*cos(v), 0, u])), Matrix([0, 0, 0]))
+cRR = curl([y**2, x*z, x*y]).subs({x: RR[0], y: RR[1], z: RR[2]}, simultaneous=True)
+check("PP2 surface", integrate(integrate(simplify(cRR.dot(nRR)), (u, 0, 2)), (v, 0, 2*pi)), 4*pi)
+check("PP2 line", line([y**2, x*z, x*y], [2*cos(t), 2*sin(t), 4*cos(t)**2], 0, 2*pi), 4*pi)
+check("Level2 theta", integrate(9*cos(th)**2 + 3*sin(th)**2, (th, 0, 2*pi)), 12*pi)
+check("PE9 expand", simplify(-8*sin(t)**2 + 12*cos(t)**2 - (2 + 10*cos(2*t))), 0)
+check("PE11 half sphere area x2", integrate(integrate(2*2*r/sqrt(4 - r**2), (r, 0, 2)), (th, 0, 2*pi)), 16*pi)
+
 print(f"\n{sum(results)}/{len(results)} checks passed")

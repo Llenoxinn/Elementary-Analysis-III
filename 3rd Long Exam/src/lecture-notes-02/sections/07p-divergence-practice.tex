@@ -1,125 +1,92 @@
 % ---------------------------------------------------------------------
 \subsection{Practice problems: the Divergence Theorem}\label{pr:div}
 % ---------------------------------------------------------------------
-In each problem $S$ is a closed surface with outward orientation. Steps:
-conditions $\to$ $\divg\vF$ $\to$ describe $E$ $\to$ triple integral in the
-coordinates that fit $E$.
+Each: find $\oiint_S\vF\cdot\dvS$, $S$ closed and outward.
 
-\practice{6.1}{box} $\vF=\ip{xy,\,yz,\,zx}$; $S$ is the boundary of the box
-$0\le x\le1$, $0\le y\le2$, $0\le z\le3$.
-
-\practice{6.2}{spherical} $\vF=\ip{x^3+y^2,\ y^3+z^2,\ z^3+x^2}$; $S$ is the
-boundary of the solid shell $1\le x^2+y^2+z^2\le4$.
-
-\practice{6.3}{cylindrical} $\vF=\ip{xy^2,\,x^2y,\,z}$; $S$ is the surface of the
-solid bounded by the cylinder $x^2+y^2=4$ and the planes $z=0$ and $z=3$.
-
-\practice{6.4}{cylindrical, curved top} $\vF=\ip{x,\,y,\,z^2}$; $S$ is the surface
-of the solid bounded by the paraboloid $z=4-x^2-y^2$ and the plane $z=0$.
-
-\practice{6.5}{rectangular, slanted top} $\vF=\ip{x^2,\,y^2,\,z^2}$; $S$ is the
-boundary of the tetrahedron bounded by the coordinate planes and $x+y+z=1$.
-
-\practice{6.6}{like the official example} $\vF=\ip{2x,\,y^3,\,z^3}$; $S$ is the
-surface of the solid bounded by the cylinder $y^2+z^2=4$ and the planes $x=0$
-and $x=3$.
-
-Find $\displaystyle\oiint_S\vF\cdot\dvS$ in each case.
-
-\begin{keybox}{Answers}
-6.1~$18$ \quad 6.2~$\frac{372\pi}{5}$ \quad 6.3~$36\pi$ \quad
-6.4~$\frac{112\pi}{3}$ \quad 6.5~$\frac14$ \quad 6.6~$96\pi$
-\end{keybox}
-
-\clearpage
-\subsection{Solutions: the Divergence Theorem}
-
-In every problem below, $E$ is a simple solid, $S$ is its closed, piecewise
-smooth boundary with outward orientation, and the components of $\vF$ have
-continuous partial derivatives on $\R^3$, so
-$\oiint_S\vF\cdot\dvS=\iiint_E\divg\vF\dV$.
+\practice{6.1}{box} $\vF=\ip{xy,\,yz,\,zx}$; box $0\le x\le1$, $0\le y\le2$, $0\le z\le3$.
 
 \soln{6.1}{Divergence Theorem, rectangular}
-$\divg\vF=\pd{}{x}(xy)+\pd{}{y}(yz)+\pd{}{z}(zx)=y+z+x$. Then
-\[ \iiint_E(x+y+z)\dV=\int_0^3\!\!\int_0^2\!\!\int_0^1(x+y+z)\,\dd x\,\dd y\,\dd z . \]
-The bounds are the box's sides (all numbers). Integrate in $x$, then $y$, then $z$:
+\step{1}{} $\divg\vF=\pd{}{x}(xy)+\pd{}{y}(yz)+\pd{}{z}(zx)=y+z+x$.
+
+\step{2}{Integrate} (box: constant bounds).
 \begin{align*}
   \int_0^1(x+y+z)\,\dd x&=\Bigl[\frac{x^2}{2}+xy+xz\Bigr]_0^1=\frac12+y+z,\\
   \int_0^2\Bigl(\frac12+y+z\Bigr)\dd y&=\Bigl[\frac y2+\frac{y^2}{2}+yz\Bigr]_0^2=1+2+2z=3+2z,\\
   \int_0^3(3+2z)\,\dd z&=\Bigl[3z+z^2\Bigr]_0^3=9+9=18 .
 \end{align*}
 \finalans{$18$.}
-\begin{shortcut}
-$\iiint(x+y+z)\dV=(\bar x+\bar y+\bar z)\cdot\text{Vol}=\bigl(\frac12+1+\frac32\bigr)\cdot6=18$.
-\end{shortcut}
 
-\soln{6.2}{Divergence Theorem, thin shells, region with a hole}
-\textbf{Divergence.} $\divg\vF=3x^2+3y^2+3z^2=3R^2$ ($R$ = distance from the origin).
+\practice{6.2}{ball with a hole} $\vF=\ip{x^3+y^2,\ y^3+z^2,\ z^3+x^2}$; solid shell $1\le x^2+y^2+z^2\le4$.
 
-\textbf{Conditions.} $E$ lies between the spheres $R=1$ and $R=2$; ``outward''
-means away from $E$: away from the origin on the outer sphere and
-\emph{toward} the origin on the inner one. $\vF$ is a polynomial, smooth on all of $E$.
+\soln{6.2}{Divergence Theorem, thin shells}
+\step{1}{} $\divg\vF=3x^2+3y^2+3z^2=3R^2$ ($R$ = distance from the origin).
 
-\textbf{Bounds.} $1\le R\le2$; a thin shell has volume $4\pi R^2\,\dd R$.
+\step{2}{Bounds.} Radii $1$ and $2$: $1\le R\le2$; thin shell $\dV=4\pi R^2\,\dd R$.
 
-\textbf{Integrate.}
-\[ \iiint_E3R^2\dV=\int_1^2 3R^2\cdot4\pi R^2\,\dd R=12\pi\Bigl[\frac{R^5}{5}\Bigr]_1^2
-   =12\pi\cdot\frac{32-1}{5}=\frac{372\pi}{5}. \]
+\step{3}{Integrate.}
+\[ \int_1^2 3R^2\cdot4\pi R^2\,\dd R=12\pi\int_1^2R^4\,\dd R=12\pi\Bigl[\frac{R^5}{5}\Bigr]_1^2=12\pi\cdot\frac{32-1}{5}=\frac{372\pi}{5}. \]
 \finalans{$\dfrac{372\pi}{5}$.}
 \begin{altmethod}
-\textbf{With spherical coordinates ($\phi$).} $\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$:
-$\int_0^{2\pi}\!\int_0^{\pi}\!\int_1^2 3\rho^4\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta
-=3\cdot\frac{31}{5}\cdot2\cdot2\pi=\frac{372\pi}{5}$.
+\textbf{Spherical ($\phi$):} $\int_0^{2\pi}\!\int_0^\pi\!\int_1^2 3\rho^4\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta
+=\frac{3\cdot31}{5}\bigl[-\cos\phi\bigr]_0^\pi\bigl[\theta\bigr]_0^{2\pi}=\frac{93}{5}\cdot2\cdot2\pi=\frac{372\pi}{5}$.
 \end{altmethod}
 
+\practice{6.3}{cylindrical} $\vF=\ip{xy^2,\,x^2y,\,z}$; solid bounded by $x^2+y^2=4$, $z=0$, $z=3$.
+
 \soln{6.3}{Divergence Theorem, cylindrical}
-$\divg\vF=\pd{}{x}(xy^2)+\pd{}{y}(x^2y)+\pd{}{z}(z)=y^2+x^2+1=r^2+1$.
-$E=\{0\le r\le2,\ 0\le\theta\le2\pi,\ 0\le z\le3\}$, $\dV=r\,\dd r\,\dd\theta\,\dd z$:
-\[ \int_0^3\!\!\int_0^{2\pi}\!\!\int_0^2(r^2+1)\,r\,\dd r\,\dd\theta\,\dd z
-   =3\cdot2\pi\cdot\Bigl[\frac{r^4}{4}+\frac{r^2}{2}\Bigr]_0^2=3\cdot2\pi\cdot6 . \]
+\step{1}{} $\divg\vF=y^2+x^2+1=r^2+1$.
+
+\step{2}{Bounds.} $0\le r\le2$, $0\le\theta\le2\pi$, $0\le z\le3$; $\dV=r\,\dd r\,\dd\theta\,\dd z$.
+
+\step{3}{Integrate.}
+\begin{align*}
+  \int_0^2(r^2+1)r\,\dd r&=\Bigl[\frac{r^4}{4}+\frac{r^2}{2}\Bigr]_0^2=4+2=6,\\
+  \int_0^{2\pi}6\,\dd\theta&=12\pi,\qquad \int_0^312\pi\,\dd z=\bigl[12\pi z\bigr]_0^3=36\pi .
+\end{align*}
 \finalans{$36\pi$.}
 
-\soln{6.4}{Divergence Theorem, cylindrical with a curved top}
-$\divg\vF=1+1+2z=2+2z$. In cylindrical coordinates the solid is
-$0\le z\le4-r^2$, $0\le r\le2$, $0\le\theta\le2\pi$ (the paraboloid meets $z=0$
-at $r=2$). Then
-\begin{align*}
-  \iiint_E(2+2z)\dV&=\int_0^{2\pi}\!\!\int_0^2\Bigl[2z+z^2\Bigr]_{0}^{4-r^2}r\,\dd r\,\dd\theta
-   =2\pi\int_0^2\Bigl[2(4-r^2)+(4-r^2)^2\Bigr]r\,\dd r .
-\end{align*}
-Let $w=4-r^2$, $r\,\dd r=-\frac12\dd w$ ($w$ from $4$ down to $0$):
-\[ 2\pi\cdot\frac12\int_0^4\bigl(2w+w^2\bigr)\dd w=\pi\Bigl(16+\frac{64}{3}\Bigr)=\frac{112\pi}{3}. \]
-\finalans{$\dfrac{112\pi}{3}$. (Direct check: the paraboloid alone gives $\frac{112\pi}{3}$ and the bottom disk gives $0$ since $\vF\cdot(-\vk)=-z^2=0$ there.)}
+\practice{6.4}{curved top} $\vF=\ip{x,\,y,\,z^2}$; solid bounded by $z=4-x^2-y^2$ and $z=0$.
 
-\soln{6.5}{Divergence Theorem, rectangular over a tetrahedron}
-$\divg\vF=2x+2y+2z$.
+\soln{6.4}{Divergence Theorem, cylindrical}
+\step{1}{} $\divg\vF=1+1+2z=2+2z$.
 
-\textit{Bounds.} The slanted face is $x+y+z=1$, i.e.\ $z=1-x-y$. So $z$ goes
-from the floor $z=0$ to the roof $z=1-x-y$. The shadow on the $xy$-plane is
-where the roof hits the floor, $x+y=1$: the triangle $0\le x\le1$,
-$0\le y\le1-x$.
+\step{2}{Bounds.} Floor $z=0$ to roof $z=4-r^2$; roof meets floor at $r=2$: $0\le r\le2$, $0\le\theta\le2\pi$.
 
-\textit{$z$-integral.} Write $s=x+y$ (a constant while integrating in $z$):
-\[ \int_0^{1-s}2(s+z)\,\dd z=\Bigl[2sz+z^2\Bigr]_0^{1-s}=2s(1-s)+(1-s)^2=(1-s)(2s+1-s)=1-s^2 . \]
-So the inner result is $1-(x+y)^2$.
+\step{3}{Integrate in $z$.} $\displaystyle\int_0^{4-r^2}(2+2z)\,\dd z=\Bigl[2z+z^2\Bigr]_0^{4-r^2}=2(4-r^2)+(4-r^2)^2$.
 
-\textit{$y$-integral.}
-\[ \int_0^{1-x}\bigl(1-(x+y)^2\bigr)\dd y=\Bigl[y-\frac{(x+y)^3}{3}\Bigr]_0^{1-x}
-   =(1-x)-\frac{1}{3}+\frac{x^3}{3}. \]
-\textit{$x$-integral.}
-\[ \int_0^1\Bigl(\frac23-x+\frac{x^3}{3}\Bigr)\dd x=\Bigl[\frac{2x}{3}-\frac{x^2}{2}+\frac{x^4}{12}\Bigr]_0^1
-   =\frac23-\frac12+\frac1{12}=\frac{8-6+1}{12}=\frac{3}{12}. \]
+\step{4}{Integrate in $r$} ($w=4-r^2$, $r\,\dd r=-\frac12\dd w$; $r:0\to2\Rightarrow w:4\to0$):
+\[ \int_0^2\bigl[2(4-r^2)+(4-r^2)^2\bigr]r\,\dd r=\frac12\int_0^4(2w+w^2)\,\dd w=\frac12\Bigl[w^2+\frac{w^3}{3}\Bigr]_0^4=\frac12\Bigl(16+\frac{64}{3}\Bigr)=\frac{56}{3}. \]
+\step{5}{Integrate in $\theta$.} $\displaystyle\int_0^{2\pi}\frac{56}{3}\,\dd\theta=\frac{56}{3}\cdot2\pi=\frac{112\pi}{3}$.
+\finalans{$\dfrac{112\pi}{3}$.}
+
+\practice{6.5}{tetrahedron} $\vF=\ip{x^2,\,y^2,\,z^2}$; tetrahedron bounded by the coordinate planes and $x+y+z=1$.
+
+\soln{6.5}{Divergence Theorem, rectangular}
+\step{1}{} $\divg\vF=2x+2y+2z$.
+
+\step{2}{Bounds.} $0\le z\le1-x-y$; shadow $x+y\le1$: $0\le y\le1-x$, $0\le x\le1$.
+
+\step{3}{Integrate in $z$} (let $s=x+y$):
+$\displaystyle\int_0^{1-s}2(s+z)\,\dd z=\Bigl[2sz+z^2\Bigr]_0^{1-s}=2s(1-s)+(1-s)^2=(1-s)(1+s)=1-(x+y)^2$.
+
+\step{4}{Integrate in $y$.}
+$\displaystyle\int_0^{1-x}\bigl(1-(x+y)^2\bigr)\dd y=\Bigl[y-\frac{(x+y)^3}{3}\Bigr]_0^{1-x}=(1-x)-\frac13+\frac{x^3}{3}=\frac23-x+\frac{x^3}{3}$.
+
+\step{5}{Integrate in $x$.}
+$\displaystyle\int_0^1\Bigl(\frac23-x+\frac{x^3}{3}\Bigr)\dd x=\Bigl[\frac{2x}{3}-\frac{x^2}{2}+\frac{x^4}{12}\Bigr]_0^1=\frac23-\frac12+\frac1{12}=\frac{8-6+1}{12}=\frac14$.
 \finalans{$\dfrac14$.}
-\begin{shortcut}
-By symmetry $\iiint x=\iiint y=\iiint z=\frac1{24}$ (each is $\bar x\cdot\text{Vol}=\frac14\cdot\frac16$),
-so $2\cdot3\cdot\frac1{24}=\frac14$.
-\end{shortcut}
+
+\practice{6.6}{like the official example} $\vF=\ip{2x,\,y^3,\,z^3}$; solid bounded by $y^2+z^2=4$, $x=0$, $x=3$.
 
 \soln{6.6}{Divergence Theorem, cylinder along the $x$-axis}
-$\divg\vF=2+3y^2+3z^2$. The cylinder $y^2+z^2=4$ runs along the
-$x$-axis, so use polar coordinates in the $yz$-plane: $y=r\cos\theta$,
-$z=r\sin\theta$, $x=x$, $\dV=r\,\dd r\,\dd\theta\,\dd x$, with $0\le x\le3$,
-$0\le r\le2$, $0\le\theta\le2\pi$. Then $\divg\vF=2+3r^2$ and
-\[ \int_0^3\!\!\int_0^{2\pi}\!\!\int_0^2(2+3r^2)\,r\,\dd r\,\dd\theta\,\dd x
-   =3\cdot2\pi\cdot\Bigl[r^2+\frac{3r^4}{4}\Bigr]_0^2=3\cdot2\pi\cdot(4+12). \]
+\step{1}{} $\divg\vF=2+3y^2+3z^2$.
+
+\step{2}{Bounds.} Axis = $x$-axis ($x$ missing): $y=r\cos\theta$, $z=r\sin\theta$; $0\le x\le3$,
+$0\le r\le2$, $0\le\theta\le2\pi$; $\divg\vF=2+3r^2$.
+
+\step{3}{Integrate.}
+\begin{align*}
+  \int_0^2(2+3r^2)r\,\dd r&=\Bigl[r^2+\frac{3r^4}{4}\Bigr]_0^2=4+12=16,\\
+  \int_0^{2\pi}16\,\dd\theta&=32\pi,\qquad \int_0^332\pi\,\dd x=\bigl[32\pi x\bigr]_0^3=96\pi .
+\end{align*}
 \finalans{$96\pi$.}
