@@ -371,4 +371,23 @@ check("PE12d", integrate(3*rho**2*sin(ph), (rho, 0, 1), (ph, 0, pi), (th, 0, 2*p
 check("WM6 dirichlet", integrate(x*y*(4 - x - y), (y, 0, 4 - x), (x, 0, 4)), Rational(4**5, 120))
 check("Ex2.1 centroid", (2*Rational(5, 3) - 2)*Rational(3, 2), 2)
 
+
+# =====================================================================
+#  PHI-FREE METHODS (thin shells, sphere as a graph, outward normal)
+# =====================================================================
+Rr = symbols('R', positive=True)
+check("noPhi WM2 shells", integrate(3*Rr**2*4*pi*Rr**2, (Rr, 0, 2)), Rational(384, 5)*pi)
+check("noPhi Level3 shells", integrate(3*Rr**2*4*pi*Rr**2, (Rr, 0, 3)), Rational(2916, 5)*pi)
+check("noPhi P6.2 shells", integrate(3*Rr**2*4*pi*Rr**2, (Rr, 1, 2)), Rational(372, 5)*pi)
+check("noPhi PE11a shells", integrate(3*4*pi*Rr**2, (Rr, 0, 2)), 32*pi)
+check("noPhi PE12d shells", integrate(3*4*pi*Rr**2, (Rr, 0, 1)), 4*pi)
+gsph = sqrt(4 - x**2 - y**2)
+check("noPhi sphere dS factor", simplify(1 + diff(gsph, x)**2 + diff(gsph, y)**2 - 4/(4 - x**2 - y**2)), 0)
+check("noPhi P4.3 graph", integrate(integrate(2*r/sqrt(4 - r**2), (r, 0, sqrt(3))), (th, 0, 2*pi)), 4*pi)
+check("noPhi P4.6 graph", integrate(integrate(3*r, (r, 0, 3)), (th, 0, 2*pi)), 27*pi)
+check("noPhi P4.8 y^2 part", integrate(integrate((sin(ph)*sin(th))**2*sin(ph), (ph, 0, pi)), (th, 0, 2*pi)),
+      Rational(4, 3)*pi)
+check("noPhi P4.8 xz part", integrate(integrate(2*sin(ph)*cos(th)*cos(ph)*sin(ph), (ph, 0, pi)), (th, 0, 2*pi)), 0)
+check("noPhi PE11b", 2*4*pi*2**2, 32*pi)
+
 print(f"\n{sum(results)}/{len(results)} checks passed")
