@@ -48,10 +48,17 @@ counterclockwise from above, choose the \textbf{upward} normal.
 $\vr_x=\ip{1,0,-1}$, $\vr_y=\ip{0,1,-1}$, so
 $\vr_x\times\vr_y=\ip{1,\,1,\,1}$, upward. \checkok
 
+\textbf{Region.} The plane meets the floor $z=0$ along $x+y=1$, so the shadow
+is the triangle $(0,0)$, $(1,0)$, $(0,1)$: $0\le x\le1$, $0\le y\le1-x$.
+
 \textbf{Dot product.} $\curl\vF\cdot\ip{1,1,1}=-(x+y+z)=-1$, because
 $x+y+z=1$ on $S$. Therefore
-\[ \oint_C\vF\cdot\dr=\iint_D(-1)\dA=-A(D)=-\frac12(1)(1). \]
+\[ \oint_C\vF\cdot\dr=\int_0^1\!\!\int_0^{1-x}(-1)\,\dd y\,\dd x=\int_0^1-(1-x)\,\dd x
+   =\Bigl[-x+\frac{x^2}{2}\Bigr]_0^1=-1+\frac12 . \]
 \finalans{$-\dfrac12$. (Direct check over the three edges gives the same.)}
+\begin{shortcut}
+Constant $-1$ $\Rightarrow$ $-A(D)=-\frac12(1)(1)=-\frac12$.
+\end{shortcut}
 
 \soln{5.2}{Stokes' Theorem, downward normal}
 Let $S$ be the disk $x^2+y^2\le16$ in the plane $z=5$. Its boundary is $C$ and
@@ -64,9 +71,15 @@ choose the \textbf{downward} orientation for $S$.
 which does not agree with the downward orientation, so use
 $\vr_y\times\vr_x=\ip{0,0,-1}$.
 
+\textbf{Region.} The disk $x^2+y^2\le16$: $0\le r\le4$, $0\le\theta\le2\pi$.
+
 \textbf{Dot product.} $\curl\vF\cdot\ip{0,0,-1}=-z=-5$ on $S$. Hence
-\[ \oint_C\vF\cdot\dr=\iint_D(-5)\dA=-5\cdot\pi(4)^2 . \]
+\[ \oint_C\vF\cdot\dr=\int_0^{2\pi}\!\!\int_0^4(-5)\,r\,\dd r\,\dd\theta
+   =\int_0^{2\pi}\Bigl[-\frac{5r^2}{2}\Bigr]_0^4\dd\theta=\int_0^{2\pi}(-40)\,\dd\theta=-40\cdot2\pi . \]
 \finalans{$-80\pi$. (Note how the messy $e^{xy}$ terms never matter.)}
+\begin{shortcut}
+Constant $-5$ $\Rightarrow$ $-5\cdot A(D)=-5\cdot\pi(4)^2=-80\pi$.
+\end{shortcut}
 
 \soln{5.3}{Stokes' Theorem on a tilted ellipse}
 Let $S$ be the part of the plane $z=3-x$ inside the cylinder; $D$ is the disk

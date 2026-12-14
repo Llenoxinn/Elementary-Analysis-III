@@ -2,65 +2,116 @@
 \section{Parametric Surfaces and Surface Integrals}\label{ch:surf}
 % =====================================================================
 
-\subsection{Parametric surfaces}
-
-A space curve uses one parameter $t$; a surface uses two. Let
+A curve uses one parameter $t$; a surface uses two. Read
+Section~\ref{sec:rxry} first: it explains what $\vr_x$, $\vr_y$ and
+$\vr_x\times\vr_y$ are and why, for a graph $z=g(x,y)$,
 \[
-  \vr(u,v)=\ip{x(u,v),\,y(u,v),\,z(u,v)},\qquad (u,v)\in D,
+  \vr_x\times\vr_y=\ip{-g_x,\,-g_y,\,1},\qquad \dS=\sqrt{1+g_x^2+g_y^2}\,\dA .
 \]
-where $D$ is a region of the $uv$-plane. The equations $x=x(u,v)$,
-$y=y(u,v)$, $z=z(u,v)$ are the \emph{parametric equations} of the surface $S$.
 
-\begin{keybox}{Standard parametrizations}
-\renewcommand{\arraystretch}{1.35}
-\begin{tabularx}{\linewidth}{@{}l X@{}}
-Graph $z=g(x,y)$ & $\vr(x,y)=\ip{x,y,g(x,y)}$,\quad $\vr_x\times\vr_y=\ip{-g_x,-g_y,1}$ (upward)\\
-Graph $x=g(y,z)$ & $\vr(y,z)=\ip{g(y,z),y,z}$,\quad $\norm{\vr_y\times\vr_z}=\sqrt{1+g_y^2+g_z^2}$\\
-Cylinder $x^2+y^2=a^2$ & $\vr(u,v)=\ip{a\cos u,a\sin u,v}$,\quad $\norm{\vr_u\times\vr_v}=a$\\
-Sphere $\rho=a$ & $\vr(\phi,\theta)=\ip{a\sin\phi\cos\theta,a\sin\phi\sin\theta,a\cos\phi}$,\quad
-                   $\norm{\vr_\phi\times\vr_\theta}=a^2\sin\phi$ (outward)\\
-Plane through $P_0$ & $\vr(u,v)=P_0+u\,\vv_1+v\,\vv_2$,\quad $\norm{\vr_u\times\vr_v}=\norm{\vv_1\times\vv_2}$\\
+\subsection{The three kinds of surface integral}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+\textbf{What} & \textbf{General formula} & \textbf{Graph $z=g(x,y)$ over $D$}\\
+\midrule
+Surface area & $\displaystyle A(S)=\iint_D\norm{\vr_u\times\vr_v}\dA$ &
+  $\displaystyle\iint_D\sqrt{1+z_x^2+z_y^2}\dA$\\
+Scalar $\iint_S f\dS$ & $\displaystyle\iint_D f(\vr(u,v))\norm{\vr_u\times\vr_v}\dA$ &
+  $\displaystyle\iint_D f(x,y,g)\sqrt{1+z_x^2+z_y^2}\dA$\\
+Flux $\iint_S\vF\cdot\dvS$ & $\displaystyle\iint_D\vF(\vr(u,v))\cdot(\vr_u\times\vr_v)\dA$ &
+  $\displaystyle\iint_D\vF(x,y,g)\cdot\ip{-g_x,-g_y,1}\dA$ (upward)\\
+\bottomrule
 \end{tabularx}
+\end{center}
+
+\begin{keybox}{Length or vector?}
+Area and $\iint f\dS$ use the \textbf{length} $\norm{\vr_u\times\vr_v}$ (a
+number, with a square root). Flux uses the \textbf{vector}
+$\vr_u\times\vr_v$ (no square root), and you must check that it points the
+way the problem asks (up/down, out/in). For flux the square roots cancel:
+$\vn\dS=\frac{\vr_u\times\vr_v}{\norm{\vr_u\times\vr_v}}\,\norm{\vr_u\times\vr_v}\dA=(\vr_u\times\vr_v)\dA$.
 \end{keybox}
 
-\subsection{Surface area}
+\begin{strategy}{Solving process for area and $\iint_S f\dS$ (graph $z=g(x,y)$)}
+\begin{enumerate}
+  \item[\textbf{1.}] Write $S$ as $z=g(x,y)$ (solve for $z$).
+  \item[\textbf{2.}] Find the shadow $D$ and its bounds (Section~\ref{sec:rxry}).
+  \item[\textbf{3.}] Compute $z_x$, $z_y$ and $\dS=\sqrt{1+z_x^2+z_y^2}\,\dA$.
+  \item[\textbf{4.}] \textbf{Replace $z$ by $g(x,y)$} inside $f$ (for area, $f=1$).
+  \item[\textbf{5.}] Integrate over $D$ (polar if $D$ is a disk).
+\end{enumerate}
+\end{strategy}
 
-\begin{theorem}[Surface area]
-If a smooth surface $S$ is given by $\vr(u,v)$, $(u,v)\in D$, and is covered
-just once, then
-\[
-  A(S)=\iint_D\norm{\vr_u\times\vr_v}\dA,\qquad
-  \vr_u=\pd{\vr}{u},\ \vr_v=\pd{\vr}{v}.
-\]
-\textbf{Special case:} for $z=f(x,y)$ over $D$ in the $xy$-plane,
-\[
-  A(S)=\iint_D\sqrt{1+z_x^2+z_y^2}\dA .
-\]
-\end{theorem}
+\begin{strategy}{Solving process for flux $\iint_S\vF\cdot\dvS$}
+\begin{enumerate}
+  \item[\textbf{1.}] Parametrize: $\vr(x,y)=\ip{x,y,g(x,y)}$ (or a cylinder/sphere form).
+  \item[\textbf{2.}] Find $D$ and its bounds.
+  \item[\textbf{3.}] Compute $\vr_x$, $\vr_y$ and $\vr_x\times\vr_y$
+        $\bigl(=\ip{-g_x,-g_y,1}$ for a graph$\bigr)$.
+  \item[\textbf{4.}] \textbf{Orientation check:} does it point the way the
+        problem wants? $z$-component $>0$ means up. If not, flip it
+        ($\vr_y\times\vr_x$).
+  \item[\textbf{5.}] Substitute the parametrization into $\vF$ and dot with the normal.
+  \item[\textbf{6.}] Integrate over $D$.
+\end{enumerate}
+\end{strategy}
+
+% ---------------------------------------------------------------------
+\subsection{Official examples: surface area}
 
 \begin{example}[Official Example 4.1]\label{ex:4-1}
 Find the area of the part of the plane $3x+2y+z=6$ that lies in the first
 octant.
 \end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+  \draw[->] (-0.3,0)--(3.2,0) node[right]{$x$};
+  \draw[->] (0,-0.3)--(0,3.6) node[above]{$y$};
+  \fill[black!10] (0,0)--(2,0)--(0,3)--cycle;
+  \draw[very thick] (0,0)--(2,0)--(0,3)--cycle;
+  \draw[dashed] (1,0)--(1,1.5);
+  \node[right] at (1.05,1.0){\small $y$ from $0$ to $\frac{6-3x}{2}$};
+  \node[below] at (2,0){$(2,0)$};
+  \node[left] at (0,3){$(0,3)$};
+  \node at (0.55,0.6){$D$};
+  \node[rotate=-56] at (1.25,1.9){\small $3x+2y=6$};
+\end{tikzpicture}
+\caption{The shadow $D$ of Example~\ref{ex:4-1}.}
+\end{figure}
+
 \begin{solution}
-\step{1}{Write $S$ as a graph.} $z=6-3x-2y$, so $z_x=-3$, $z_y=-2$ and
+\step{1}{Write $S$ as a graph.} Solve for $z$: $z=6-3x-2y$.
+
+\step{2}{Shadow $D$ and its bounds.}
+First octant means $x\ge0$, $y\ge0$, $z\ge0$. The condition $z\ge0$ is
+$6-3x-2y\ge0$, i.e.\ $3x+2y\le6$. So $D$ is the triangle bounded by $x=0$,
+$y=0$ and the line $3x+2y=6$ (where the plane hits the floor $z=0$).
+
+\textit{Where the bounds come from:} the line $3x+2y=6$ crosses the $x$-axis
+($y=0$) at $x=2$ and the $y$-axis ($x=0$) at $y=3$. A vertical strip at $x$
+starts at $y=0$ and ends on the line, where $y=\frac{6-3x}{2}$. The strips run
+from $x=0$ to $x=2$:
+\[
+  D=\Bigl\{(x,y):\ 0\le x\le2,\ \ 0\le y\le\frac{6-3x}{2}\Bigr\}.
+\]
+
+\step{3}{$\dS$.} $z_x=-3$, $z_y=-2$, so
 $\sqrt{1+z_x^2+z_y^2}=\sqrt{1+9+4}=\sqrt{14}$.
 
-\step{2}{Find $D$.} In the first octant $x,y,z\ge0$. Setting $z=0$ gives
-the trace $3x+2y=6$, so $D$ is the triangle bounded by $x=0$, $y=0$ and
-$3x+2y=6$, with vertices $(0,0)$, $(2,0)$, $(0,3)$:
-\[
-  D=\Bigl\{(x,y):0\le x\le2,\ 0\le y\le\frac{6-3x}{2}\Bigr\}.
-\]
-
-\step{3}{Integrate.}
-\[
-  A(S)=\int_0^2\!\!\int_0^{(6-3x)/2}\sqrt{14}\,\dd y\,\dd x
-  =\sqrt{14}\int_0^2\frac{6-3x}{2}\,\dd x
-  =\sqrt{14}\Bigl[3x-\tfrac34x^2\Bigr]_0^2=\sqrt{14}\,(6-3)=3\sqrt{14}.
-\]
-\textbf{Shortcut:} the integrand is constant, so
-$A(S)=\sqrt{14}\cdot A(D)=\sqrt{14}\cdot\frac12(2)(3)=3\sqrt{14}$.
+\step{4--5}{Integrate.}
+\begin{align*}
+  A(S)&=\int_0^2\!\!\int_0^{(6-3x)/2}\sqrt{14}\,\dd y\,\dd x
+       =\sqrt{14}\int_0^2\Bigl[y\Bigr]_0^{(6-3x)/2}\dd x
+       =\sqrt{14}\int_0^2\Bigl(3-\frac32x\Bigr)\dd x\\
+      &=\sqrt{14}\Bigl[3x-\frac34x^2\Bigr]_0^2=\sqrt{14}\,(6-3)=3\sqrt{14}.
+\end{align*}
+(Check: the integrand is the constant $\sqrt{14}$, so $A(S)=\sqrt{14}\times$
+area of the triangle $=\sqrt{14}\cdot\frac12(2)(3)=3\sqrt{14}$.)
 \finalans{$3\sqrt{14}$.}
 \end{solution}
 
@@ -69,50 +120,42 @@ Derive the lateral surface area of a right circular cylinder of radius $R$
 and height $h$: $A(S)=2\pi Rh$.
 \end{example}
 \begin{solution}
-\step{1}{Parametrize.} Put the base on $z=0$ centred at the origin and the
-top on $z=h$. Every horizontal cross-section is a circle of radius $R$, so
-with $u$ the angle and $v$ the height,
+\step{1}{Parametrize.} A cylinder is not a graph $z=g(x,y)$ (it is
+vertical), so use the angle and the height as parameters. Put the base on
+$z=0$ and the top on $z=h$. Every horizontal slice is a circle of radius $R$:
 \[
-  \vr(u,v)=\ip{R\cos u,\ R\sin u,\ v},\qquad
-  D=\{(u,v):0\le u\le2\pi,\ 0\le v\le h\}.
+  \vr(u,v)=\ip{R\cos u,\ R\sin u,\ v},\qquad u=\text{angle},\ v=\text{height}.
 \]
+\step{2}{Bounds.} The angle goes once around: $0\le u\le2\pi$. The height goes
+from the base to the top: $0\le v\le h$.
 
-\step{2}{Cross product.}
-$\vr_u=\ip{-R\sin u,\,R\cos u,\,0}$ and $\vr_v=\ip{0,0,1}$, so
+\step{3}{Cross product.}
+$\vr_u=\ip{-R\sin u,\,R\cos u,\,0}$ and $\vr_v=\ip{0,0,1}$:
+\begin{align*}
+  \vr_u\times\vr_v&=\vi\bigl(R\cos u\cdot1-0\cdot0\bigr)-\vj\bigl(-R\sin u\cdot1-0\cdot0\bigr)+\vk\bigl(-R\sin u\cdot0-R\cos u\cdot0\bigr)\\
+  &=\ip{R\cos u,\ R\sin u,\ 0},\qquad
+  \norm{\vr_u\times\vr_v}=\sqrt{R^2\cos^2u+R^2\sin^2u}=R .
+\end{align*}
+
+\step{4}{Integrate.}
 \[
-  \vr_u\times\vr_v=
-  \begin{vmatrix}\vi&\vj&\vk\\-R\sin u&R\cos u&0\\0&0&1\end{vmatrix}
-  =\ip{R\cos u,\,R\sin u,\,0},\qquad \norm{\vr_u\times\vr_v}=R .
+  A(S)=\int_0^h\!\!\int_0^{2\pi}R\,\dd u\,\dd v=\int_0^h\Bigl[Ru\Bigr]_0^{2\pi}\dd v
+      =\int_0^h2\pi R\,\dd v=\Bigl[2\pi Rv\Bigr]_0^h=2\pi Rh .
 \]
-
-\step{3}{Integrate.}
-$A(S)=\int_0^h\!\int_0^{2\pi}R\,\dd u\,\dd v=R\cdot2\pi\cdot h=2\pi Rh$.
 \finalans{$2\pi Rh$.}
 \end{solution}
 
-\subsection{Scalar surface integrals}
-
-An ordinary integral runs over an interval, a double integral over a flat
-region $D$, and a surface integral over a (possibly curved) surface $S$.
-Surface \emph{area} measures how much surface there is; a scalar surface
-integral measures how much of a quantity $f$ is spread over it.
-
-\begin{definition}[Surface integral of a scalar field]
-If $S$ is given by $\vr(u,v)$, $(u,v)\in D$, and $f$ is continuous on $S$,
-\[
-  \iint_S f(x,y,z)\dS=\iint_D f(\vr(u,v))\,\norm{\vr_u\times\vr_v}\dA,
-  \qquad \dS=\norm{\vr_u\times\vr_v}\dA .
-\]
-For a graph $z=g(x,y)$:
-$\displaystyle\iint_S f\dS=\iint_D f\bigl(x,y,g(x,y)\bigr)\sqrt{1+z_x^2+z_y^2}\dA$.
-\end{definition}
+% ---------------------------------------------------------------------
+\subsection{Official examples: scalar surface integrals}
 
 \begin{example}[Official Example 4.3]\label{ex:4-3}
 Evaluate $\displaystyle\iint_S xz\dS$, where $S$ is the boundary of the region
 enclosed by the cylinder $y^2+z^2=9$ and the planes $x=0$ and $x+y=5$.
 \end{example}
 \begin{solution}
-The cylinder's axis is the $x$-axis. The closed surface $S$ has three parts:
+\step{0}{Picture.} $y^2+z^2=9$ has no $x$ in it, so it is a cylinder of radius
+$3$ lying along the \textbf{$x$-axis}. It is cut by the wall $x=0$ on one end
+and the slanted wall $x=5-y$ on the other. The closed surface has three parts:
 \[
   S_1:\ x=0,\ y^2+z^2\le9;\qquad
   S_2:\ y^2+z^2=9,\ 0\le x\le5-y;\qquad
@@ -120,66 +163,65 @@ The cylinder's axis is the $x$-axis. The closed surface $S$ has three parts:
 \]
 By additivity, $\iint_S=\iint_{S_1}+\iint_{S_2}+\iint_{S_3}$.
 
-\step{1}{$S_1$ (the disk on $x=0$).} $x=0$ on all of $S_1$, so the
-integrand is $0$: $\iint_{S_1}xz\dS=0$.
+\step{1}{$S_1$ (the disk on $x=0$).} On $S_1$, $x=0$, so $xz=0$ and
+$\iint_{S_1}xz\dS=\iint_{S_1}0\dS=0$.
 
-\step{2}{$S_2$ (the cylinder wall).} Use $x=u$ and the angle $v$ around
-the $x$-axis:
+\step{2}{$S_2$ (the cylinder wall).}
+\textit{Parametrization:} the cylinder goes around the $x$-axis, so use $x$
+itself and the angle $v$ in the $yz$-plane:
 \[
-  \vr(u,v)=\ip{u,\,3\cos v,\,3\sin v},\qquad 0\le v\le2\pi,\ 0\le u\le5-3\cos v .
+  \vr(u,v)=\ip{u,\ 3\cos v,\ 3\sin v}\qquad(x=u,\ y=3\cos v,\ z=3\sin v).
 \]
-$\vr_u=\ip{1,0,0}$, $\vr_v=\ip{0,-3\sin v,3\cos v}$, so
-$\vr_u\times\vr_v=\ip{0,-3\cos v,-3\sin v}$ and $\norm{\vr_u\times\vr_v}=3$.
-With $xz=u\cdot3\sin v$:
-\[
-  \iint_{S_2}xz\dS=\int_0^{2\pi}\!\!\int_0^{5-3\cos v}(3u\sin v)(3)\,\dd u\,\dd v
-  =9\int_0^{2\pi}\sin v\cdot\frac{(5-3\cos v)^2}{2}\,\dd v .
-\]
-Substitute $w=5-3\cos v$, $\dd w=3\sin v\,\dd v$: when $v=0$, $w=2$ and when
-$v=2\pi$, $w=2$. The limits are equal, so the integral is $0$.
+\textit{Bounds:} the angle goes all the way around, $0\le v\le2\pi$. Along
+the wall, $x$ runs from the wall $x=0$ to the slanted wall $x=5-y=5-3\cos v$.
+So $0\le u\le5-3\cos v$.
 
-\step{3}{$S_3$ (the slanted plane).} Write $x=5-y=g(y,z)$ over the disk
-$D=\{(y,z):y^2+z^2\le9\}$ in the $yz$-plane. Then $g_y=-1$, $g_z=0$ and
-$\dS=\sqrt{1+1+0}\dA=\sqrt2\dA$:
-\[
-  \iint_{S_3}xz\dS=\sqrt2\iint_D(5-y)z\dA=\sqrt2\iint_D(5z-yz)\dA .
-\]
-In polar coordinates $y=r\cos\theta$, $z=r\sin\theta$, $0\le r\le3$,
-$0\le\theta\le2\pi$:
+\textit{Cross product:} $\vr_u=\ip{1,0,0}$, $\vr_v=\ip{0,-3\sin v,3\cos v}$,
 \begin{align*}
-  \sqrt2\int_0^{2\pi}\!\!\int_0^3\bigl(5r^2\sin\theta-r^3\sin\theta\cos\theta\bigr)\dd r\,\dd\theta
-  &=\sqrt2\Bigl[45\int_0^{2\pi}\sin\theta\,\dd\theta-\frac{81}{4}\int_0^{2\pi}\sin\theta\cos\theta\,\dd\theta\Bigr]\\
-  &=0,
+  \vr_u\times\vr_v&=\vi\bigl(0\cdot3\cos v-0\cdot(-3\sin v)\bigr)-\vj\bigl(1\cdot3\cos v-0\bigr)+\vk\bigl(1\cdot(-3\sin v)-0\bigr)\\
+  &=\ip{0,\,-3\cos v,\,-3\sin v},
 \end{align*}
-since both $\theta$-integrals over a full period are $0$.
+so $\norm{\vr_u\times\vr_v}=\sqrt{9\cos^2v+9\sin^2v}=3$.
+
+\textit{Integrand:} $xz=u\cdot3\sin v$. Hence
+\begin{align*}
+  \iint_{S_2}xz\dS&=\int_0^{2\pi}\!\!\int_0^{5-3\cos v}(3u\sin v)(3)\,\dd u\,\dd v
+  =\int_0^{2\pi}9\sin v\Bigl[\frac{u^2}{2}\Bigr]_0^{5-3\cos v}\dd v\\
+  &=\int_0^{2\pi}\frac92\sin v\,(5-3\cos v)^2\,\dd v .
+\end{align*}
+Let $w=5-3\cos v$, $\dd w=3\sin v\,\dd v$, so $\sin v\,\dd v=\frac13\dd w$.
+Limits: $v=0\Rightarrow w=5-3=2$; $v=2\pi\Rightarrow w=5-3=2$.
+\[
+  \frac92\cdot\frac13\int_2^2w^2\,\dd w=0\qquad\text{(the two limits are equal).}
+\]
+
+\step{3}{$S_3$ (the slanted plane $x+y=5$).}
+\textit{Parametrization:} solve for $x$: $x=5-y=g(y,z)$, a graph over the
+$yz$-plane. Its shadow on the $yz$-plane is the inside of the cylinder:
+$D=\{(y,z):y^2+z^2\le9\}$.
+
+$\dS=\sqrt{1+g_y^2+g_z^2}\dA=\sqrt{1+(-1)^2+0^2}\dA=\sqrt2\dA$. Replacing $x$ by
+$5-y$:
+\[
+  \iint_{S_3}xz\dS=\iint_D(5-y)z\sqrt2\dA=\sqrt2\iint_D(5z-yz)\dA .
+\]
+\textit{Bounds:} $D$ is a disk of radius $3$ in the $yz$-plane, so use polar
+coordinates there: $y=r\cos\theta$, $z=r\sin\theta$, $0\le r\le3$,
+$0\le\theta\le2\pi$, $\dA=r\,\dd r\,\dd\theta$.
+\begin{align*}
+  \sqrt2\int_0^{2\pi}\!\!\int_0^3\bigl(5r\sin\theta-r^2\cos\theta\sin\theta\bigr)r\,\dd r\,\dd\theta
+  &=\sqrt2\int_0^{2\pi}\Bigl[\frac{5r^3}{3}\sin\theta-\frac{r^4}{4}\cos\theta\sin\theta\Bigr]_0^3\dd\theta\\
+  &=\sqrt2\int_0^{2\pi}\Bigl(45\sin\theta-\frac{81}{4}\sin\theta\cos\theta\Bigr)\dd\theta\\
+  &=\sqrt2\Bigl[-45\cos\theta-\frac{81}{8}\sin^2\theta\Bigr]_0^{2\pi}\\
+  &=\sqrt2\bigl[(-45-0)-(-45-0)\bigr]=0 .
+\end{align*}
 
 \step{4}{Combine.} $\iint_S xz\dS=0+0+0=0$.
 \finalans{$0$.}
 \end{solution}
 
-\begin{remark}[Symmetry check]
-The solid is symmetric under $z\mapsto-z$ and the integrand $xz$ is odd in
-$z$, so the total had to be $0$. Spotting this first saves the whole
-computation, but on an exam show at least the symmetry argument.
-\end{remark}
-
-\subsection{Flux (surface integrals of vector fields)}
-
-\begin{definition}[Flux integral]
-If $\vF$ is continuous on an oriented surface $S$ with unit normal $\vn$,
-\[
-  \iint_S\vF\cdot\dvS=\iint_S\vF\cdot\vn\dS .
-\]
-For $\vr(u,v)$ with $\vn=\dfrac{\vr_u\times\vr_v}{\norm{\vr_u\times\vr_v}}$
-(when this agrees with the given orientation),
-\[
-  \iint_S\vF\cdot\dvS
-  =\iint_D\vF(\vr(u,v))\cdot\frac{\vr_u\times\vr_v}{\norm{\vr_u\times\vr_v}}\,\norm{\vr_u\times\vr_v}\dA
-  =\iint_D\vF(\vr(u,v))\cdot(\vr_u\times\vr_v)\dA .
-\]
-If $\vr_u\times\vr_v$ points the wrong way, use $\vr_v\times\vr_u$ (or put a
-minus sign in front).
-\end{definition}
+% ---------------------------------------------------------------------
+\subsection{Official example: flux}
 
 \begin{example}[Official Example 4.4]\label{ex:4-4}
 Evaluate $\displaystyle\iint_S\vF\cdot\dvS$ for $\vF=\ip{xy,\,yz,\,zx}$, where
@@ -187,43 +229,162 @@ $S$ is the part of the paraboloid $z=4-x^2-y^2$ above the square
 $0\le x\le1$, $0\le y\le1$, with upward orientation.
 \end{example}
 \begin{solution}
-\step{1}{Parametrize.} $\vr(x,y)=\ip{x,\,y,\,4-x^2-y^2}$ over
-$D=[0,1]\times[0,1]$. On $S$,
-$\vF=\ip{xy,\ y(4-x^2-y^2),\ x(4-x^2-y^2)}$.
+\step{1}{Parametrize.} $\vr(x,y)=\ip{x,\,y,\,4-x^2-y^2}$.
 
-\step{2}{Normal and orientation.}
-$\vr_x=\ip{1,0,-2x}$, $\vr_y=\ip{0,1,-2y}$, so
+\step{2}{Bounds.} ``Above the square'' means the shadow is the square:
+$0\le x\le1$, $0\le y\le1$.
+
+\step{3}{Normal.} $\vr_x=\ip{1,0,-2x}$, $\vr_y=\ip{0,1,-2y}$:
 \[
-  \vr_x\times\vr_y=\begin{vmatrix}\vi&\vj&\vk\\1&0&-2x\\0&1&-2y\end{vmatrix}
+  \vr_x\times\vr_y=\vi\bigl(0\cdot(-2y)-(-2x)\cdot1\bigr)-\vj\bigl(1\cdot(-2y)-(-2x)\cdot0\bigr)+\vk\bigl(1\cdot1-0\cdot0\bigr)
   =\ip{2x,\,2y,\,1}.
 \]
-Its $z$-component is $+1>0$, so it points up, as required.
+(Same as $\ip{-g_x,-g_y,1}$ with $g_x=-2x$, $g_y=-2y$.)
 
-\step{3}{Dot product.}
+\step{4}{Orientation.} The $z$-component is $+1>0$: it points \textbf{up}, as
+required. Keep it.
+
+\step{5}{Dot product.} On $S$, $z=4-x^2-y^2$, so
+$\vF=\ip{xy,\ y(4-x^2-y^2),\ x(4-x^2-y^2)}$ and
 \begin{align*}
-  \vF\cdot(\vr_x\times\vr_y)
-  &=2x^2y+2y^2(4-x^2-y^2)+x(4-x^2-y^2)\\
+  \vF\cdot(\vr_x\times\vr_y)&=2x\cdot xy+2y\cdot y(4-x^2-y^2)+1\cdot x(4-x^2-y^2)\\
   &=2x^2y+8y^2-2x^2y^2-2y^4+4x-x^3-xy^2 .
 \end{align*}
 
-\step{4}{Integrate term by term over the unit square.}
-Using $\int_0^1x^n\,\dd x=\frac1{n+1}$ in each variable:
+\step{6}{Integrate.} Inner integral in $x$ (treat $y$ as a constant):
+\begin{align*}
+  \int_0^1(\cdots)\,\dd x&=\Bigl[\frac{2x^3y}{3}+8y^2x-\frac{2x^3y^2}{3}-2y^4x+2x^2-\frac{x^4}{4}-\frac{x^2y^2}{2}\Bigr]_0^1\\
+  &=\frac{2y}{3}+8y^2-\frac{2y^2}{3}-2y^4+2-\frac14-\frac{y^2}{2}
+   =\frac{2y}{3}+\frac{41}{6}y^2-2y^4+\frac74 ,
+\end{align*}
+using $8-\frac23-\frac12=\frac{48-4-3}{6}=\frac{41}{6}$. Outer integral in $y$:
 \[
-  \tfrac13+\tfrac83-\tfrac29-\tfrac25+2-\tfrac14-\tfrac16
-  =5-\Bigl(\tfrac{40+72+45+30}{180}\Bigr)=5-\tfrac{187}{180}=\tfrac{713}{180}.
+  \int_0^1\Bigl(\frac{2y}{3}+\frac{41}{6}y^2-2y^4+\frac74\Bigr)\dd y
+  =\Bigl[\frac{y^2}{3}+\frac{41y^3}{18}-\frac{2y^5}{5}+\frac{7y}{4}\Bigr]_0^1
+  =\frac13+\frac{41}{18}-\frac25+\frac74 .
 \]
+With denominator $180$: $\frac{60+410-72+315}{180}=\frac{713}{180}$.
 \finalans{$\dfrac{713}{180}$.}
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Examples from the group slides}
+
+\begin{example}[Group slides 6.4.2: paraboloid area]\label{ex:6.4.2}
+Find the area of the part of the paraboloid $z=x^2+y^2$ that lies under the
+plane $z=9$.
+\end{example}
+\begin{solution}
+\step{1}{Graph.} $z=g(x,y)=x^2+y^2$.
+
+\step{2}{Shadow $D$.} The bowl reaches the lid $z=9$ where $x^2+y^2=9$, a
+circle of radius $3$. Below the lid the bowl sits over the disk
+$x^2+y^2\le9$. In polar: $0\le r\le3$, $0\le\theta\le2\pi$.
+
+\step{3}{$\dS$.} $z_x=2x$, $z_y=2y$:
+$\dS=\sqrt{1+4x^2+4y^2}\dA=\sqrt{1+4r^2}\,r\,\dd r\,\dd\theta$.
+
+\step{5}{Integrate.}
+\[
+  A(S)=\int_0^{2\pi}\!\!\int_0^3\sqrt{1+4r^2}\,r\,\dd r\,\dd\theta .
+\]
+Inner: $w=1+4r^2$, $\dd w=8r\,\dd r$; $r=0\Rightarrow w=1$, $r=3\Rightarrow w=37$:
+\[
+  \int_0^3\sqrt{1+4r^2}\,r\,\dd r=\frac18\int_1^{37}w^{1/2}\,\dd w=\frac18\cdot\frac23\Bigl[w^{3/2}\Bigr]_1^{37}
+  =\frac{37\sqrt{37}-1}{12}.
+\]
+Outer: $\int_0^{2\pi}\frac{37\sqrt{37}-1}{12}\,\dd\theta=\frac{37\sqrt{37}-1}{12}\cdot2\pi$.
+\finalans{$\dfrac{\pi}{6}\bigl(37\sqrt{37}-1\bigr)\approx117.3$.}
+\end{solution}
+
+\begin{example}[Group slides 6.4.4]\label{ex:6.4.4}
+Evaluate $\displaystyle\iint_S y\dS$, where $S$ is the surface $z=x+y^2$,
+$0\le x\le1$, $0\le y\le2$.
+\end{example}
+\begin{solution}
+\step{1--2}{} $z=g(x,y)=x+y^2$ over the rectangle $0\le x\le1$, $0\le y\le2$
+(the bounds are given).
+
+\step{3}{$\dS$.} $z_x=1$, $z_y=2y$:
+$\dS=\sqrt{1+1+4y^2}\dA=\sqrt{2+4y^2}\dA$.
+
+\step{4}{} $f=y$ has no $z$ to replace.
+
+\step{5}{Integrate.}
+\[
+  \iint_S y\dS=\int_0^1\!\!\int_0^2y\sqrt{2+4y^2}\,\dd y\,\dd x .
+\]
+Inner: $w=2+4y^2$, $\dd w=8y\,\dd y$; $y=0\Rightarrow w=2$, $y=2\Rightarrow w=18$:
+\[
+  \int_0^2y\sqrt{2+4y^2}\,\dd y=\frac18\cdot\frac23\Bigl[w^{3/2}\Bigr]_2^{18}
+  =\frac{1}{12}\bigl(18\sqrt{18}-2\sqrt2\bigr)=\frac{1}{12}\bigl(54\sqrt2-2\sqrt2\bigr)=\frac{52\sqrt2}{12}=\frac{13\sqrt2}{3},
+\]
+using $\sqrt{18}=3\sqrt2$. Outer: $\int_0^1\frac{13\sqrt2}{3}\,\dd x=\frac{13\sqrt2}{3}$.
+\finalans{$\dfrac{13\sqrt2}{3}$.}
+\end{solution}
+
+\begin{example}[Group slides: practice problem]\label{ex:surf-prac}
+Evaluate $\displaystyle\iint_S(z+3y-x^2)\dS$, where $S$ is the part of
+$z=2-3y+x^2$ over the triangle with vertices $(0,0)$, $(2,0)$, $(2,-4)$.
+\end{example}
+\begin{solution}
+\step{1}{} $z=g(x,y)=2-3y+x^2$.
+
+\step{2}{Bounds.} Edges of the triangle: top edge $y=0$ (from $(0,0)$ to
+$(2,0)$), right edge $x=2$, and the slanted edge from $(0,0)$ to $(2,-4)$,
+slope $\frac{-4}{2}=-2$, so $y=-2x$. A vertical strip at $x$ starts at the
+bottom $y=-2x$ and ends at the top $y=0$; $x$ goes from $0$ to $2$:
+$D=\{0\le x\le2,\ -2x\le y\le0\}$.
+
+\step{3}{$\dS$.} $z_x=2x$, $z_y=-3$: $\dS=\sqrt{1+4x^2+9}\dA=\sqrt{4x^2+10}\dA$.
+
+\step{4}{Replace $z$.} $z+3y-x^2=(2-3y+x^2)+3y-x^2=2$.
+
+\step{5}{Integrate.}
+\[
+  \int_0^2\!\!\int_{-2x}^0 2\sqrt{4x^2+10}\,\dd y\,\dd x
+  =\int_0^2 2\sqrt{4x^2+10}\Bigl[y\Bigr]_{-2x}^0\dd x=\int_0^2 4x\sqrt{4x^2+10}\,\dd x .
+\]
+$w=4x^2+10$, $\dd w=8x\,\dd x$ so $4x\,\dd x=\frac12\dd w$; $x=0\Rightarrow w=10$,
+$x=2\Rightarrow w=26$:
+\[
+  \frac12\int_{10}^{26}w^{1/2}\,\dd w=\frac12\cdot\frac23\Bigl[w^{3/2}\Bigr]_{10}^{26}=\frac13\bigl(26^{3/2}-10^{3/2}\bigr).
+\]
+\finalans{$\dfrac13\bigl(26\sqrt{26}-10\sqrt{10}\bigr)\approx33.65$.}
+\end{solution}
+
+\begin{example}[Group slides: flux through a paraboloid cap]\label{ex:flux-bridge}
+Find the upward flux of $\vF=\ip{x,\,y,\,z}$ across $z=4-x^2-y^2$, $z\ge0$.
+\end{example}
+\begin{solution}
+\step{1}{} $\vr(x,y)=\ip{x,y,4-x^2-y^2}$.
+
+\step{2}{Bounds.} $z\ge0$ means $4-x^2-y^2\ge0$, i.e.\ $x^2+y^2\le4$: the
+disk of radius $2$. Polar: $0\le r\le2$, $0\le\theta\le2\pi$.
+
+\step{3--4}{Normal.} $g_x=-2x$, $g_y=-2y$, so
+$\vr_x\times\vr_y=\ip{-g_x,-g_y,1}=\ip{2x,2y,1}$; $z$-component $1>0$, upward. \checkok
+
+\step{5}{Dot product.} With $z=4-x^2-y^2$:
+\[
+  \ip{x,\ y,\ 4-x^2-y^2}\cdot\ip{2x,2y,1}=2x^2+2y^2+4-x^2-y^2=4+x^2+y^2=4+r^2 .
+\]
+\step{6}{Integrate.}
+\[
+  \int_0^{2\pi}\!\!\int_0^2(4+r^2)\,r\,\dd r\,\dd\theta
+  =\int_0^{2\pi}\Bigl[2r^2+\frac{r^4}{4}\Bigr]_0^2\dd\theta=\int_0^{2\pi}(8+4)\,\dd\theta=12\cdot2\pi=24\pi .
+\]
+\finalans{$24\pi$.}
 \end{solution}
 
 \subsection{Exam notes for surfaces}
 \begin{itemize}
-  \item Scalar integrals ($A(S)$, $\iint f\dS$) use the \emph{length}
-        $\norm{\vr_u\times\vr_v}$; flux uses the \emph{vector}
-        $\vr_u\times\vr_v$, with its direction checked.
-  \item For a graph $z=g(x,y)$ the upward normal is $\ip{-g_x,-g_y,1}$
-        (here $\ip{2x,2y,1}$ because $g_x=-2x$).
-  \item When a piece of a closed surface lies in a plane $x=0$ (or $y=0$,
-        $z=0$) and the integrand contains that variable, it contributes $0$.
-  \item Project onto the coordinate plane where the surface is a graph:
-        $x=5-y$ projects onto the $yz$-plane.
+  \item Always \textbf{replace $z$ by $g(x,y)$} before integrating over $D$;
+        a double integral over $D$ may only contain $x,y$ (or $r,\theta$).
+  \item Area and $\iint f\dS$: length (square root). Flux: vector (no root),
+        orientation checked.
+  \item A piece of a closed surface that lies in $x=0$ contributes $0$ when the
+        integrand has a factor $x$.
+  \item $y^2+z^2=9$ is a cylinder along the $x$-axis: angle in the $yz$-plane,
+        $x$ as the length.
 \end{itemize}

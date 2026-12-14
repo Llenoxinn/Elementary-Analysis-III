@@ -7,8 +7,8 @@ uses the \emph{vector} $\vr_u\times\vr_v$ with its direction checked.
 \practice{4.1}{like Ex.~4.1} Find the area of the part of the plane
 $z=1+3x+2y$ that lies above the triangle with vertices $(0,0)$, $(0,1)$, $(2,1)$.
 
-\practice{4.2}{graph + polar} Find the area of the part of the paraboloid
-$z=x^2+y^2$ that lies under the plane $z=9$.
+\practice{4.2}{graph + polar} Evaluate $\displaystyle\iint_S(x^2+y^2)\dS$, where $S$
+is the cone $z=\sqrt{x^2+y^2}$, $0\le z\le1$.
 
 \practice{4.3}{like Ex.~4.2, parametric} Find the area of the part of the
 sphere $x^2+y^2+z^2=4$ that lies above the plane $z=1$.
@@ -16,8 +16,8 @@ sphere $x^2+y^2+z^2=4$ that lies above the plane $z=1$.
 \practice{4.4}{like Ex.~4.2, parametric} Find the area of the helicoid
 $\vr(u,v)=\ip{u\cos v,\,u\sin v,\,v}$, $0\le u\le1$, $0\le v\le\pi$.
 
-\practice{4.5}{like Ex.~4.3} Evaluate $\displaystyle\iint_S y\dS$, where $S$ is
-the surface $z=x+y^2$, $0\le x\le1$, $0\le y\le2$.
+\practice{4.5}{like Ex.~4.1 and 4.3} Evaluate $\displaystyle\iint_S x\dS$, where $S$ is
+the part of the plane $x+y+z=1$ in the first octant.
 
 \practice{4.6}{scalar, sphere} Evaluate $\displaystyle\iint_S z\dS$, where $S$ is
 the hemisphere $x^2+y^2+z^2=9$, $z\ge0$.
@@ -35,9 +35,9 @@ $\displaystyle\iint_S z\dS$, where $S$ is the boundary of the solid cylinder
 $x^2+y^2\le1$, $0\le z\le2$ (side, top and bottom).
 
 \begin{keybox}{Answers}
-4.1~$\sqrt{14}$ \quad 4.2~$\frac{\pi}{6}(37\sqrt{37}-1)$ \quad 4.3~$4\pi$ \quad
+4.1~$\sqrt{14}$ \quad 4.2~$\frac{\sqrt2\,\pi}{2}$ \quad 4.3~$4\pi$ \quad
 4.4~$\frac{\pi}{2}\bigl(\sqrt2+\ln(1+\sqrt2)\bigr)$ \quad
-4.5~$\frac{13\sqrt2}{3}$ \quad 4.6~$27\pi$ \quad 4.7~$8\pi$ \quad
+4.5~$\frac{\sqrt3}{6}$ \quad 4.6~$27\pi$ \quad 4.7~$8\pi$ \quad
 4.8~$\frac{4\pi}{3}$ \quad 4.9~$6\pi$
 \end{keybox}
 
@@ -53,15 +53,22 @@ $D=\{(x,y):0\le y\le1,\ 0\le x\le2y\}$. Thus
 Alternatively, $A(S)=\sqrt{14}\,A(D)=\sqrt{14}\cdot\frac12(2)(1)$.
 \finalans{$\sqrt{14}$.}
 
-\soln{4.2}{surface area, graph, then polar}
-$z_x=2x$, $z_y=2y$, so $\sqrt{1+z_x^2+z_y^2}=\sqrt{1+4x^2+4y^2}$.
-The paraboloid meets $z=9$ where $x^2+y^2=9$, so $D$ is the disk of radius $3$.
-In polar coordinates,
-\[ A(S)=\int_0^{2\pi}\!\!\int_0^3\sqrt{1+4r^2}\,r\,\dd r\,\dd\theta . \]
-Let $w=1+4r^2$, $\dd w=8r\,\dd r$ ($w$ from $1$ to $37$):
-\[ \int_0^3\sqrt{1+4r^2}\,r\,\dd r=\frac18\cdot\frac23\Bigl[w^{3/2}\Bigr]_1^{37}=\frac{37\sqrt{37}-1}{12}. \]
-Multiply by $\int_0^{2\pi}\dd\theta=2\pi$.
-\finalans{$\dfrac{\pi}{6}\bigl(37\sqrt{37}-1\bigr)$.}
+\soln{4.2}{scalar surface integral, graph, then polar}
+\textbf{Step 1: Graph.} $z=g(x,y)=\sqrt{x^2+y^2}$ (in polar, $z=r$).
+
+\textbf{Step 2: Shadow.} $0\le z\le1$ means $0\le r\le1$: the unit disk,
+$0\le r\le1$, $0\le\theta\le2\pi$.
+
+\textbf{Step 3: $\dS$.} $z_x=\dfrac{x}{\sqrt{x^2+y^2}}$,
+$z_y=\dfrac{y}{\sqrt{x^2+y^2}}$, so
+\[ 1+z_x^2+z_y^2=1+\frac{x^2+y^2}{x^2+y^2}=2,\qquad \dS=\sqrt2\,\dA . \]
+
+\textbf{Step 4: Integrand.} $x^2+y^2=r^2$ (no $z$ to replace).
+
+\textbf{Step 5: Integrate} ($\dA=r\,\dd r\,\dd\theta$):
+\[ \int_0^{2\pi}\!\!\int_0^1 r^2\sqrt2\,r\,\dd r\,\dd\theta
+   =\sqrt2\int_0^{2\pi}\Bigl[\frac{r^4}{4}\Bigr]_0^1\dd\theta=\sqrt2\int_0^{2\pi}\frac14\,\dd\theta=\sqrt2\cdot\frac14\cdot2\pi . \]
+\finalans{$\dfrac{\sqrt2\,\pi}{2}$.}
 
 \soln{4.3}{surface area, general parametric}
 Parametrize the sphere of radius $2$ with spherical angles:
@@ -91,13 +98,20 @@ $\int_0^1\sqrt{1+u^2}\,\dd u=\frac12\bigl(\sqrt2+\ln(1+\sqrt2)\bigr)$.
 \finalans{$\dfrac{\pi}{2}\bigl(\sqrt2+\ln(1+\sqrt2)\bigr)\approx3.61$.}
 
 \soln{4.5}{scalar surface integral, graph}
-$z=x+y^2$: $z_x=1$, $z_y=2y$, so $\dS=\sqrt{1+1+4y^2}\dA=\sqrt{2+4y^2}\dA$. Then
-\[ \iint_S y\dS=\int_0^1\!\!\int_0^2 y\sqrt{2+4y^2}\,\dd y\,\dd x . \]
-Let $w=2+4y^2$, $\dd w=8y\,\dd y$ ($w$ from $2$ to $18$):
-\[ \int_0^2y\sqrt{2+4y^2}\,\dd y=\frac18\cdot\frac23\Bigl[w^{3/2}\Bigr]_2^{18}
-   =\frac{18\sqrt{18}-2\sqrt2}{12}=\frac{54\sqrt2-2\sqrt2}{12}=\frac{13\sqrt2}{3}. \]
-The $x$-integral contributes $\int_0^1\dd x=1$.
-\finalans{$\dfrac{13\sqrt2}{3}$.}
+\textbf{Step 1: Graph.} $z=g(x,y)=1-x-y$.
+
+\textbf{Step 2: Shadow.} First octant: $x,y,z\ge0$. $z\ge0$ means $x+y\le1$.
+So $D$ is the triangle with corners $(0,0)$, $(1,0)$, $(0,1)$. A vertical
+strip at $x$ goes from $y=0$ up to the line $y=1-x$; $x$ goes from $0$ to $1$.
+
+\textbf{Step 3: $\dS$.} $z_x=-1$, $z_y=-1$: $\dS=\sqrt{1+1+1}\dA=\sqrt3\dA$.
+
+\textbf{Step 4: Integrand.} $f=x$ (no $z$).
+
+\textbf{Step 5: Integrate.}
+\[ \int_0^1\!\!\int_0^{1-x}x\sqrt3\,\dd y\,\dd x=\sqrt3\int_0^1 x\Bigl[y\Bigr]_0^{1-x}\dd x
+   =\sqrt3\int_0^1(x-x^2)\,\dd x=\sqrt3\Bigl[\frac{x^2}{2}-\frac{x^3}{3}\Bigr]_0^1=\sqrt3\Bigl(\frac12-\frac13\Bigr). \]
+\finalans{$\dfrac{\sqrt3}{6}$.}
 
 \soln{4.6}{scalar surface integral, sphere}
 $\vr(\phi,\theta)=\ip{3\sin\phi\cos\theta,\,3\sin\phi\sin\theta,\,3\cos\phi}$,
@@ -141,7 +155,11 @@ By additivity, $\iint_S=\iint_{S_1}+\iint_{S_2}+\iint_{S_3}$.
 
 \textbf{$S_1$:} $z=0$ throughout, so $\iint_{S_1}z\dS=0$.
 
-\textbf{$S_2$:} $z=2$ throughout, so $\iint_{S_2}z\dS=2\iint_{S_2}1\dS=2\cdot A(S_2)=2\pi$.
+\textbf{$S_2$:} the flat top disk $z=2$, $x^2+y^2\le1$. As a graph $z=2$:
+$z_x=z_y=0$, so $\dS=\dA$, and $z=2$ throughout. Polar ($0\le r\le1$,
+$0\le\theta\le2\pi$):
+\[ \iint_{S_2}z\dS=\int_0^{2\pi}\!\!\int_0^1 2\,r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[r^2\Bigr]_0^1\dd\theta=\int_0^{2\pi}1\,\dd\theta=2\pi . \]
+(Shortcut: $z=2$ constant $\Rightarrow$ $2\cdot A(S_2)=2\pi$.)
 
 \textbf{$S_3$:} as in Example~\ref{ex:4-2} with $R=1$, $\vr(u,v)=\ip{\cos u,\sin u,v}$,
 $0\le u\le2\pi$, $0\le v\le2$, and $\norm{\vr_u\times\vr_v}=1$. With $z=v$:

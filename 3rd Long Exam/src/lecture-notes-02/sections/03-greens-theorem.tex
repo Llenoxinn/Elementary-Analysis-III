@@ -2,6 +2,11 @@
 \section{Green's Theorem}\label{ch:green}
 % =====================================================================
 
+Green's Theorem turns a line integral around a closed curve $C$ in the
+$xy$-plane into a double integral over the region $D$ inside it. Instead of
+walking around the boundary piece by piece, we add up the ``spin''
+$Q_x-P_y$ over the inside.
+
 \begin{theorem}[Green's Theorem]\label{thm:green}
 Let $C$ be a positively oriented, piecewise-smooth, simple closed curve in
 the plane and let $D$ be the region bounded by $C$. If $P$ and $Q$ have
@@ -9,81 +14,87 @@ continuous partial derivatives on an open region that contains $D$, then
 \[
   \oint_C P\,\dd x+Q\,\dd y=\iint_D\bigl(Q_x-P_y\bigr)\dA .
 \]
+If $C$ is traversed \textbf{clockwise}, put a minus sign:
+$\oint_C P\,\dd x+Q\,\dd y=-\iint_D(Q_x-P_y)\dA$.
 \end{theorem}
 
-\begin{keybox}{Checklist before using Green (``CSPO'')}
+\begin{keybox}{CSPO checklist (group slides)}
 \begin{enumerate}
   \item \textbf{C}losed: the curve ends where it starts.
-  \item \textbf{S}imple: it does not cross itself.
-  \item \textbf{P}iecewise smooth, and $P,Q$ have continuous partials on
-        \emph{all} of $D$ (no holes, no division by zero inside).
-  \item \textbf{O}rientation: positive means counterclockwise, region on the
-        left. If $C$ is clockwise, use
-        $\oint_C=-\iint_D(Q_x-P_y)\dA$.
+  \item \textbf{S}imple: it does not cross itself (no figure-eights).
+  \item \textbf{P}iecewise smooth: made of finitely many smooth pieces
+        (polygon corners are fine).
+  \item \textbf{O}rientation: positive = counterclockwise = region on your
+        \emph{left} as you walk.
 \end{enumerate}
+Plus: $P$ and $Q$ have continuous partial derivatives on all of $D$ (no
+division by zero inside).
 \end{keybox}
 
-\subsection{Green's Theorem forward: line integral $\to$ double integral}
+\begin{strategy}{Solving process (Green's Theorem)}
+\begin{enumerate}
+  \item[\textbf{1.}] Identify $P$ (the thing with $\dd x$) and $Q$ (with $\dd y$).
+  \item[\textbf{2.}] Check CSPO and smoothness. Decide the orientation: CCW $\to$ $+$, CW $\to$ $-$.
+  \item[\textbf{3.}] Compute $Q_x$, $P_y$ and the spin $Q_x-P_y$.
+  \item[\textbf{4.}] Draw $D$ and write its bounds (Type I, Type II or polar;
+        Section~\ref{sec:bounds2d}).
+  \item[\textbf{5.}] Integrate the spin over $D$, inner integral first.
+\end{enumerate}
+\end{strategy}
+
+\subsection{Official examples}
 
 \begin{example}[Official Example 2.1]\label{ex:2-1}
 Evaluate $\displaystyle\int_C\vF\cdot\dr$, where $\vF(x,y)=\ip{x+2y,\,x^2}$ and
 $C$ consists of the line segments from $(0,0)$ to $(2,1)$, $(2,1)$ to
-$(3,0)$, and $(3,0)$ to $(0,0)$, using Green's Theorem.
-(This is Example~\ref{ex:1-2} again; see Figure~\ref{fig:triangle}.)
+$(3,0)$, and $(3,0)$ to $(0,0)$, using Green's Theorem
+(Figure~\ref{fig:triangle}).
 \end{example}
 \begin{solution}
-\step{1}{Identify $P$, $Q$ and the integrand.}
-$\int_C\vF\cdot\dr=\int_C(x+2y)\,\dd x+x^2\,\dd y$, so $P=x+2y$, $Q=x^2$,
+\step{1}{$P$ and $Q$.}
+$\int_C\vF\cdot\dr=\int_C(x+2y)\,\dd x+x^2\,\dd y$, so $P=x+2y$, $Q=x^2$.
+
+\step{2}{Conditions and orientation.}
+$C$ is a triangle: closed, simple, piecewise smooth. $P,Q$ are polynomials, so
+they have continuous partials on $\R^2$. Going
+$(0,0)\to(2,1)\to(3,0)\to(0,0)$, the triangle is on our \emph{right}, so $C$
+is \textbf{clockwise} and we need a minus sign:
 \[
-  Q_x=2x,\qquad P_y=2,\qquad Q_x-P_y=2x-2 .
+  \int_C\vF\cdot\dr=-\iint_D(Q_x-P_y)\dA .
 \]
 
-\step{2}{Check the conditions.}
-$C$ is a simple, closed, piecewise smooth curve (a triangle), and $P,Q$ are
-polynomials, so they have continuous partials on $\R^2$. Green applies.
+\step{3}{Spin.} $Q_x=2x$, $P_y=2$, so $Q_x-P_y=2x-2$.
 
-\step{3}{Orientation.}
-Going $(0,0)\to(2,1)\to(3,0)\to(0,0)$, the triangle is on our \emph{right}:
-$C$ is \textbf{clockwise} (negatively oriented). Therefore
-\[
-  \int_C\vF\cdot\dr=-\iint_D(Q_x-P_y)\dA=-\iint_D(2x-2)\dA .
-\]
-
-\step{4}{Describe $D$ with horizontal slices (Type II).}
-The left edge is the line through $(0,0)$ and $(2,1)$: $y=\frac{x}{2}$, i.e.
-$x=2y$. The right edge is the line through $(2,1)$ and $(3,0)$: $y=3-x$, i.e.
-$x=3-y$. With horizontal slices, $x$ always runs from $2y$ to $3-y$:
-\[
-  D=\{(x,y): 2y\le x\le 3-y,\ 0\le y\le 1\}.
-\]
-(Vertical slices would need two pieces, split at $x=2$, because the top
-boundary changes formula there.)
+\step{4}{Bounds for $D$.}
+As worked out in Section~\ref{sec:bounds2d}: the left edge is $x=2y$, the right
+edge is $x=3-y$, and $y$ runs from $0$ to $1$. With horizontal strips (Type II)
+one integral is enough:
+$D=\{(x,y):\ 2y\le x\le3-y,\ 0\le y\le1\}$.
 
 \step{5}{Integrate.}
+Inner integral (in $x$):
 \begin{align*}
-  -\int_0^1\!\!\int_{2y}^{3-y}(2x-2)\,\dd x\,\dd y
-  &=-\int_0^1\Bigl[x^2-2x\Bigr]_{x=2y}^{x=3-y}\dd y\\
-  &=-\int_0^1\Bigl[\bigl((3-y)^2-2(3-y)\bigr)-\bigl(4y^2-4y\bigr)\Bigr]\dd y\\
-  &=-\int_0^1\bigl[(3-4y+y^2)-4y^2+4y\bigr]\dd y\\
-  &=-\int_0^1(3-3y^2)\,\dd y=-(3-1)=-2 .
+  \int_{2y}^{3-y}(2x-2)\,\dd x&=\Bigl[x^2-2x\Bigr]_{x=2y}^{x=3-y}
+  =\bigl[(3-y)^2-2(3-y)\bigr]-\bigl[(2y)^2-2(2y)\bigr]\\
+  &=\bigl[9-6y+y^2-6+2y\bigr]-\bigl[4y^2-4y\bigr]
+   =(3-4y+y^2)-4y^2+4y=3-3y^2 .
 \end{align*}
-\finalans{$-2$, the same as Example~\ref{ex:1-2}, with one double integral
-instead of three parametrizations.}
+Outer integral (in $y$), with the minus sign:
+\[
+  -\int_0^1\bigl(3-3y^2\bigr)\dd y=-\Bigl[3y-y^3\Bigr]_0^1=-(3-1)=-2 .
+\]
+\finalans{$-2$, the same as Example~\ref{ex:1-2} (three parametrizations) with one double integral.}
 \end{solution}
+\begin{shortcut}
+$A(D)=\frac12(3)(1)=\frac32$ and the centre of the triangle has
+$\bar x=\frac{0+2+3}{3}=\frac53$, so $\iint_D(2x-2)\dA=\bigl(2\cdot\frac53-2\bigr)\cdot\frac32=2$; clockwise $\Rightarrow-2$.
+\end{shortcut}
 
-\subsection{Green's Theorem in reverse: double integral $\to$ line integral}
+\subsection{Green's Theorem in reverse, and area}
 
-To evaluate $\iint_D g(x,y)\dA$ with Green's Theorem, choose \emph{any} $P,Q$
-with $Q_x-P_y=g$; then $\iint_D g\dA=\oint_C P\,\dd x+Q\,\dd y$ with $C$
-the positively oriented boundary. This pays off when the boundary is easier
-to parametrize than the region is to describe with bounds.
-
-Conditions: $D$ is a bounded region with piecewise smooth boundary $C$; $C$
-is positively oriented and simple closed; $P,Q$ have continuous first
-partials on an open region containing $D$; and $Q_x-P_y=g$ throughout $D$.
-
-\begin{remark}[The choice of $P$ and $Q$ is not unique]
-For $\iint_D 2xy\dA$ we need $Q_x-P_y=2xy$. Three valid choices:
+To evaluate $\iint_D g(x,y)\dA$, choose \emph{any} $P,Q$ with $Q_x-P_y=g$;
+then $\iint_D g\dA=\oint_C P\,\dd x+Q\,\dd y$ ($C$ counterclockwise). The
+choice is not unique. For $\iint_D 2xy\dA$:
 \begin{center}
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{ccc}
@@ -96,15 +107,14 @@ $-\frac12xy^2$ & $\frac12x^2y$ & $\frac12\oint_C(x^2y\,\dd y-xy^2\,\dd x)$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-All three give the same number. (Check on the unit square: each equals
-$\iint 2xy\dA=\frac12$.)
-\end{remark}
+Check the first row: $Q_x-P_y=2xy-0=2xy$. \checkok
 
-\begin{keybox}{Area by Green's Theorem}
-With $g=1$ (so $\iint_D 1\dA=A(D)$), any $P,Q$ with $Q_x-P_y=1$ works:
+\begin{keybox}{Area by Green's Theorem ($g=1$, $C$ counterclockwise)}
 \[
   A(D)=\oint_C x\,\dd y=-\oint_C y\,\dd x=\frac12\oint_C(x\,\dd y-y\,\dd x).
 \]
+The third one is fastest for circles and ellipses because
+$\cos^2t+\sin^2t=1$ makes the integrand constant.
 \end{keybox}
 
 \begin{example}[Official Example 2.2]\label{ex:2-2}
@@ -126,83 +136,184 @@ circle $x^2+y^2=25$.
   \node at (2.2,2.1) {$C_2$};
   \node at (-3.5,-1.2) {$D$};
 \end{tikzpicture}
-\caption{The region $D$ between the ellipse and the circle. Both curves are
-drawn counterclockwise.}
+\caption{The region $D$ between the ellipse and the circle.}
 \end{figure}
 
 \begin{solution}
 \step{1}{Split the area.}
 Let $D_1$ be the disk inside $C_1:x^2+y^2=25$ and $D_2$ the region inside
-$C_2:\frac{x^2}{9}+\frac{y^2}{4}=1$. Since $D_2\subset D_1$,
-\[
-  A(D)=A(D_1)-A(D_2),\qquad
-  A(D_i)=\frac12\oint_{C_i}(x\,\dd y-y\,\dd x),
-\]
-with each $C_i$ traversed counterclockwise.
+$C_2:\frac{x^2}{9}+\frac{y^2}{4}=1$. The ellipse is inside the circle, so
+$A(D)=A(D_1)-A(D_2)$, and each area is $\frac12\oint(x\,\dd y-y\,\dd x)$ with
+the curve counterclockwise.
 
-\step{2}{The circle.}
-$x=5\cos t$, $y=5\sin t$, $0\le t\le2\pi$; $\dd x=-5\sin t\,\dd t$,
-$\dd y=5\cos t\,\dd t$:
+\step{2}{Circle $C_1$.}
+Radius $5$: $x=5\cos t$, $y=5\sin t$, $0\le t\le2\pi$ (one full turn, CCW).
+Then $\dd x=-5\sin t\,\dd t$, $\dd y=5\cos t\,\dd t$, and
 \[
-  A(D_1)=\frac12\int_0^{2\pi}\bigl[5\cos t(5\cos t)-5\sin t(-5\sin t)\bigr]\dd t
-  =\frac12\int_0^{2\pi}25\,\dd t=25\pi .
+  x\,\dd y-y\,\dd x=\bigl[(5\cos t)(5\cos t)-(5\sin t)(-5\sin t)\bigr]\dd t
+  =25(\cos^2t+\sin^2t)\,\dd t=25\,\dd t,
 \]
-
-\step{3}{The ellipse.}
-$x=3\cos t$, $y=2\sin t$, $0\le t\le2\pi$; $\dd x=-3\sin t\,\dd t$,
-$\dd y=2\cos t\,\dd t$:
 \[
-  A(D_2)=\frac12\int_0^{2\pi}\bigl[3\cos t(2\cos t)-2\sin t(-3\sin t)\bigr]\dd t
-  =\frac12\int_0^{2\pi}6\,\dd t=6\pi .
+  A(D_1)=\frac12\int_0^{2\pi}25\,\dd t=\frac{25}{2}\Bigl[t\Bigr]_0^{2\pi}=\frac{25}{2}\cdot2\pi=25\pi .
 \]
 
-\step{4}{Subtract.}
-$A(D)=25\pi-6\pi=19\pi$ square units.
+\step{3}{Ellipse $C_2$.}
+$\frac{x^2}{9}+\frac{y^2}{4}=1$ has $a=3$, $b=2$: $x=3\cos t$, $y=2\sin t$,
+$0\le t\le2\pi$. (Check: $\frac{9\cos^2t}{9}+\frac{4\sin^2t}{4}=1$.) Then
+$\dd x=-3\sin t\,\dd t$, $\dd y=2\cos t\,\dd t$, and
+\[
+  x\,\dd y-y\,\dd x=\bigl[(3\cos t)(2\cos t)-(2\sin t)(-3\sin t)\bigr]\dd t=6\,\dd t,
+\]
+\[
+  A(D_2)=\frac12\int_0^{2\pi}6\,\dd t=3\cdot2\pi=6\pi .
+\]
+
+\step{4}{Subtract.} $A(D)=25\pi-6\pi=19\pi$ square units.
 \finalans{$19\pi$.}
 \end{solution}
 
-\begin{remark}[Orientation of a region with a hole]
-The positively oriented boundary of the ring $D$ is the outer circle
-counterclockwise \emph{together with} the ellipse \emph{clockwise} (the
-region must stay on the left of both). So
-$A(D)=\frac12\oint_{C_1}-\frac12\oint_{C_2}$ with both written CCW, which is
-exactly the subtraction above. (The slide's sentence ``if both curves are
-oriented clockwise'' should read ``counterclockwise''; the computation on the
-slide uses counterclockwise parametrizations.)
+\begin{remark}
+The slide says ``if both curves are oriented clockwise''; it should say
+\emph{counterclockwise} (the computation on the slide uses CCW
+parametrizations).
 \end{remark}
 
-\begin{remark}[Comparing the three area formulas on the circle]
-\begin{center}
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{lccc}
-\toprule
-& $\oint x\,\dd y$ & $-\oint y\,\dd x$ & $\frac12\oint(x\,\dd y-y\,\dd x)$\\
-\midrule
-integral & $\int_0^{2\pi}25\cos^2t\,\dd t$ & $\int_0^{2\pi}25\sin^2t\,\dd t$ & $\frac{25}{2}\int_0^{2\pi}\dd t$\\
-needs & power reduction & power reduction & nothing \\
-value & $25\pi$ & $25\pi$ & $25\pi$\\
-\bottomrule
-\end{tabular}
-\end{center}
-All three agree; the symmetric formula is fastest for circles and ellipses
-because $\cos^2t+\sin^2t=1$ makes the integrand constant.
-\end{remark}
+\subsection{Examples from the group slides}
 
-\begin{altmethod}
-For circles and ellipses you may quote $A=\pi ab$: $A(D_1)=\pi\cdot5\cdot5$
-and $A(D_2)=\pi\cdot3\cdot2$, so $A(D)=19\pi$. On an exam that asks
-``use Green's Theorem'', show the line integral as above.
-\end{altmethod}
+\begin{example}[Group slides: triangle]\label{ex:greens-poly}
+Evaluate $\displaystyle\oint_C x^4\,\dd x+xy\,\dd y$, where $C$ is the
+triangular path $(0,0)\to(1,0)\to(0,1)\to(0,0)$.
+\end{example}
+\begin{solution}
+\step{1}{$P$ and $Q$.} $P=x^4$, $Q=xy$.
+
+\step{2}{Conditions.} A triangle: closed, simple, piecewise smooth. Going
+$(0,0)\to(1,0)\to(0,1)$ keeps the inside on the left: \textbf{CCW}, sign $+$.
+Polynomials, so smooth.
+
+\step{3}{Spin.} $Q_x=y$, $P_y=0$, so $Q_x-P_y=y$.
+
+\step{4}{Bounds.} The slanted edge joins $(1,0)$ and $(0,1)$: slope $-1$,
+so $y=1-x$. A vertical strip at $x$ starts at $y=0$ and ends at $y=1-x$;
+$x$ runs from $0$ to $1$. So $D=\{0\le x\le1,\ 0\le y\le1-x\}$.
+
+\step{5}{Integrate.}
+\[
+  \int_0^1\!\!\int_0^{1-x}y\,\dd y\,\dd x=\int_0^1\Bigl[\frac{y^2}{2}\Bigr]_0^{1-x}\dd x
+  =\frac12\int_0^1(1-x)^2\,\dd x .
+\]
+Let $w=1-x$, $\dd w=-\dd x$; $x=0\Rightarrow w=1$, $x=1\Rightarrow w=0$:
+\[
+  \frac12\int_1^0w^2(-\dd w)=\frac12\int_0^1w^2\,\dd w=\frac12\cdot\frac13=\frac16 .
+\]
+\finalans{$\dfrac16$.}
+\end{solution}
+
+\begin{example}[Group slides: messy integrand on a circle]\label{ex:6.1.3}
+Evaluate $\displaystyle\oint_C(3y-e^{\sin x})\,\dd x+(7x+\sqrt{y^4+1})\,\dd y$,
+where $C$ is the circle $x^2+y^2=9$, counterclockwise.
+\end{example}
+\begin{solution}
+\step{1}{$P$ and $Q$.} $P=3y-e^{\sin x}$, $Q=7x+\sqrt{y^4+1}$. Direct
+parametrization is hopeless ($e^{\sin x}$ has no elementary antiderivative).
+
+\step{2}{Conditions.} Circle: closed, simple, smooth, CCW ($+$). $P,Q$ have
+continuous partials everywhere ($y^4+1\ge1>0$).
+
+\step{3}{Spin.} $e^{\sin x}$ has no $y$ in it, so $P_y=3$. $\sqrt{y^4+1}$ has
+no $x$ in it, so $Q_x=7$. Spin $=7-3=4$.
+
+\step{4}{Bounds.} $D$ is the disk of radius $3$: in polar,
+$0\le r\le3$, $0\le\theta\le2\pi$, $\dA=r\,\dd r\,\dd\theta$.
+
+\step{5}{Integrate.}
+\[
+  \int_0^{2\pi}\!\!\int_0^3 4\,r\,\dd r\,\dd\theta
+  =\int_0^{2\pi}\Bigl[2r^2\Bigr]_0^3\dd\theta=\int_0^{2\pi}18\,\dd\theta=18\cdot2\pi=36\pi .
+\]
+\finalans{$36\pi$.}
+\end{solution}
+\begin{shortcut}
+Spin $=4$ constant $\Rightarrow$ $4\cdot A(D)=4\cdot\pi(3)^2=36\pi$.
+\end{shortcut}
+
+\begin{example}[Group slides: clockwise rectangle 1]\label{ex:greens-cw1}
+A runner goes \emph{clockwise} around the rectangle $0\le x\le4$, $0\le y\le3$:
+$(0,0)\to(0,3)\to(4,3)\to(4,0)\to(0,0)$, in the wind field $\vF=\ip{3y,\,x^2}$.
+Find $\oint_C3y\,\dd x+x^2\,\dd y$.
+\end{example}
+\begin{solution}
+\step{1--2}{} $P=3y$, $Q=x^2$; rectangle boundary, closed and simple. Going up
+the left side first, the rectangle is on the right: \textbf{clockwise}, sign $-$.
+
+\step{3}{Spin.} $Q_x=2x$, $P_y=3$, spin $=2x-3$.
+
+\step{4}{Bounds.} A rectangle: $0\le x\le4$, $0\le y\le3$ (numbers on all sides).
+
+\step{5}{Integrate.}
+\begin{align*}
+  -\int_0^3\!\!\int_0^4(2x-3)\,\dd x\,\dd y
+  &=-\int_0^3\Bigl[x^2-3x\Bigr]_0^4\dd y=-\int_0^3(16-12)\,\dd y\\
+  &=-\int_0^3 4\,\dd y=-\Bigl[4y\Bigr]_0^3=-12 .
+\end{align*}
+\finalans{$-12$.}
+\end{solution}
+\begin{shortcut}
+$\iint_D x\dA=\bar x\cdot A(D)=2\cdot12=24$, so $\iint_D(2x-3)\dA=48-36=12$; clockwise $\Rightarrow-12$.
+\end{shortcut}
+
+\begin{example}[Group slides: clockwise rectangle 2]\label{ex:greens-cw2}
+Same clockwise rectangle with $\vF=\ip{5y,\,x^2}$.
+\end{example}
+\begin{solution}
+Spin: $Q_x-P_y=2x-5$. With the clockwise minus sign,
+\begin{align*}
+  -\int_0^3\!\!\int_0^4(2x-5)\,\dd x\,\dd y
+  &=-\int_0^3\Bigl[x^2-5x\Bigr]_0^4\dd y=-\int_0^3(16-20)\,\dd y\\
+  &=-\int_0^3(-4)\,\dd y=-\Bigl[-4y\Bigr]_0^3=-(-12)=12 .
+\end{align*}
+\textbf{Lesson:} clockwise flips the sign of the double integral; it does
+\emph{not} mean the final answer is negative.
+\finalans{$12$.}
+\end{solution}
+
+\begin{example}[Group slides: exercise]\label{ex:greens-ex}
+Evaluate $\displaystyle\oint_C(-y^3+2x)\,\dd x+(x^3+5y)\,\dd y$, where $C$ is
+$x^2+y^2=4$ traversed (a)~counterclockwise, (b)~clockwise.
+\end{example}
+\begin{solution}
+\step{1}{} $P=-y^3+2x$, $Q=x^3+5y$.
+\step{3}{Spin.} $Q_x=3x^2$, $P_y=-3y^2$, so $Q_x-P_y=3x^2+3y^2=3(x^2+y^2)$.
+\step{4}{Bounds.} Disk of radius $2$: $0\le r\le2$, $0\le\theta\le2\pi$;
+$x^2+y^2=r^2$, $\dA=r\,\dd r\,\dd\theta$.
+\step{5}{Integrate (CCW).}
+\[
+  \int_0^{2\pi}\!\!\int_0^2 3r^2\cdot r\,\dd r\,\dd\theta
+  =\int_0^{2\pi}\Bigl[\frac{3r^4}{4}\Bigr]_0^2\dd\theta=\int_0^{2\pi}12\,\dd\theta=24\pi .
+\]
+(b) Clockwise reverses the sign: $-24\pi$.
+\finalans{(a) $24\pi$;\quad (b) $-24\pi$.}
+\end{solution}
+
+\begin{example}[Group slides: area of an ellipse]
+Use Green's Theorem to find the area inside $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$.
+\end{example}
+\begin{solution}
+CCW: $x=a\cos t$, $y=b\sin t$, $0\le t\le2\pi$; $\dd x=-a\sin t\,\dd t$,
+$\dd y=b\cos t\,\dd t$.
+\[
+  A=\frac12\int_0^{2\pi}\bigl[(a\cos t)(b\cos t)-(b\sin t)(-a\sin t)\bigr]\dd t
+   =\frac12\int_0^{2\pi}ab\,\dd t=\frac12\,ab\cdot2\pi=\pi ab .
+\]
+\finalans{$\pi ab$.}
+\end{solution}
 
 \subsection{Exam notes for Green's Theorem}
 \begin{itemize}
-  \item Always state the orientation. A polygon listed as
-        $(0,0)\to(2,1)\to(3,0)$ is clockwise; flip the sign.
-  \item Choose slices that avoid splitting the region (Example~\ref{ex:2-1}
-        uses horizontal slices).
-  \item Disks and annuli: switch to polar, $\dA=r\,\dd r\,\dd\theta$.
-  \item If $Q_x-P_y$ is a constant $k$, the answer is $k\cdot A(D)$; use a
-        geometric area formula.
-  \item Singularity inside $D$ (e.g.\ at the origin): Green does \emph{not}
-        apply directly.
+  \item Always say the orientation in words: ``region on the right, so
+        clockwise, so minus sign.''
+  \item Choose strips that do not split the region (Example~\ref{ex:2-1}).
+  \item Disks and rings: polar, and do not forget $\dA=r\,\dd r\,\dd\theta$.
+  \item Division by zero inside $D$ (e.g.\ at the origin): Green does
+        \emph{not} apply (Practice~2.7).
 \end{itemize}
