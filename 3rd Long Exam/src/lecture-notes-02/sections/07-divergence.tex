@@ -198,14 +198,29 @@ Find the outward flux of $\vF=\ip{x^3,\,y^3,\,z^3}$ across the sphere
 $x^2+y^2+z^2=9$.
 \end{example}
 \begin{solution}
-\step{2}{Divergence.} $3x^2+3y^2+3z^2=3\rho^2$.
+\step{1}{Conditions.} The sphere is closed, outward, and $\vF$ is a polynomial:
+the Divergence Theorem applies.
 
-\step{3}{Bounds.} A whole ball of radius $3$: $0\le\rho\le3$, $0\le\phi\le\pi$,
-$0\le\theta\le2\pi$, $\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$. (Why
-$\rho^2\sin\phi$: a small spherical box has sides $\dd\rho$, $\rho\,\dd\phi$
-and $\rho\sin\phi\,\dd\theta$.)
+\step{2}{Divergence.} $\divg\vF=3x^2+3y^2+3z^2=3(x^2+y^2+z^2)=3R^2$, where
+$R$ is the distance from the origin.
 
-\step{4}{Integrate.} The integrand $3\rho^2\cdot\rho^2\sin\phi$ is a product of
+\step{3}{Bounds (thin shells, no $\phi$).} The solid is the ball of radius
+$\sqrt9=3$, so $R$ goes from $0$ to $3$. A thin shell at distance $R$ has
+volume $4\pi R^2\,\dd R$ (Chapter~1).
+
+\step{4}{Integrate.}
+\[
+  \iiint_E3R^2\dV=\int_0^3 3R^2\cdot4\pi R^2\,\dd R=12\pi\int_0^3R^4\,\dd R
+  =12\pi\Bigl[\frac{R^5}{5}\Bigr]_0^3=12\pi\cdot\frac{243}{5}=\frac{2916\pi}{5}.
+\]
+\finalans{$\dfrac{2916\pi}{5}$.}
+\end{solution}
+\begin{altmethod}
+\textbf{With spherical coordinates ($\phi$).}
+$0\le\rho\le3$, $0\le\phi\le\pi$, $0\le\theta\le2\pi$,
+$\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$ (a small spherical box has
+sides $\dd\rho$, $\rho\,\dd\phi$ and $\rho\sin\phi\,\dd\theta$).
+The integrand $3\rho^2\cdot\rho^2\sin\phi$ is a product of
 a $\rho$-part and a $\phi$-part, and the bounds are constants, so the integral
 splits:
 \[
@@ -214,8 +229,7 @@ splits:
   =2\pi\cdot2\cdot\frac{729}{5}=\frac{2916\pi}{5}.
 \]
 ($[-\cos\phi]_0^\pi=-(-1)-(-1)=2$, and $3\cdot3^5/5=729/5$.)
-\finalans{$\dfrac{2916\pi}{5}$.}
-\end{solution}
+\end{altmethod}
 
 \begin{example}[Group slides, bonus: box]\label{ex:div-bonus}
 Outward flux of $\vF=\ip{2x,\,3y,\,z}$ through the boundary of the box
@@ -290,6 +304,7 @@ $\vF\cdot\vn=z^2=9$:
         surface: think Divergence Theorem first.
   \item Read the cylinder's axis from the missing variable: $y^2+z^2=1$ has no
         $x$, so it runs along the $x$-axis.
-  \item Ball: $\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$. Cylinder: $\dV=r\,\dd z\,\dd r\,\dd\theta$.
+  \item Ball: thin shells, $\dV=4\pi R^2\,\dd R$ (or spherical,
+        $\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$). Cylinder: $\dV=r\,\dd z\,\dd r\,\dd\theta$.
   \item Open surface: cap it, use the theorem, subtract the cap.
 \end{itemize}

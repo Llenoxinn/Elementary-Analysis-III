@@ -53,15 +53,24 @@ The bounds are the box's sides (all numbers). Integrate in $x$, then $y$, then $
 $\iiint(x+y+z)\dV=(\bar x+\bar y+\bar z)\cdot\text{Vol}=\bigl(\frac12+1+\frac32\bigr)\cdot6=18$.
 \end{shortcut}
 
-\soln{6.2}{Divergence Theorem, spherical, region with a hole}
-$\divg\vF=3x^2+3y^2+3z^2=3\rho^2$. $E$ lies between the spheres $\rho=1$ and
-$\rho=2$; ``outward'' means away from $E$: away from the origin on the outer
-sphere and \emph{toward} the origin on the inner one. $\vF$ is smooth on all of
-$E$ (the hole is not part of $E$, and $\vF$ is a polynomial anyway). With
-$\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$:
-\[ \iiint_E3\rho^2\dV=\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_1^2 3\rho^4\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta
-   =3\cdot\frac{2^5-1^5}{5}\cdot2\cdot2\pi=3\cdot\frac{31}{5}\cdot4\pi . \]
+\soln{6.2}{Divergence Theorem, thin shells, region with a hole}
+\textbf{Divergence.} $\divg\vF=3x^2+3y^2+3z^2=3R^2$ ($R$ = distance from the origin).
+
+\textbf{Conditions.} $E$ lies between the spheres $R=1$ and $R=2$; ``outward''
+means away from $E$: away from the origin on the outer sphere and
+\emph{toward} the origin on the inner one. $\vF$ is a polynomial, smooth on all of $E$.
+
+\textbf{Bounds.} $1\le R\le2$; a thin shell has volume $4\pi R^2\,\dd R$.
+
+\textbf{Integrate.}
+\[ \iiint_E3R^2\dV=\int_1^2 3R^2\cdot4\pi R^2\,\dd R=12\pi\Bigl[\frac{R^5}{5}\Bigr]_1^2
+   =12\pi\cdot\frac{32-1}{5}=\frac{372\pi}{5}. \]
 \finalans{$\dfrac{372\pi}{5}$.}
+\begin{altmethod}
+\textbf{With spherical coordinates ($\phi$).} $\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$:
+$\int_0^{2\pi}\!\int_0^{\pi}\!\int_1^2 3\rho^4\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta
+=3\cdot\frac{31}{5}\cdot2\cdot2\pi=\frac{372\pi}{5}$.
+\end{altmethod}
 
 \soln{6.3}{Divergence Theorem, cylindrical}
 $\divg\vF=\pd{}{x}(xy^2)+\pd{}{y}(x^2y)+\pd{}{z}(z)=y^2+x^2+1=r^2+1$.

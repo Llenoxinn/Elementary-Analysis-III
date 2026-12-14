@@ -82,7 +82,9 @@ $\divg\vF=3(x^2+y^2+z^2)$.
 \alts Direct flux integration with the spherical parametrization is valid,
 but the dot product has fourth powers of trigonometric functions. A
 cylindrical triple integral is valid but less natural.
-\setup $\displaystyle\iiint_E3(x^2+y^2+z^2)\dV=\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^2 3\rho^4\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$.
+\setup $\displaystyle\iiint_E3(x^2+y^2+z^2)\dV=\int_0^2 3R^2\cdot4\pi R^2\,\dd R$
+\ (thin shells; the official set-up writes it in spherical coordinates,
+$\int_0^{2\pi}\!\int_0^{\pi}\!\int_0^2 3\rho^4\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$ --- same value).
 \end{methodcard}
 \begin{solution}
 \step{1}{Check the conditions.} $S$ is closed (it seals the ball $E$), it is
@@ -94,18 +96,24 @@ $\iint_S\vF\cdot\dvS=\iiint_E\divg\vF\dV$.
 \[
   \divg\vF=\pd{}{x}(x^3)+\pd{}{y}(y^3)+\pd{}{z}(z^3)=3x^2+3y^2+3z^2=3(x^2+y^2+z^2).
 \]
-In spherical coordinates $x^2+y^2+z^2=\rho^2$, so $\divg\vF=3\rho^2$.
+Let $R$ = distance from the origin, so $x^2+y^2+z^2=R^2$ and $\divg\vF=3R^2$.
 
-\step{3}{Describe $E$.} The sphere $x^2+y^2+z^2=4$ has radius $\sqrt4=2$.
-The whole solid ball: $\rho$ from the centre ($0$) to the surface ($2$);
-$\phi$ from the north pole ($0$) to the south pole ($\pi$); $\theta$ once
-around ($0$ to $2\pi$):
+\step{3}{Describe $E$.} The sphere $x^2+y^2+z^2=4$ has radius $\sqrt4=2$, so
+the solid ball is $0\le R\le2$. Cut it into thin shells: a shell of radius $R$
+and thickness $\dd R$ has volume (area $4\pi R^2$)$\times\dd R$.
+
+\step{4}{Integrate.}
 \[
-  E=\{(\rho,\phi,\theta):0\le\rho\le2,\ 0\le\phi\le\pi,\ 0\le\theta\le2\pi\},
-  \qquad \dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta .
+  \iiint_E3R^2\dV=\int_0^2 3R^2\cdot4\pi R^2\,\dd R=12\pi\int_0^2R^4\,\dd R
+  =12\pi\Bigl[\frac{R^5}{5}\Bigr]_0^2=12\pi\cdot\frac{32}{5}=\frac{384\pi}{5}.
 \]
-
-\step{4}{Integrate} (innermost first).
+\finalans{$\dfrac{384\pi}{5}$.}
+\end{solution}
+\begin{altmethod}
+\textbf{With spherical coordinates ($\phi$), as in the official set-up.}
+$\rho$ from the centre ($0$) to the surface ($2$); $\phi$ from the north pole
+($0$) to the south pole ($\pi$); $\theta$ once around ($0$ to $2\pi$);
+$\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$ and $\divg\vF=3\rho^2$:
 \begin{align*}
   \iiint_E3\rho^2\dV&=\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^2 3\rho^2\cdot\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta
   =\int_0^{2\pi}\!\!\int_0^{\pi}\Bigl[\frac{3\rho^5}{5}\Bigr]_0^2\sin\phi\,\dd\phi\,\dd\theta\\
@@ -114,12 +122,7 @@ around ($0$ to $2\pi$):
    =\int_0^{2\pi}\frac{96}{5}\bigl(1-(-1)\bigr)\dd\theta\\
   &=\int_0^{2\pi}\frac{192}{5}\,\dd\theta=\frac{192}{5}\Bigl[\theta\Bigr]_0^{2\pi}=\frac{192}{5}\cdot2\pi=\frac{384\pi}{5}.
 \end{align*}
-\finalans{$\dfrac{384\pi}{5}$.}
-\end{solution}
-\begin{shortcut}
-Constant limits and a product integrand $\Rightarrow$
-$\Bigl(\int_0^{2\pi}\dd\theta\Bigr)\Bigl(\int_0^\pi\sin\phi\,\dd\phi\Bigr)\Bigl(\int_0^2 3\rho^4\,\dd\rho\Bigr)=2\pi\cdot2\cdot\frac{96}{5}$.
-\end{shortcut}
+\end{altmethod}
 
 % ---------------------------------------------------------------------
 \subsection{Problem 3}

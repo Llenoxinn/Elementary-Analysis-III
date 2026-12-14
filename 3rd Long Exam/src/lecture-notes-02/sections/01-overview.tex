@@ -164,6 +164,26 @@ the highest is $1$ (the vertex $(2,1)$). So
 \end{itemize}
 \end{boundsbox}
 
+\begin{keybox}{Balls and spheres \emph{without} $\phi$ (used as the main method in these notes)}
+Spherical coordinates use the angle $\phi$ (read ``fee''). You can avoid it:
+\begin{enumerate}
+  \item \textbf{Thin-shell method (solid ball).} Let $R$ = distance from the
+        centre. A thin shell of radius $R$ and thickness $\dd R$ has volume
+        (area of the sphere)$\times$(thickness) $=4\pi R^2\,\dd R$. So if the
+        integrand depends only on $R$ (for example $x^2+y^2+z^2=R^2$),
+        \[ \iiint_{\text{ball of radius }a}g(R)\dV=\int_0^a g(R)\cdot4\pi R^2\,\dd R . \]
+        For a shell $b\le R\le a$, integrate from $b$ to $a$.
+  \item \textbf{Sphere as a graph (surface).} The upper half of
+        $x^2+y^2+z^2=a^2$ is $z=\sqrt{a^2-x^2-y^2}$. Then
+        $z_x=\frac{-x}{\sqrt{a^2-x^2-y^2}}$, $z_y=\frac{-y}{\sqrt{a^2-x^2-y^2}}$ and
+        \[ \dS=\sqrt{1+z_x^2+z_y^2}\,\dA=\frac{a}{\sqrt{a^2-x^2-y^2}}\,\dA=\frac{a}{\sqrt{a^2-r^2}}\,r\,\dd r\,\dd\theta . \]
+  \item \textbf{Outward normal of a sphere.} On $x^2+y^2+z^2=a^2$ the outward
+        unit normal is $\vn=\frac1a\ip{x,y,z}$, and the area is $4\pi a^2$
+        (hemisphere: $2\pi a^2$).
+\end{enumerate}
+The spherical-coordinate ($\phi$) versions are kept as alternatives.
+\end{keybox}
+
 \textbf{Finding where two surfaces meet} (this gives the edge of the shadow):
 set the two equations equal. Paraboloid $z=4-x^2-y^2$ and plane $z=0$:
 $4-x^2-y^2=0$, so $x^2+y^2=4$, the circle $r=2$. Sphere

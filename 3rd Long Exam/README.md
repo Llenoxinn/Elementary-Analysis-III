@@ -1,4 +1,4 @@
-# MATH 55 – Third Long Exam reviewer
+﻿# MATH 55 â€“ Third Long Exam reviewer
 
 **Scope (official):** the program's review deck `Official Review/M55 - 8 Practice Problems.pdf`
 lists six topics: Line Integrals (incl. FTLI), Green's Theorem, Curl & Divergence,
@@ -12,12 +12,12 @@ bound and parametrization explained, no skipped integrals), then a practice set 
 an answer key, and full solutions. Chapter 8 is the official *Which method should we use?*
 set (method card, full step-by-step solution in the module's notation, then a shortcut).
 Every example of the course module (`Official Review/Module 6 - Vector Calculus II.pdf`,
-Examples 6.1.2–6.6.2) is solved in full and labelled "Module Example"; the module's typos
+Examples 6.1.2â€“6.6.2) is solved in full and labelled "Module Example"; the module's typos
 are listed in Chapter 10. Chapter 9 has
-12 predicted multi-part exam problems (a)(b)(c)… with an answer key and solutions. Shortcuts
+12 predicted multi-part exam problems (a)(b)(c)â€¦ with an answer key and solutions. Shortcuts
 are given as alternatives throughout (shortcut sheet in Chapter 1). Chapter 10: slide typos and
 common mistakes. Answers checked by `src/lecture-notes-02/verify.py`
-(`py -3.13 verify.py`, SymPy, 210 checks).
+(`py -3.13 verify.py`, SymPy, 221 checks).
 
 `Group Reporting Slides/` holds the student group slides the solving process is taken from.
 
@@ -25,15 +25,15 @@ common mistakes. Answers checked by `src/lecture-notes-02/verify.py`
 
 ```
 src/
-├── build.ps1                 # builds the reviewer and copies the PDF here
-├── shared/
-│   ├── preamble.tex          # common look (matches 2nd Long Exam reviewers)
-│   └── m55plot.py            # common matplotlib style for figures
-└── lecture-notes-02/
-    ├── lecture-notes-02.tex  # main file: \input's the sections in order
-    ├── sections/             # NN-topic.tex = theory + official examples,
-    │                         # NNp-*-practice.tex = practice set + solutions
-    └── verify.py             # SymPy check of every answer
+â”œâ”€â”€ build.ps1                 # builds the reviewer and copies the PDF here
+â”œâ”€â”€ shared/
+â”‚   â”œâ”€â”€ preamble.tex          # common look (matches 2nd Long Exam reviewers)
+â”‚   â””â”€â”€ m55plot.py            # common matplotlib style for figures
+â””â”€â”€ lecture-notes-02/
+    â”œâ”€â”€ lecture-notes-02.tex  # main file: \input's the sections in order
+    â”œâ”€â”€ sections/             # NN-topic.tex = theory + official examples,
+    â”‚                         # NNp-*-practice.tex = practice set + solutions
+    â””â”€â”€ verify.py             # SymPy check of every answer
 ```
 
 ## Building
