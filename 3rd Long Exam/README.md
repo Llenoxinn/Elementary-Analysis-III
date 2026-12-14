@@ -17,7 +17,9 @@ are listed in Chapter 10. Chapter 9 has
 12 predicted multi-part exam problems (a)(b)(c)… with an answer key and solutions. Shortcuts
 are given as alternatives throughout (shortcut sheet in Chapter 1). Chapter 10: slide typos and
 common mistakes. Answers checked by `src/lecture-notes-02/verify.py`
-(`py -3.13 verify.py`, SymPy, 221 checks). Balls and spheres are solved without
+(`py -3.13 verify.py`, SymPy, 227 checks). The Stokes chapter follows the group reporting slides
+(D-StokesTheorem) slide by slide; every practice problem is followed directly by its full
+solution. Balls and spheres are solved without
 spherical coordinates (thin shells, sphere as a graph); the φ versions are alternatives.
 
 `Group Reporting Slides/` holds the student group slides the solving process is taken from.

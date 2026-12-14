@@ -3,308 +3,168 @@
 % =====================================================================
 
 \begin{theorem}[Divergence Theorem]\label{thm:div}
-Let $E$ be a simple solid region and let $S$ be the boundary surface of $E$,
-with positive (outward) orientation. Let $\vF$ be a vector field whose
-component functions have continuous partial derivatives on an open region
-that contains $E$. Then
-\[
-  \oiint_S\vF\cdot\dvS=\iiint_E\divg\vF\dV .
-\]
+$E$ simple solid, $S=\partial E$ outward, $\vF$ with continuous partials on an
+open region containing $E$:
+\[ \oiint_S\vF\cdot\dvS=\iiint_E\divg\vF\dV . \]
 \end{theorem}
 
-\textbf{Meaning (group slides).} Left side: the net outward flux through the
-sealed surface. Right side: the total of all the little sources
-($\divg\vF>0$) and sinks ($\divg\vF<0$) inside. Cut $E$ into small boxes: the
-flux leaving one box through a shared wall enters its neighbour ($+5$ and
-$-5$), so all inside walls cancel and only the outer surface is left.
-
 \begin{keybox}{Conditions}
-\begin{enumerate}
-  \item $S$ is \textbf{closed} (no missing lids) and is the whole boundary of a solid $E$.
-  \item $S$ is piecewise smooth (faces meeting at edges are fine).
-  \item $S$ is oriented \textbf{outward} (if inward, put a minus sign).
-  \item $\vF$ is smooth on all of $E$ (no division by zero inside).
-\end{enumerate}
+$S$ closed (no missing lid) \ $\cdot$ \ outward (inward $\Rightarrow-$) \ $\cdot$ \ $\vF$ smooth on all of $E$.
 \end{keybox}
 
-\begin{strategy}{Solving process (Divergence Theorem)}
-\begin{enumerate}
-  \item[\textbf{1.}] Check the conditions.
-  \item[\textbf{2.}] Compute $\divg\vF=P_x+Q_y+R_z$.
-  \item[\textbf{3.}] Choose coordinates and write the bounds of $E$
-        (Section~\ref{sec:bounds3d}): rectangular for boxes and slanted
-        planes, cylindrical for cylinders and paraboloids, spherical for balls.
-  \item[\textbf{4.}] Include the volume factor ($1$, $r$, or
-        $\rho^2\sin\phi$) and integrate, innermost first.
-  \item[\textbf{5.}] Read the sign: $+$ net outflow, $-$ net inflow.
-\end{enumerate}
+\begin{strategy}{Steps}
+1.~Conditions \ 2.~$\divg\vF$ \ 3.~Bounds of $E$ (box: rectangular; cylinder/paraboloid:
+cylindrical, $\dV=r\,\dd z\,\dd r\,\dd\theta$; ball: thin shells $4\pi R^2\,\dd R$) \ 4.~Integrate.
 \end{strategy}
-
-\begin{center}
-\renewcommand{\arraystretch}{1.35}
-\begin{tabularx}{\linewidth}{@{}l X X X@{}}
-\toprule
-& \textbf{Green} & \textbf{Stokes} & \textbf{Divergence}\\
-\midrule
-boundary & closed plane curve $C$ & closed space curve $C$ & closed surface $S$\\
-inside & plane region $D$ & oriented surface $S$ & solid region $E$\\
-converts & line $\to$ double & line $\to$ surface & flux $\to$ triple\\
-orientation & CCW & right-hand rule & outward\\
-\bottomrule
-\end{tabularx}
-\end{center}
 
 % ---------------------------------------------------------------------
 \subsection{Official examples}
 
 \begin{example}[Official example]\label{ex:div-1}
-Evaluate $\iint_S\vF\cdot\dvS$ for $\vF=\ip{3xy^2,\,xe^z,\,z^3}$,
-where $S$ is the surface of the solid bounded by the cylinder $y^2+z^2=1$ and
-the planes $x=-1$ and $x=2$.
+$\iint_S\vF\cdot\dvS$, $\vF=\ip{3xy^2,\,xe^z,\,z^3}$, $S$: surface of the solid
+bounded by $y^2+z^2=1$, $x=-1$, $x=2$.
 \end{example}
 \begin{solution}
-\step{1}{Conditions.} $S$ is the curved wall plus two end disks: a closed,
-piecewise smooth surface around a solid $E$. Take it outward. The components
-$3xy^2$, $xe^z$, $z^3$ have continuous partials on $\R^3$. So
-$\iint_S\vF\cdot\dvS=\iiint_E\divg\vF\dV$.
+\step{1}{} Closed (wall $+$ 2 disks), outward, smooth $\Rightarrow$ Divergence Theorem.
 
-\step{2}{Divergence.}
+\step{2}{} $\divg\vF=3y^2+0+3z^2=3(y^2+z^2)$.
+
+\step{3}{} Cylinder along the $x$-axis: $y=r\cos\theta$, $z=r\sin\theta$,
+$-1\le x\le2$, $0\le r\le1$, $0\le\theta\le2\pi$; $\divg\vF=3r^2$.
+
+\step{4}{}
 \[
-  \divg\vF=\pd{}{x}(3xy^2)+\pd{}{y}(xe^z)+\pd{}{z}(z^3)=3y^2+0+3z^2=3(y^2+z^2).
+  \int_{-1}^{2}\!\!\int_0^{2\pi}\!\!\int_0^1 3r^2\cdot r\,\dd r\,\dd\theta\,\dd x
+  =\int_{-1}^{2}\!\!\int_0^{2\pi}\tfrac34\,\dd\theta\,\dd x=\int_{-1}^{2}\tfrac{3\pi}{2}\,\dd x=\tfrac{3\pi}{2}\cdot3=\tfrac{9\pi}{2}.
 \]
-
-\step{3}{Bounds of $E$.} $y^2+z^2=1$ has no $x$ in it: it is a cylinder of
-radius $1$ along the \textbf{$x$-axis}. So use polar coordinates in the
-$yz$-plane: $y=r\cos\theta$, $z=r\sin\theta$, $x=x$, $\dV=r\,\dd r\,\dd\theta\,\dd x$.
-\begin{itemize}
-  \item $x$: from the plane $x=-1$ to the plane $x=2$, so $-1\le x\le2$.
-  \item $r$: from the axis ($r=0$) to the wall ($r=1$).
-  \item $\theta$: all the way around, $0\le\theta\le2\pi$.
-\end{itemize}
-In these coordinates $\divg\vF=3(r^2\cos^2\theta+r^2\sin^2\theta)=3r^2$.
-
-\step{4}{Integrate.}
-\begin{align*}
-  \iiint_E3r^2\,r\,\dd r\,\dd\theta\,\dd x
-  &=\int_{-1}^{2}\!\!\int_0^{2\pi}\!\!\int_0^1 3r^3\,\dd r\,\dd\theta\,\dd x
-   =\int_{-1}^{2}\!\!\int_0^{2\pi}\Bigl[\frac{3r^4}{4}\Bigr]_0^1\dd\theta\,\dd x\\
-  &=\int_{-1}^{2}\!\!\int_0^{2\pi}\frac34\,\dd\theta\,\dd x
-   =\int_{-1}^{2}\frac34\cdot2\pi\,\dd x=\frac{3\pi}{2}\Bigl[x\Bigr]_{-1}^{2}=\frac{3\pi}{2}\cdot3=\frac{9\pi}{2}.
-\end{align*}
 \finalans{$\dfrac{9\pi}{2}$.}
 \end{solution}
 \begin{shortcut}
-Constant limits $\Rightarrow$ product: $\Bigl(\int_{-1}^2\dd x\Bigr)\Bigl(\int_0^{2\pi}\dd\theta\Bigr)\Bigl(\int_0^1 3r^3\,\dd r\Bigr)=3\cdot2\pi\cdot\frac34$.
+Constant limits $\Rightarrow$ $\bigl(\int_{-1}^2\dd x\bigr)\bigl(\int_0^{2\pi}\dd\theta\bigr)\bigl(\int_0^1 3r^3\dd r\bigr)=3\cdot2\pi\cdot\frac34$.
 \end{shortcut}
 
-\begin{warning}[Two typos on the slide]
-The slide writes $E=\{0\le x\le1,\ y^2+z^2\le1\}$, but the planes are $x=-1$
-and $x=2$, so $-1\le x\le2$ (length $3$); only then is the answer
-$\frac{9\pi}{2}$. The slide also writes $3(r^2\sin^2\theta+r^2\cos\theta)$; it
-should be $3(r^2\cos^2\theta+r^2\sin^2\theta)=3r^2$.
+\begin{warning}[Slide typos]
+Slide: $0\le x\le1$ $\to$ should be $-1\le x\le2$. Slide: $3(r^2\sin^2\theta+r^2\cos\theta)$
+$\to$ should be $3(r^2\cos^2\theta+r^2\sin^2\theta)=3r^2$.
 \end{warning}
 
 \begin{example}[Official convenience question]\label{ex:div-2}
-Consider $\iint_S\vF\cdot\dvS$ with $\vF=\ip{xy,\,yz,\,zx}$ and $S$ the part of
-the paraboloid $z=4-x^2-y^2$ above the square $0\le x\le1$, $0\le y\le1$,
-oriented upward. Is it more convenient to evaluate directly or to use the
-Divergence Theorem?
+$\iint_S\vF\cdot\dvS$, $\vF=\ip{xy,yz,zx}$, $S$: $z=4-x^2-y^2$ above $[0,1]^2$, up.
+Direct or Divergence Theorem?
 \end{example}
 \begin{solution}
-$S$ is \emph{not} closed (it is a curved patch with no bottom or sides), so
-the Divergence Theorem cannot be used on it directly. Closing it would need
-five extra surfaces (the bottom square and four vertical sides), a triple
-integral, and five more flux integrals to subtract. Direct evaluation is one
-double integral (Example~\ref{ex:4-4}: $\frac{713}{180}$).
-\finalans{Direct evaluation is more convenient.}
+$S$ open $\Rightarrow$ Divergence Theorem needs 5 extra surfaces $\Rightarrow$
+\textbf{direct} is easier (Example~\ref{ex:4-4}: $\frac{713}{180}$).
 \end{solution}
 
 % ---------------------------------------------------------------------
-\subsection{Examples from the group slides}
+\subsection{Module and group-slide examples}
 
 \begin{example}[Module Example 6.6.2; group slides, Level 1]\label{ex:div-level1}
-Find the outward flux of
+Outward flux of
 \[ \vF=\ip{xy,\ y^2+e^{xz^2},\ \sin(xy)} \]
-through the boundary of the solid enclosed by $z=1-x^2$, $z=0$, $y=0$ and $y+z=2$.
+through the solid bounded by $z=1-x^2$, $z=0$, $y=0$, $y+z=2$.
 \end{example}
 \begin{solution}
-\step{1}{Conditions.} The four surfaces seal a solid; $\vF$ is smooth
-everywhere. (Directly we would need four separate surface integrals with
-$e^{xz^2}$ and $\sin(xy)$ in them.)
+\step{2}{} $\divg\vF=y+2y+0=3y$.
 
-\step{2}{Divergence.}
-$\divg\vF=\pd{}{x}(xy)+\pd{}{y}(y^2+e^{xz^2})+\pd{}{z}(\sin(xy))=y+2y+0=3y$.
+\step{3}{Bounds.} $0\le y\le2-z$ (wall to wall); $0\le z\le1-x^2$ (floor to roof);
+$1-x^2=0\Rightarrow-1\le x\le1$.
 
-\step{3}{Bounds.}
-\begin{itemize}
-  \item $y$ (innermost): from the wall $y=0$ to the slanted wall $y+z=2$,
-        i.e.\ $0\le y\le2-z$.
-  \item $z$: from the floor $z=0$ to the roof $z=1-x^2$.
-  \item $x$: the roof meets the floor where $1-x^2=0$, i.e.\ $x=\pm1$; so $-1\le x\le1$.
-\end{itemize}
-
-\step{4}{Integrate.}
-\[
-  \int_{-1}^{1}\!\!\int_0^{1-x^2}\!\!\int_0^{2-z}3y\,\dd y\,\dd z\,\dd x
-  =\int_{-1}^{1}\!\!\int_0^{1-x^2}\Bigl[\frac{3y^2}{2}\Bigr]_0^{2-z}\dd z\,\dd x
-  =\frac32\int_{-1}^{1}\!\!\int_0^{1-x^2}(2-z)^2\,\dd z\,\dd x .
-\]
-$z$-integral: $\int(2-z)^2\,\dd z=-\frac{(2-z)^3}{3}$, and at $z=1-x^2$ we have
-$2-z=1+x^2$:
-\[
-  \int_0^{1-x^2}(2-z)^2\,\dd z=\Bigl[-\frac{(2-z)^3}{3}\Bigr]_0^{1-x^2}
-  =-\frac{(1+x^2)^3}{3}+\frac{8}{3}=\frac{8-(1+x^2)^3}{3}.
-\]
-Expand $(1+x^2)^3=1+3x^2+3x^4+x^6$, so $8-(1+x^2)^3=7-3x^2-3x^4-x^6$:
+\step{4}{}
 \begin{align*}
-  \frac32\int_{-1}^{1}\frac{7-3x^2-3x^4-x^6}{3}\,\dd x
-  &=\frac12\Bigl[7x-x^3-\frac{3x^5}{5}-\frac{x^7}{7}\Bigr]_{-1}^{1}
-   =\frac12\cdot2\Bigl(7-1-\frac35-\frac17\Bigr)\\
-  &=\frac{245-35-21-5}{35}=\frac{184}{35}.
+  \int_{-1}^{1}\!\!\int_0^{1-x^2}\!\!\int_0^{2-z}3y\,\dd y\,\dd z\,\dd x
+  &=\tfrac32\int_{-1}^{1}\!\!\int_0^{1-x^2}(2-z)^2\,\dd z\,\dd x
+   =\tfrac32\int_{-1}^{1}\Bigl[-\tfrac{(2-z)^3}{3}\Bigr]_0^{1-x^2}\dd x\\
+  &=\tfrac12\int_{-1}^{1}\bigl[8-(1+x^2)^3\bigr]\dd x=\tfrac12\int_{-1}^{1}(7-3x^2-3x^4-x^6)\,\dd x\\
+  &=\Bigl[7x-x^3-\tfrac35x^5-\tfrac17x^7\Bigr]_0^1=7-1-\tfrac35-\tfrac17=\tfrac{184}{35}.
 \end{align*}
-\finalans{$\dfrac{184}{35}$ (positive: net outflow).}
+\finalans{$\dfrac{184}{35}$.}
 \end{solution}
 
-\begin{example}[Group slides, Level 2: cylindrical]\label{ex:div-level2}
-Find the outward flux of
+\begin{example}[Group slides, Level 2]\label{ex:div-level2}
+Outward flux of
 \[ \vF=\ip{x^3+y\sin z,\ 3x^2y+z^2,\ 3z(x^2+y^2)} \]
-through the closed boundary of the solid bounded by $z=4-x^2-y^2$ and $z=0$.
+through the solid bounded by $z=4-x^2-y^2$ and $z=0$.
 \end{example}
 \begin{solution}
-\step{2}{Divergence.}
-$\divg\vF=3x^2+3x^2+3(x^2+y^2)=9x^2+3y^2$.
+\step{2}{} $\divg\vF=3x^2+3x^2+3(x^2+y^2)=9x^2+3y^2=r^2(9\cos^2\theta+3\sin^2\theta)$.
 
-\step{3}{Bounds (cylindrical).} The roof $z=4-r^2$ meets the floor $z=0$ at
-$r=2$. So $0\le z\le4-r^2$, $0\le r\le2$, $0\le\theta\le2\pi$, and
-$\dV=r\,\dd z\,\dd r\,\dd\theta$. Also $9x^2+3y^2=r^2(9\cos^2\theta+3\sin^2\theta)$.
+\step{3}{} $0\le z\le4-r^2$, $0\le r\le2$, $0\le\theta\le2\pi$.
 
-\step{4}{Integrate.} $z$ first (the integrand has no $z$, so it just multiplies
-by the height $4-r^2$):
+\step{4}{}
+$z$: integrand has no $z$ $\Rightarrow$ $\int_0^{4-r^2}\dd z=4-r^2$. \
+$r$: $\displaystyle\int_0^2r^3(4-r^2)\,\dd r=\Bigl[r^4-\tfrac{r^6}{6}\Bigr]_0^2=16-\tfrac{64}{6}=\tfrac{16}{3}$.
+
+$\theta$ ($\cos^2\theta=\frac{1+\cos2\theta}{2}$, $\sin^2\theta=\frac{1-\cos2\theta}{2}$):
 \[
-  \int_0^{2\pi}\!\!\int_0^2(9\cos^2\theta+3\sin^2\theta)\,r^3(4-r^2)\,\dd r\,\dd\theta .
+  \int_0^{2\pi}(9\cos^2\theta+3\sin^2\theta)\,\dd\theta=\int_0^{2\pi}(6+3\cos2\theta)\,\dd\theta=\Bigl[6\theta+\tfrac32\sin2\theta\Bigr]_0^{2\pi}=12\pi .
 \]
-$r$-integral: $\int_0^2(4r^3-r^5)\,\dd r=\bigl[r^4-\frac{r^6}{6}\bigr]_0^2=16-\frac{64}{6}=\frac{16}{3}$.
-
-$\theta$-integral: $\int_0^{2\pi}9\cos^2\theta\,\dd\theta=9\pi$ and
-$\int_0^{2\pi}3\sin^2\theta\,\dd\theta=3\pi$ (Section~\ref{sec:integrals}),
-total $12\pi$.
-
-So the flux is $12\pi\cdot\frac{16}{3}=64\pi$.
+Total: $12\pi\cdot\frac{16}{3}=64\pi$.
 \finalans{$64\pi$.}
 \end{solution}
 
-\begin{example}[Group slides, Level 3: spherical]\label{ex:div-level3}
-Find the outward flux of $\vF=\ip{x^3,\,y^3,\,z^3}$ across the sphere
-$x^2+y^2+z^2=9$.
+\begin{example}[Group slides, Level 3]\label{ex:div-level3}
+Outward flux of $\vF=\ip{x^3,\,y^3,\,z^3}$ across $x^2+y^2+z^2=9$.
 \end{example}
 \begin{solution}
-\step{1}{Conditions.} The sphere is closed, outward, and $\vF$ is a polynomial:
-the Divergence Theorem applies.
+\step{2}{} $\divg\vF=3(x^2+y^2+z^2)=3R^2$ ($R$ = distance from origin).
 
-\step{2}{Divergence.} $\divg\vF=3x^2+3y^2+3z^2=3(x^2+y^2+z^2)=3R^2$, where
-$R$ is the distance from the origin.
+\step{3}{} Ball radius $3$: $0\le R\le3$; thin shell $\dV=4\pi R^2\,\dd R$.
 
-\step{3}{Bounds (thin shells, no $\phi$).} The solid is the ball of radius
-$\sqrt9=3$, so $R$ goes from $0$ to $3$. A thin shell at distance $R$ has
-volume $4\pi R^2\,\dd R$ (Chapter~1).
-
-\step{4}{Integrate.}
-\[
-  \iiint_E3R^2\dV=\int_0^3 3R^2\cdot4\pi R^2\,\dd R=12\pi\int_0^3R^4\,\dd R
-  =12\pi\Bigl[\frac{R^5}{5}\Bigr]_0^3=12\pi\cdot\frac{243}{5}=\frac{2916\pi}{5}.
-\]
+\step{4}{}
+$\displaystyle\int_0^3 3R^2\cdot4\pi R^2\,\dd R=12\pi\Bigl[\tfrac{R^5}{5}\Bigr]_0^3=12\pi\cdot\tfrac{243}{5}=\tfrac{2916\pi}{5}$.
 \finalans{$\dfrac{2916\pi}{5}$.}
 \end{solution}
 \begin{altmethod}
-\textbf{With spherical coordinates ($\phi$).}
-$0\le\rho\le3$, $0\le\phi\le\pi$, $0\le\theta\le2\pi$,
-$\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$ (a small spherical box has
-sides $\dd\rho$, $\rho\,\dd\phi$ and $\rho\sin\phi\,\dd\theta$).
-The integrand $3\rho^2\cdot\rho^2\sin\phi$ is a product of
-a $\rho$-part and a $\phi$-part, and the bounds are constants, so the integral
-splits:
-\[
-  \int_0^{2\pi}\dd\theta\cdot\int_0^\pi\sin\phi\,\dd\phi\cdot\int_0^3 3\rho^4\,\dd\rho
-  =\bigl[\theta\bigr]_0^{2\pi}\cdot\bigl[-\cos\phi\bigr]_0^{\pi}\cdot\Bigl[\frac{3\rho^5}{5}\Bigr]_0^3
-  =2\pi\cdot2\cdot\frac{729}{5}=\frac{2916\pi}{5}.
-\]
-($[-\cos\phi]_0^\pi=-(-1)-(-1)=2$, and $3\cdot3^5/5=729/5$.)
+\textbf{Spherical ($\phi$):} $\int_0^{2\pi}\!\int_0^\pi\!\int_0^3 3\rho^4\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta
+=2\pi\cdot2\cdot\frac{729}{5}=\frac{2916\pi}{5}$.
 \end{altmethod}
 
 \begin{example}[Group slides, bonus: box]\label{ex:div-bonus}
-Outward flux of $\vF=\ip{2x,\,3y,\,z}$ through the boundary of the box
-$0\le x\le4$, $0\le y\le3$, $0\le z\le2$.
+$\vF=\ip{2x,\,3y,\,z}$, box $0\le x\le4$, $0\le y\le3$, $0\le z\le2$.
 \end{example}
 \begin{solution}
-$\divg\vF=2+3+1=6$. The box gives constant bounds:
-\[
-  \int_0^4\!\!\int_0^3\!\!\int_0^2 6\,\dd z\,\dd y\,\dd x
-  =\int_0^4\!\!\int_0^3\Bigl[6z\Bigr]_0^2\dd y\,\dd x
-  =\int_0^4\!\!\int_0^3 12\,\dd y\,\dd x=\int_0^4 36\,\dd x=144 .
-\]
+$\divg\vF=2+3+1=6$:
+$\displaystyle\int_0^4\!\!\int_0^3\!\!\int_0^2 6\,\dd z\,\dd y\,\dd x=\int_0^4\!\!\int_0^3 12\,\dd y\,\dd x=\int_0^4 36\,\dd x=144$.
 \finalans{$144$.}
 \end{solution}
 \begin{shortcut}
-$\divg\vF=6$ constant $\Rightarrow$ $6\cdot\text{Vol}=6\cdot(4\cdot3\cdot2)=144$.
+$6\cdot\text{Vol}=6\cdot24=144$.
 \end{shortcut}
 
 \begin{example}[Group slides: mini quest 3]
-For $\vF=\ip{x,y,z}$, find the outward flux through the boundary of the cube
-$0\le x,y,z\le2$.
+$\vF=\ip{x,y,z}$, cube $0\le x,y,z\le2$.
 \end{example}
 \begin{solution}
-$\divg\vF=1+1+1=3$.
-$\int_0^2\!\int_0^2\!\int_0^2 3\,\dd z\,\dd y\,\dd x=\int_0^2\!\int_0^2 6\,\dd y\,\dd x=\int_0^2 12\,\dd x=24$.
+$\divg\vF=3$: $\int_0^2\!\int_0^2\!\int_0^2 3\,\dd z\,\dd y\,\dd x=\int_0^2\!\int_0^2 6\,\dd y\,\dd x=\int_0^2 12\,\dd x=24$.
 \finalans{$24$.}
 \end{solution}
 
-\subsection{Open surfaces: the capping trick (group slides)}
+\subsection{Open surface: cap it}
+$\Phi_{\text{open}}=\iiint_E\divg\vF\dV-\Phi_{\text{lid}}$.
 
-The theorem needs a \emph{closed} surface. For an open surface (a cone with
-no lid, a bowl with no bottom):
-\begin{enumerate}
-  \item Add a flat lid $S_{\text{lid}}$ so that the surface becomes closed.
-  \item Divergence Theorem on the closed surface: $\Phi_{\text{closed}}=\iiint_E\divg\vF\dV$.
-  \item Subtract the lid: $\Phi_{\text{open}}=\Phi_{\text{closed}}-\Phi_{\text{lid}}$.
-\end{enumerate}
-
-\begin{example}[Group slides: capping an open cone]\label{ex:div-open-cone}
-Find the outward (downward-and-away) flux of $\vF=\ip{x,\,y,\,z^2}$ across the
-open cone $z=\sqrt{x^2+y^2}$, $0\le z\le3$.
+\begin{example}[Group slides: open cone]\label{ex:div-open-cone}
+Outward (down-and-away) flux of $\vF=\ip{x,y,z^2}$ across $z=\sqrt{x^2+y^2}$, $0\le z\le3$.
 \end{example}
 \begin{solution}
-\step{1}{Add the lid.} The cone is open at the top. Add the disk
-$x^2+y^2\le9$ at $z=3$ (the cone's top rim: $\sqrt{x^2+y^2}=3$ means $r=3$),
-with outward normal $\ip{0,0,1}$ (up).
+\step{1}{Lid.} Disk $r\le3$ at $z=3$, $\vn=\vk$.
 
-\step{2}{Closed flux.} $\divg\vF=1+1+2z=2+2z$. The solid cone in cylindrical
-coordinates: the cone is $z=r$, the lid is $z=3$, so $r\le z\le3$,
-$0\le r\le3$, $0\le\theta\le2\pi$.
+\step{2}{Closed.} $\divg\vF=2+2z$; $r\le z\le3$, $0\le r\le3$:
 \begin{align*}
-  \Phi_{\text{closed}}&=\int_0^{2\pi}\!\!\int_0^3\!\!\int_r^3(2+2z)\,r\,\dd z\,\dd r\,\dd\theta
-  =\int_0^{2\pi}\!\!\int_0^3\Bigl[2z+z^2\Bigr]_{z=r}^{z=3}r\,\dd r\,\dd\theta\\
-  &=\int_0^{2\pi}\!\!\int_0^3\bigl(15-2r-r^2\bigr)r\,\dd r\,\dd\theta
-   =\int_0^{2\pi}\Bigl[\frac{15r^2}{2}-\frac{2r^3}{3}-\frac{r^4}{4}\Bigr]_0^3\dd\theta\\
-  &=\int_0^{2\pi}\Bigl(\frac{135}{2}-18-\frac{81}{4}\Bigr)\dd\theta=\frac{117}{4}\cdot2\pi=\frac{117\pi}{2}.
+  \int_0^{2\pi}\!\!\int_0^3\Bigl[2z+z^2\Bigr]_{r}^{3}r\,\dd r\,\dd\theta
+  &=\int_0^{2\pi}\!\!\int_0^3(15-2r-r^2)r\,\dd r\,\dd\theta\\
+  &=2\pi\Bigl[\tfrac{15}{2}r^2-\tfrac23r^3-\tfrac14r^4\Bigr]_0^3=2\pi\cdot\tfrac{117}{4}=\tfrac{117\pi}{2}.
 \end{align*}
+\step{3}{Lid.} $\vF\cdot\vk=z^2=9$: $\int_0^{2\pi}\!\int_0^3 9r\,\dd r\,\dd\theta=81\pi$.
 
-\step{3}{Lid flux.} On the lid $z=3$ and $\vn=\ip{0,0,1}$, so
-$\vF\cdot\vn=z^2=9$:
-\[
-  \Phi_{\text{lid}}=\int_0^{2\pi}\!\!\int_0^3 9\,r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[\frac{9r^2}{2}\Bigr]_0^3\dd\theta=\frac{81}{2}\cdot2\pi=81\pi .
-\]
-
-\step{4}{Subtract.} $\Phi_{\text{cone}}=\frac{117\pi}{2}-81\pi=\frac{117\pi-162\pi}{2}=-\frac{45\pi}{2}$.
+\step{4}{} $\frac{117\pi}{2}-81\pi=-\frac{45\pi}{2}$.
 \finalans{$-\dfrac{45\pi}{2}$.}
 \end{solution}
 
-\subsection{Exam notes for the Divergence Theorem}
+\subsection{Exam notes}
 \begin{itemize}
-  \item ``Surface of the solid bounded by \ldots'' means a \emph{closed}
-        surface: think Divergence Theorem first.
-  \item Read the cylinder's axis from the missing variable: $y^2+z^2=1$ has no
-        $x$, so it runs along the $x$-axis.
-  \item Ball: thin shells, $\dV=4\pi R^2\,\dd R$ (or spherical,
-        $\dV=\rho^2\sin\phi\,\dd\rho\,\dd\phi\,\dd\theta$). Cylinder: $\dV=r\,\dd z\,\dd r\,\dd\theta$.
-  \item Open surface: cap it, use the theorem, subtract the cap.
+  \item ``Surface of the solid bounded by \ldots'' $\Rightarrow$ closed $\Rightarrow$ Divergence Theorem.
+  \item Missing variable gives the cylinder's axis ($y^2+z^2=1$: $x$-axis).
+  \item Ball: $4\pi R^2\,\dd R$ (or spherical $\rho^2\sin\phi$). Cylinder: $r\,\dd z\,\dd r\,\dd\theta$.
 \end{itemize}

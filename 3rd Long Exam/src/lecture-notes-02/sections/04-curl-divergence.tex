@@ -185,40 +185,16 @@ $0$). For each:
 \end{figure}
 
 \begin{solution}
-Think of $\vF=\ip{P,Q,0}$ with $P,Q$ depending only on $x,y$. Then
-$\divg\vF=P_x+Q_y$ and $\curl\vF=\ip{0,0,Q_x-P_y}$, so the curl can only
-point along $\pm\vk$.
+$\vF=\ip{P,Q,0}$ $\Rightarrow$ $\divg\vF=P_x+Q_y$, \ $\curl\vF=\ip{0,0,Q_x-P_y}$.
 
-\textbf{(i) Uniform upward arrows.} All arrows are the same, so $\vF$ is
-constant: $P_x=Q_y=0$ and $Q_x=P_y=0$.
-\[
-  \divg\vF=0,\qquad\curl\vF=\vzero .
-\]
+\textbf{(i)} All arrows equal $\Rightarrow$ $\vF$ constant $\Rightarrow$ all partials $0$
+$\Rightarrow$ $\divg\vF=0$, $\curl\vF=\vzero$.
 
-\textbf{(ii) Arrows that tilt up and grow as $y$ increases.} The horizontal
-part of each arrow stays the same everywhere ($P$ constant), while the
-vertical part grows with $y$ and does not change along a row ($Q$ increases
-with $y$, independent of $x$). A model is $\vF=\ip{1,\,y}$. So $Q_y>0$ and
-$P_x=0$:
-\[
-  \divg\vF>0 .
-\]
-There is no shear: $Q_x=0$ and $P_y=0$, so $\curl\vF=\vzero$ (a paddle
-wheel moves along without spinning).
+\textbf{(ii)} Model $\vF=\ip{1,y}$: $P_x=0$, $Q_y=1>0$ $\Rightarrow$ $\divg\vF>0$;
+$Q_x=P_y=0$ $\Rightarrow$ $\curl\vF=\vzero$.
 
-\textbf{(iii) Rightward on top, leftward on the bottom.} Arrows are
-horizontal ($Q=0$) and do not change along a row ($P_x=0$), so
-\[
-  \divg\vF=0 .
-\]
-But $P$ increases as $y$ increases (from negative at the bottom to positive at
-the top), so $P_y>0$ and
-\[
-  \curl\vF=\ip{0,0,Q_x-P_y}=\ip{0,0,-P_y},
-\]
-which points in the \textbf{negative $z$-direction} (into the page). A paddle
-wheel turns \emph{clockwise}: its top is pushed right, its bottom left. A
-model is $\vF=\ip{y-c,\,0}$, with $\curl\vF=\ip{0,0,-1}$.
+\textbf{(iii)} Model $\vF=\ip{y-c,0}$: $P_x=0$, $Q=0$ $\Rightarrow$ $\divg\vF=0$;
+$P_y=1>0$ $\Rightarrow$ $\curl\vF=\ip{0,0,-1}$, along $-\vk$ (clockwise spin).
 \finalans{(i) $\divg=0$, $\curl=\vzero$;\quad (ii) $\divg>0$, $\curl=\vzero$;\quad
 (iii) $\divg=0$, $\curl\ne\vzero$, pointing along $-\vk$.}
 \end{solution}
@@ -229,25 +205,19 @@ model is $\vF=\ip{y-c,\,0}$, with $\curl\vF=\ip{0,0,-1}$.
 Determine whether $\vF=\ip{y^2z^3,\,2xyz^3,\,3xy^2z^2}$ is conservative.
 \end{example}
 \begin{solution}
-\step{1}{Domain.} The components are polynomials, so $\vF$ is defined on
-all of $\R^3$ with continuous partial derivatives. Theorem~\ref{thm:curlcons}(2)
-applies once we know the curl.
-
-\step{2}{Curl, component by component.}
+Polynomials $\Rightarrow$ continuous partials on $\R^3$.
 \begin{align*}
   R_y-Q_z&=\pd{}{y}(3xy^2z^2)-\pd{}{z}(2xyz^3)=6xyz^2-6xyz^2=0,\\
   P_z-R_x&=\pd{}{z}(y^2z^3)-\pd{}{x}(3xy^2z^2)=3y^2z^2-3y^2z^2=0,\\
   Q_x-P_y&=\pd{}{x}(2xyz^3)-\pd{}{y}(y^2z^3)=2yz^3-2yz^3=0.
 \end{align*}
-So $\curl\vF=\ip{0,0,0}=\vzero$.
+$\Rightarrow$ $\curl\vF=\vzero$ on $\R^3$ $\Rightarrow$ conservative.
 \finalans{$\vF$ is conservative.}
 \end{solution}
 
-\begin{remark}[Going further: the potential]
-Integrating $f_x=y^2z^3$ gives $f=xy^2z^3+g(y,z)$; then $f_y=2xyz^3+g_y$
-forces $g_y=0$, and $f_z=3xy^2z^2+g_z$ forces $g_z=0$. So
-$f(x,y,z)=xy^2z^3$, and for example $\int_C\vF\cdot\dr$ from $(0,0,0)$ to
-$(1,1,1)$ along \emph{any} path equals $f(1,1,1)-f(0,0,0)=1$.
+\begin{remark}[Potential]
+$f_x=y^2z^3\Rightarrow f=xy^2z^3+g(y,z)$; $f_y=2xyz^3+g_y\Rightarrow g_y=0$;
+$f_z=3xy^2z^2+g_z\Rightarrow g_z=0$ $\Rightarrow$ $f=xy^2z^3$.
 \end{remark}
 
 \subsection{Exam notes for curl and divergence}

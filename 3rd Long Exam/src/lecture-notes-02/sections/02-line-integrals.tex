@@ -2,32 +2,22 @@
 \section{Line Integrals}\label{ch:line}
 % =====================================================================
 
-An ordinary integral $\int_a^b f(x)\,\dd x$ adds up $f$ along an interval of
-the $x$-axis. A \emph{line integral} adds up $f$ along a curve $C$. If
-$f\ge0$, $\int_C f\ds$ is the area of a ``curtain'' standing on $C$ with
-height $f$.
-
 \subsection{Scalar line integrals $\int_C f\ds$}
 
 \begin{definition}[Scalar line integral]
-If $C$ is given by $\vr(t)$, $a\le t\le b$, then
+$C$: $\vr(t)$, $a\le t\le b$:
 \begin{align*}
-  \int_C f(x,y)\ds &= \int_a^b f\bigl(x(t),y(t)\bigr)\sqrt{[x'(t)]^2+[y'(t)]^2}\,\dd t
-  &&\text{(plane curve)},\\
-  \int_C f(x,y,z)\ds &= \int_a^b f\bigl(x(t),y(t),z(t)\bigr)\sqrt{[x'(t)]^2+[y'(t)]^2+[z'(t)]^2}\,\dd t
-  &&\text{(space curve)}.
+  \int_C f(x,y)\ds &= \int_a^b f\bigl(x(t),y(t)\bigr)\sqrt{[x'(t)]^2+[y'(t)]^2}\,\dd t,\\
+  \int_C f(x,y,z)\ds &= \int_a^b f\bigl(x(t),y(t),z(t)\bigr)\sqrt{[x'(t)]^2+[y'(t)]^2+[z'(t)]^2}\,\dd t .
 \end{align*}
 \end{definition}
 
-\begin{strategy}{Solving process for $\int_C f\ds$}
-\begin{enumerate}
-  \item[\textbf{1.}] \textbf{Parametrize} $C$ and find the $t$-interval
-        (Section~\ref{sec:param-curves}). Always write it with $a<b$.
-  \item[\textbf{2.}] \textbf{Differentiate:} $x'(t)$, $y'(t)$ (and $z'(t)$).
-  \item[\textbf{3.}] \textbf{Speed:} $\ds=\sqrt{[x']^2+[y']^2(+[z']^2)}\,\dd t$. Simplify it.
-  \item[\textbf{4.}] \textbf{Substitute} $x(t),y(t),z(t)$ into $f$ and multiply by the speed.
-  \item[\textbf{5.}] \textbf{Integrate} from $a$ to $b$.
-\end{enumerate}
+\begin{strategy}{Steps for $\int_C f\ds$}
+\textbf{1.} Parametrize $C$, $a\le t\le b$.\quad
+\textbf{2.} $x',y'(,z')$.\quad
+\textbf{3.} $\ds=\sqrt{[x']^2+[y']^2(+[z']^2)}\,\dd t$.\quad
+\textbf{4.} Substitute into $f$.\quad
+\textbf{5.} Integrate.
 \end{strategy}
 
 \begin{example}[Official Example 1.1]\label{ex:1-1}
@@ -37,7 +27,7 @@ circle $x^2+y^2=16$.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=0.45,>=Stealth]
+\begin{tikzpicture}[scale=0.42,>=Stealth]
   \draw[->] (-5,0)--(5.5,0) node[right]{$x$};
   \draw[->] (0,-5)--(0,5.5) node[above]{$y$};
   \draw[dashed,black!40] (0,4) arc (90:270:4);
@@ -51,65 +41,31 @@ circle $x^2+y^2=16$.
 \end{figure}
 
 \begin{solution}
-\step{1}{Parametrize $C$.}
-The circle has radius $\sqrt{16}=4$, so $x=4\cos t$, $y=4\sin t$.
+\step{1}{Parametrize.} Radius $4$; right half: bottom $(0,-4)\to$ top $(0,4)$:
+\[ x=4\cos t,\quad y=4\sin t,\quad -\tfrac{\pi}{2}\le t\le\tfrac{\pi}{2}. \]
+\step{2--3}{Speed.} $x'=-4\sin t$, $y'=4\cos t$ $\Rightarrow$
+$\ds=\sqrt{16\sin^2t+16\cos^2t}\,\dd t=4\,\dd t$.
 
-\textit{Where the bounds come from:} $t$ is the angle from the positive
-$x$-axis. The right half goes from the bottom point $(0,-4)$, which is at
-angle $t=-\frac{\pi}{2}$, through $(4,0)$ at $t=0$, up to the top point
-$(0,4)$ at $t=\frac{\pi}{2}$. So $-\frac{\pi}{2}\le t\le\frac{\pi}{2}$.
-Check: on this interval $\cos t\ge0$, so $x\ge0$ (right half). \checkok
-
-\step{2}{Differentiate.} $x'(t)=-4\sin t$, \ $y'(t)=4\cos t$.
-
-\step{3}{Speed.}
-\[
-  \ds=\sqrt{(-4\sin t)^2+(4\cos t)^2}\,\dd t=\sqrt{16(\sin^2t+\cos^2t)}\,\dd t=\sqrt{16}\,\dd t=4\,\dd t .
-\]
-
-\step{4}{Substitute.} $xy^4=(4\cos t)(4\sin t)^4=4\cdot256\cos t\sin^4t=1024\cos t\sin^4t$. So
-\[
-  \int_C xy^4\ds=\int_{-\pi/2}^{\pi/2}1024\cos t\sin^4t\cdot4\,\dd t
-  =4096\int_{-\pi/2}^{\pi/2}\sin^4t\cos t\,\dd t .
-\]
-
-\step{5}{Integrate.} Let $w=\sin t$, $\dd w=\cos t\,\dd t$. New limits:
-$t=-\frac{\pi}{2}\Rightarrow w=\sin(-\frac{\pi}{2})=-1$;
-$t=\frac{\pi}{2}\Rightarrow w=1$.
-\[
-  4096\int_{-1}^{1}w^4\,\dd w=4096\Bigl[\frac{w^5}{5}\Bigr]_{-1}^{1}
-  =4096\Bigl(\frac15-\Bigl(-\frac15\Bigr)\Bigr)=4096\cdot\frac25=\frac{8192}{5}.
-\]
+\step{4--5}{Substitute, integrate} ($w=\sin t$, $\dd w=\cos t\,\dd t$, $w:-1\to1$):
+\begin{align*}
+  \int_C xy^4\ds&=\int_{-\pi/2}^{\pi/2}(4\cos t)(4\sin t)^4(4\,\dd t)=4096\int_{-\pi/2}^{\pi/2}\sin^4t\cos t\,\dd t\\
+  &=4096\int_{-1}^{1}w^4\,\dd w=4096\Bigl[\frac{w^5}{5}\Bigr]_{-1}^{1}=4096\cdot\frac25=\frac{8192}{5}.
+\end{align*}
 \finalans{$\dfrac{8192}{5}$.}
 \end{solution}
 
 \subsection{Vector line integrals $\int_C\vF\cdot\dr$}
 
-\begin{definition}[Vector line integral (work)]
-If $C$ is given by $\vr(t)$, $a\le t\le b$,
-\[
-  \int_C\vF\cdot\dr=\int_a^b\vF(\vr(t))\cdot\vr'(t)\,\dd t .
-\]
-Writing $\vF=\ip{P,Q}$ and $\dr=\ip{\dd x,\dd y}$ gives the same thing in the
-form $\int_C P\,\dd x+Q\,\dd y$ (and $+R\,\dd z$ in space).
+\begin{definition}[Vector line integral]
+$\displaystyle\int_C\vF\cdot\dr=\int_a^b\vF(\vr(t))\cdot\vr'(t)\,\dd t=\int_C P\,\dd x+Q\,\dd y\ (+R\,\dd z)$.
+Reversing $C$ changes the sign. Pieces: $\int_C=\int_{C_1}+\int_{C_2}+\cdots$.
 \end{definition}
 
-\begin{warning}
-A vector line integral \emph{depends on direction}: going backwards changes the
-sign. For a curve made of pieces $C=C_1\cup C_2\cup\cdots$, do each piece
-separately, each in the direction of $C$, and add.
-\end{warning}
-
-\begin{strategy}{Solving process for $\int_C P\,\dd x+Q\,\dd y$}
-\begin{enumerate}
-  \item[\textbf{1.}] Write $\vF\cdot\dr=P\,\dd x+Q\,\dd y$.
-  \item[\textbf{2.}] Split $C$ into pieces if it has corners.
-  \item[\textbf{3.}] For each piece: parametrize (segments: $(1-t)P_0+tP_1$,
-        $0\le t\le1$), then write $\dd x=x'(t)\,\dd t$, $\dd y=y'(t)\,\dd t$.
-  \item[\textbf{4.}] Substitute everything, simplify to one polynomial (or
-        trig expression) in $t$, and integrate.
-  \item[\textbf{5.}] Add the pieces.
-\end{enumerate}
+\begin{strategy}{Steps for $\int_C P\,\dd x+Q\,\dd y$}
+\textbf{1.} Split $C$ into pieces.\quad
+\textbf{2.} Each piece: $\vr(t)=(1-t)P_0+tP_1$, $0\le t\le1$; $\dd x=x'\,\dd t$, $\dd y=y'\,\dd t$.\quad
+\textbf{3.} Substitute, integrate.\quad
+\textbf{4.} Add.
 \end{strategy}
 
 \begin{example}[Official Example 1.2]\label{ex:1-2}
@@ -138,94 +94,42 @@ $(3,0)$, and from $(3,0)$ to $(0,0)$.
   \fill (2,1) circle (1pt) node[above]{$(2,1)$};
   \fill (3,0) circle (1pt) node[below]{$(3,0)$};
 \end{tikzpicture}
-\caption{The triangle of Examples~\ref{ex:1-2} and~\ref{ex:2-1}, traced
-\emph{clockwise} (the region is on the right).}
+\caption{The triangle of Examples~\ref{ex:1-2} and~\ref{ex:2-1} (traced clockwise).}
 \label{fig:triangle}
 \end{figure}
 
 \begin{solution}
-\step{1}{Write the integrand.}
-$\vF\cdot\dr=\ip{x+2y,\,x^2}\cdot\ip{\dd x,\dd y}=(x+2y)\,\dd x+x^2\,\dd y$.
+$\displaystyle\int_C\vF\cdot\dr=\int_C(x+2y)\,\dd x+x^2\,\dd y=\int_{C_1}+\int_{C_2}+\int_{C_3}$.
 
-\step{2}{Split.} $C=C_1\cup C_2\cup C_3$, so
-$\int_C=\int_{C_1}+\int_{C_2}+\int_{C_3}$.
-
-\step{3a}{$C_1$: $(0,0)\to(2,1)$.}
-$\vr(t)=(0,0)+t\bigl((2,1)-(0,0)\bigr)=(2t,\,t)$, so $x=2t$, $y=t$,
-$0\le t\le1$ ($t=0$ gives $(0,0)$, $t=1$ gives $(2,1)$). Then
-$\dd x=2\,\dd t$, $\dd y=\dd t$, and
-\begin{align*}
-  \int_{C_1}(x+2y)\,\dd x+x^2\,\dd y
-  &=\int_0^1\bigl[(2t+2t)(2)+(2t)^2(1)\bigr]\dd t=\int_0^1\bigl(8t+4t^2\bigr)\dd t\\
-  &=\Bigl[4t^2+\frac{4t^3}{3}\Bigr]_0^1=4+\frac43=\frac{16}{3}.
-\end{align*}
-
-\step{3b}{$C_2$: $(2,1)\to(3,0)$.}
-$\vr(t)=(2,1)+t\bigl((3,0)-(2,1)\bigr)=(2+t,\ 1-t)$, $0\le t\le1$. Then
-$\dd x=\dd t$, $\dd y=-\dd t$. Here $x+2y=(2+t)+2(1-t)=4-t$ and
-$x^2=(2+t)^2=4+4t+t^2$:
-\begin{align*}
-  \int_{C_2}&=\int_0^1\bigl[(4-t)(1)+(4+4t+t^2)(-1)\bigr]\dd t
-  =\int_0^1\bigl(-5t-t^2\bigr)\dd t\\
-  &=\Bigl[-\frac{5t^2}{2}-\frac{t^3}{3}\Bigr]_0^1=-\frac52-\frac13=-\frac{17}{6}.
-\end{align*}
-(The slide prints the middle integrand as $-5t^2-t^2$; it should be
-$-5t-t^2$. The slide's value $-\frac{17}{6}$ is right.)
-
-\step{3c}{$C_3$: $(3,0)\to(0,0)$.}
-$\vr(t)=(3,0)+t\bigl((0,0)-(3,0)\bigr)=(3-3t,\ 0)$, $0\le t\le1$. Then
-$\dd x=-3\,\dd t$ and $\dd y=0$ (since $y=0$ is constant):
-\[
-  \int_{C_3}=\int_0^1\bigl[(3-3t+0)(-3)+0\bigr]\dd t=\int_0^1\bigl(9t-9\bigr)\dd t
-  =\Bigl[\frac{9t^2}{2}-9t\Bigr]_0^1=\frac92-9=-\frac92 .
-\]
-
-\step{4}{Add.}
-\[
-  \int_C\vF\cdot\dr=\frac{16}{3}-\frac{17}{6}-\frac{9}{2}
-  =\frac{32}{6}-\frac{17}{6}-\frac{27}{6}=\frac{-12}{6}=-2 .
-\]
+\step{$C_1$}{$(0,0)\to(2,1)$.} $x=2t$, $y=t$, $0\le t\le1$ $\Rightarrow$ $\dd x=2\,\dd t$, $\dd y=\dd t$:
+\[ \int_0^1\bigl[(2t+2t)(2)+(2t)^2\bigr]\dd t=\int_0^1(8t+4t^2)\,\dd t=\Bigl[4t^2+\tfrac43t^3\Bigr]_0^1=\tfrac{16}{3}. \]
+\step{$C_2$}{$(2,1)\to(3,0)$.} $x=2+t$, $y=1-t$ $\Rightarrow$ $\dd x=\dd t$, $\dd y=-\dd t$:
+\[ \int_0^1\bigl[(4-t)-(2+t)^2\bigr]\dd t=\int_0^1(-5t-t^2)\,\dd t=\Bigl[-\tfrac52t^2-\tfrac13t^3\Bigr]_0^1=-\tfrac{17}{6}. \]
+\step{$C_3$}{$(3,0)\to(0,0)$.} $x=3-3t$, $y=0$ $\Rightarrow$ $\dd x=-3\,\dd t$, $\dd y=0$:
+\[ \int_0^1(3-3t)(-3)\,\dd t=\int_0^1(9t-9)\,\dd t=\Bigl[\tfrac92t^2-9t\Bigr]_0^1=-\tfrac92. \]
+\step{Add}{} $\dfrac{16}{3}-\dfrac{17}{6}-\dfrac92=\dfrac{32-17-27}{6}=-2$.
 \finalans{$-2$.}
 \end{solution}
 
-\begin{remark}[Can we use the FTLI here?]
-No. $P=x+2y$ gives $P_y=2$, $Q=x^2$ gives $Q_x=2x$; these are not equal, so
-$\vF$ is \emph{not} conservative. But $C$ is a closed plane curve, so Green's
-Theorem \emph{does} apply (Example~\ref{ex:2-1}).
+\begin{remark}
+FTLI? $P_y=2\ne2x=Q_x$ $\Rightarrow$ not conservative $\Rightarrow$ no. Green? Yes (closed plane curve): Example~\ref{ex:2-1}.
 \end{remark}
 
 \subsection{The Fundamental Theorem for Line Integrals}
 
 \begin{theorem}[FTLI]\label{thm:ftli}
-Let $C$ be a piecewise smooth curve in an open region $R$, parametrized by
-$\vr(t)$, $a\le t\le b$. If $\vF=\grad f$ is conservative on $R$ and its
-components are continuous on $R$, then
-\[
-  \int_C\vF\cdot\dr=\int_C\grad f\cdot\dr=f(\vr(b))-f(\vr(a)) .
-\]
-$f$ is a \emph{potential function} of $\vF$. The answer depends only on the
-end point and the start point.
+$\vF=\grad f$ conservative, continuous on an open region containing $C$:
+$\displaystyle\int_C\vF\cdot\dr=f(\vr(b))-f(\vr(a))$.
 \end{theorem}
 
-\begin{keybox}{Test for conservative fields}
-\begin{itemize}
-  \item Plane, $\vF=\ip{P,Q}$: if $P_y=Q_x$ (and $P,Q$ have continuous partials
-        on an open, simply connected region, e.g.\ all of $\R^2$), $\vF$ is conservative.
-  \item Space, $\vF=\ip{P,Q,R}$ on all of $\R^3$: check \textbf{all three}
-        pairs $P_y=Q_x$, $Q_z=R_y$, $R_x=P_z$ (this is $\curl\vF=\vzero$).
-  \item If any one pair fails, $\vF$ is \emph{not} conservative.
-\end{itemize}
+\begin{keybox}{Conservative test}
+Plane: $P_y=Q_x$ (on $\R^2$). \quad Space: $P_y=Q_x$, $Q_z=R_y$, $R_x=P_z$ ($\curl\vF=\vzero$ on $\R^3$).
 \end{keybox}
 
-\begin{strategy}{Solving process for the FTLI}
-\begin{enumerate}
-  \item[\textbf{1.}] \textbf{Test} that $\vF$ is conservative (all pairs).
-  \item[\textbf{2.}] \textbf{Find $f$} by ``integrate and match'':
-        integrate $f_x=P$ with respect to $x$, adding an unknown $g(y,z)$;
-        differentiate in $y$ and match with $Q$ to find $g$; repeat with $z$.
-  \item[\textbf{3.}] \textbf{Check} $\grad f=\vF$.
-  \item[\textbf{4.}] \textbf{Evaluate} $f(\text{end})-f(\text{start})$.
-\end{enumerate}
+\begin{strategy}{Steps for the FTLI}
+\textbf{1.} Test.\quad
+\textbf{2.} $f_x=P\Rightarrow f=\int P\,\dd x+g(y,z)$; match $f_y=Q$, then $f_z=R$.\quad
+\textbf{3.} $f(\text{end})-f(\text{start})$.
 \end{strategy}
 
 \begin{example}[Official Example 1.3]\label{ex:1-3}
@@ -234,76 +138,39 @@ $\vF(x,y,z)=\ip{yz,\,xz,\,xy+2z}$ and $C$ is the line segment from
 $(1,0,-2)$ to $(4,6,3)$.
 \end{example}
 \begin{solution}
-\step{1}{Is $\vF$ conservative?}
-$P=yz$, $Q=xz$, $R=xy+2z$ (polynomials, continuous on $\R^3$):
-\[
-  P_y=z,\ Q_x=z\ \checkmark\qquad Q_z=x,\ R_y=x\ \checkmark\qquad R_x=y,\ P_z=y\ \checkmark
-\]
-All three pairs match, so $\vF$ is conservative.
+\step{1}{Test.} $P_y=z=Q_x$, \ $Q_z=x=R_y$, \ $R_x=y=P_z$ $\Rightarrow$ conservative.
 
-\step{2}{Find $f$ with $\grad f=\vF$.}
-\begin{itemize}
-  \item $f_x=yz$. Integrate in $x$ (treat $y,z$ as constants):
-        $f=xyz+g(y,z)$.
-  \item Differentiate in $y$: $f_y=xz+g_y$. This must equal $Q=xz$, so
-        $g_y=0$; hence $g$ depends on $z$ only: $g=h(z)$, and $f=xyz+h(z)$.
-  \item Differentiate in $z$: $f_z=xy+h'(z)$. This must equal $R=xy+2z$, so
-        $h'(z)=2z$ and $h(z)=z^2$.
-\end{itemize}
-So $f(x,y,z)=xyz+z^2$.
-
-\step{3}{Check.} $\grad f=\ip{yz,\ xz,\ xy+2z}=\vF$. \checkok
-
-\step{4}{Apply the FTLI.} Start $(1,0,-2)$, end $(4,6,3)$:
-\begin{align*}
-  f(4,6,3)&=4\cdot6\cdot3+3^2=72+9=81,\\
-  f(1,0,-2)&=1\cdot0\cdot(-2)+(-2)^2=0+4=4,\\
-  \int_C\vF\cdot\dr&=81-4=77 .
-\end{align*}
+\step{2}{Potential.}
+$f_x=yz\Rightarrow f=xyz+g(y,z)$;\
+$f_y=xz+g_y=xz\Rightarrow g=h(z)$;\
+$f_z=xy+h'(z)=xy+2z\Rightarrow h=z^2$.
+\[ f(x,y,z)=xyz+z^2 . \]
+\step{3}{FTLI.}
+$\displaystyle\int_C\vF\cdot\dr=f(4,6,3)-f(1,0,-2)=(72+9)-(0+4)=77$.
 \finalans{$77$.}
 \end{solution}
-
 \begin{altmethod}
-Direct parametrization gives the same value. With
-$\vr(t)=\ip{1+3t,\,6t,\,-2+5t}$, $0\le t\le1$, and $\vr'(t)=\ip{3,6,5}$,
-\[
-  \vF(\vr(t))\cdot\vr'(t)=3(6t)(5t-2)+6(1+3t)(5t-2)+5\bigl[(1+3t)(6t)+2(5t-2)\bigr]
-  =270t^2+38t-32,
-\]
-and $\int_0^1(270t^2+38t-32)\,\dd t=\bigl[90t^3+19t^2-32t\bigr]_0^1=90+19-32=77$.
+Direct: $\vr(t)=\ip{1+3t,6t,-2+5t}$, $\vr'=\ip{3,6,5}$,
+$\vF\cdot\vr'=270t^2+38t-32$ $\Rightarrow$ $\bigl[90t^3+19t^2-32t\bigr]_0^1=77$.
 \end{altmethod}
 
 \begin{example}[Official Example 1.4]\label{ex:1-4}
-The vector field $\vF(x,y)=\ip{2xy,\,x^2}$ is shown with three different curves
-that start at $(1,2)$ and end at $(3,2)$.
-(a)~Does $\int_C\vF\cdot\dr$ have the same value for all three curves?
-(b)~What is this common value?
+$\vF(x,y)=\ip{2xy,\,x^2}$; three curves from $(1,2)$ to $(3,2)$.
+(a)~Same value of $\int_C\vF\cdot\dr$ for all three? (b)~What is it?
 \end{example}
 \begin{solution}
-\step{1}{Test.} $P=2xy$, $Q=x^2$: $P_y=2x$ and $Q_x=2x$. Equal, and $P,Q$
-have continuous first partials on the open, simply connected domain $\R^2$, so
-$\vF$ is conservative.
+(a) $P_y=2x=Q_x$, continuous on $\R^2$ $\Rightarrow$ conservative $\Rightarrow$
+independent of path. Same endpoints $\Rightarrow$ \textbf{yes}.
 
-(a) \textbf{Yes.} A conservative field gives a path-independent line
-integral, and all three curves share the start $(1,2)$ and end $(3,2)$.
-
-\step{2}{Potential.} $f_x=2xy\Rightarrow f=x^2y+g(y)$. Then
-$f_y=x^2+g'(y)$ must equal $Q=x^2$, so $g'(y)=0$ and $g$ is a constant (take $0$).
-So $f=x^2y$.
-
-(b) $f(3,2)-f(1,2)=(9)(2)-(1)(2)=18-2=16$.
+(b) $f_x=2xy\Rightarrow f=x^2y+g(y)$; $f_y=x^2+g'=x^2\Rightarrow g'=0$ $\Rightarrow$ $f=x^2y$.
+\[ \int_C\vF\cdot\dr=f(3,2)-f(1,2)=18-2=16 . \]
 \finalans{(a) yes; (b) $16$.}
 \end{solution}
 
-\subsection{Exam notes for line integrals}
+\subsection{Exam notes}
 \begin{itemize}
-  \item $\int_C f\ds$: direction does not matter, the speed
-        $\norm{\vr'(t)}$ must appear, and the lower limit is smaller than the
-        upper limit.
-  \item $\int_C\vF\cdot\dr$: direction matters, and there is \emph{no}
-        square root; $\vr'(t)$ is already inside the dot product.
-  \item ``Any smooth curve from $A$ to $B$'' means: test conservative, then FTLI.
-  \item A field with $P_y=Q_x$ but a division by zero inside the curve (for
-        example $\frac{\ip{-y,x}}{x^2+y^2}$ around the origin) need not be
-        conservative there; see Practice~2.7.
+  \item $\int_C f\ds$: speed needed; direction does not matter.
+  \item $\int_C\vF\cdot\dr$: no square root; direction matters.
+  \item ``Any curve from $A$ to $B$'' $\Rightarrow$ test, then FTLI.
+  \item Division by zero inside the curve: $P_y=Q_x$ is not enough (Practice~2.7).
 \end{itemize}

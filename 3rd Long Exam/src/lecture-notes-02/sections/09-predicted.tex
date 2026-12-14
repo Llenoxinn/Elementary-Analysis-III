@@ -275,7 +275,8 @@ upward normal $\Rightarrow$ $\boxed{\text{CCW from above}}$.
 
 \parta{b} $\vr(t)=\ip{2\cos t,2\sin t,0}$ $\Rightarrow$ $\vr'=\ip{-2\sin t,2\cos t,0}$,
 $\vF(\vr)=\ip{4\sin t,6\cos t,0}$.
-\[ \vF\cdot\vr'=-8\sin^2t+12\cos^2t\ \Rightarrow\ \int_0^{2\pi}=-8\pi+12\pi=\boxed{4\pi}. \]
+\[ \vF\cdot\vr'=-8\sin^2t+12\cos^2t=-4(1-\cos2t)+6(1+\cos2t)=2+10\cos2t \]
+\[ \int_0^{2\pi}(2+10\cos2t)\,\dd t=\bigl[2t+5\sin2t\bigr]_0^{2\pi}=\boxed{4\pi}. \]
 
 \parta{c} $\curl\vF=\ip{0-0,\ 0-0,\ 3-2}=\ip{0,0,1}$. Disk $x^2+y^2\le4$, $z=0$, $\vn=\vk$:
 \[ \iint_D1\dA=\int_0^{2\pi}\!\!\int_0^2r\,\dd r\,\dd\theta=\int_0^{2\pi}2\,\dd\theta=\boxed{4\pi}. \]
@@ -312,12 +313,14 @@ $\vF\cdot\vn=16(\cos^4u+\sin^4u)$ $\Rightarrow$ $16\cdot\frac{3\pi}{2}\cdot3=72\
 
 \parta{b} Outward unit normal on the sphere of radius $2$: $\vn=\frac12\ip{x,y,z}$
 $\Rightarrow$ $\vF\cdot\vn=\frac12(x^2+y^2+z^2)=\frac12\cdot4=2$ on $S$ (constant).
-\[ \oiint_S\vF\cdot\dvS=\iint_S2\dS=2\cdot(\text{area of }S)=2\cdot4\pi(2)^2=\boxed{32\pi}\ \checkmark \]
+Each half as a graph $z=\pm\sqrt{4-r^2}$: $\dS=\frac{2}{\sqrt{4-r^2}}\,r\,\dd r\,\dd\theta$, $0\le r\le2$:
+\[ \text{one half: }\int_0^{2\pi}\!\!\int_0^2 2\cdot\frac{2r}{\sqrt{4-r^2}}\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[-4\sqrt{4-r^2}\Bigr]_0^2\dd\theta=\int_0^{2\pi}8\,\dd\theta=16\pi . \]
+Two halves: $16\pi+16\pi=\boxed{32\pi}$ \checkmark
 
-\parta{c} Same: $\vF\cdot\vn=2$ on the upper hemisphere, whose area is $2\pi(2)^2=8\pi$
-$\Rightarrow$ $2\cdot8\pi=\boxed{16\pi}$.
+\parta{c} Upper half only, from (b): $\boxed{16\pi}$.
 
-\parta{d} Solid upper half-ball: $\iiint3\dV=3\cdot\frac12\cdot\frac43\pi(2)^3=16\pi$.
+\parta{d} Solid upper half-ball (half shells, area $2\pi R^2$):
+$\iiint3\dV=\int_0^2 3\cdot2\pi R^2\,\dd R=6\pi\bigl[\frac{R^3}{3}\bigr]_0^2=16\pi$.
 Its boundary is the hemisphere plus the bottom disk ($z=0$, $\vn=-\vk$), where
 $\vF\cdot\vn=-z=0$. So hemisphere $=16\pi-0=\boxed{16\pi}$ \checkmark.
 \begin{altmethod}

@@ -1,226 +1,143 @@
 % ---------------------------------------------------------------------
 \subsection{Practice problems: parametric surfaces}\label{pr:surf}
 % ---------------------------------------------------------------------
-Area and $\iint f\dS$ use the \emph{length} $\norm{\vr_u\times\vr_v}$; flux
-uses the \emph{vector} $\vr_u\times\vr_v$ with its direction checked.
 
-\practice{4.1}{like Ex.~4.1} Find the area of the part of the plane
-$z=1+3x+2y$ that lies above the triangle with vertices $(0,0)$, $(0,1)$, $(2,1)$.
+\practice{4.1}{like Ex.~4.1} Area of the part of $z=1+3x+2y$ above the triangle $(0,0)$, $(0,1)$, $(2,1)$.
 
-\practice{4.2}{graph + polar} Evaluate $\displaystyle\iint_S(x^2+y^2)\dS$, where $S$
-is the cone $z=\sqrt{x^2+y^2}$, $0\le z\le1$.
+\soln{4.1}{surface area, graph}
+\step{1}{$\dS$.} $z_x=3$, $z_y=2$ $\Rightarrow$ $\dS=\sqrt{1+9+4}\dA=\sqrt{14}\dA$.
 
-\practice{4.3}{like Ex.~4.2, parametric} Find the area of the part of the
-sphere $x^2+y^2+z^2=4$ that lies above the plane $z=1$.
+\step{2}{Bounds.} Edges: $x=0$, $y=1$, and the line through $(0,0),(2,1)$: $y=\frac x2\Rightarrow x=2y$.
+Type II: $D=\{0\le y\le1,\ 0\le x\le2y\}$.
 
-\practice{4.4}{like Ex.~4.2, parametric} Find the area of the helicoid
-$\vr(u,v)=\ip{u\cos v,\,u\sin v,\,v}$, $0\le u\le1$, $0\le v\le\pi$.
-
-\practice{4.5}{like Ex.~4.1 and 4.3} Evaluate $\displaystyle\iint_S x\dS$, where $S$ is
-the part of the plane $x+y+z=1$ in the first octant.
-
-\practice{4.6}{scalar, sphere} Evaluate $\displaystyle\iint_S z\dS$, where $S$ is
-the hemisphere $x^2+y^2+z^2=9$, $z\ge0$.
-
-\practice{4.7}{like Ex.~4.4} Evaluate $\displaystyle\iint_S\vF\cdot\dvS$ for
-$\vF=\ip{y,\,x,\,z}$, where $S$ is the part of the paraboloid $z=4-x^2-y^2$
-above the $xy$-plane, with upward orientation.
-
-\practice{4.8}{flux, sphere} Evaluate $\displaystyle\iint_S\vF\cdot\dvS$ for
-$\vF=\ip{z,\,y,\,x}$, where $S$ is the unit sphere $x^2+y^2+z^2=1$, oriented
-outward.
-
-\practice{4.9}{like Ex.~4.3, closed surface} Evaluate
-$\displaystyle\iint_S z\dS$, where $S$ is the boundary of the solid cylinder
-$x^2+y^2\le1$, $0\le z\le2$ (side, top and bottom).
-
-\begin{keybox}{Answers}
-4.1~$\sqrt{14}$ \quad 4.2~$\frac{\sqrt2\,\pi}{2}$ \quad 4.3~$4\pi$ \quad
-4.4~$\frac{\pi}{2}\bigl(\sqrt2+\ln(1+\sqrt2)\bigr)$ \quad
-4.5~$\frac{\sqrt3}{6}$ \quad 4.6~$27\pi$ \quad 4.7~$8\pi$ \quad
-4.8~$\frac{4\pi}{3}$ \quad 4.9~$6\pi$
-\end{keybox}
-
-\clearpage
-\subsection{Solutions: parametric surfaces}
-
-\soln{4.1}{surface area, graph $z=f(x,y)$}
-$z_x=3$, $z_y=2$, so $\sqrt{1+z_x^2+z_y^2}=\sqrt{1+9+4}=\sqrt{14}$.
-The triangle is bounded by $x=0$, $y=1$ and the line through $(0,0)$ and
-$(2,1)$, $y=\frac x2$, i.e.\ $x=2y$. As a Type~II region,
-$D=\{(x,y):0\le y\le1,\ 0\le x\le2y\}$. Thus
-\[ A(S)=\iint_D\sqrt{14}\dA=\int_0^1\!\!\int_0^{2y}\sqrt{14}\,\dd x\,\dd y=\sqrt{14}\int_0^12y\,\dd y=\sqrt{14}. \]
-Alternatively, $A(S)=\sqrt{14}\,A(D)=\sqrt{14}\cdot\frac12(2)(1)$.
+\step{3}{Integrate.}
+\[ \int_0^1\!\!\int_0^{2y}\sqrt{14}\,\dd x\,\dd y=\sqrt{14}\int_0^1\bigl[x\bigr]_0^{2y}\dd y=\sqrt{14}\int_0^12y\,\dd y=\sqrt{14}\bigl[y^2\bigr]_0^1=\sqrt{14}. \]
 \finalans{$\sqrt{14}$.}
 
-\soln{4.2}{scalar surface integral, graph, then polar}
-\textbf{Step 1: Graph.} $z=g(x,y)=\sqrt{x^2+y^2}$ (in polar, $z=r$).
+\practice{4.2}{graph + polar} $\displaystyle\iint_S(x^2+y^2)\dS$, $S$: cone $z=\sqrt{x^2+y^2}$, $0\le z\le1$.
 
-\textbf{Step 2: Shadow.} $0\le z\le1$ means $0\le r\le1$: the unit disk,
-$0\le r\le1$, $0\le\theta\le2\pi$.
+\soln{4.2}{scalar surface integral, graph}
+\step{1}{$\dS$.} $z_x=\dfrac{x}{\sqrt{x^2+y^2}}$, $z_y=\dfrac{y}{\sqrt{x^2+y^2}}$ $\Rightarrow$
+$1+z_x^2+z_y^2=1+\dfrac{x^2+y^2}{x^2+y^2}=2$ $\Rightarrow$ $\dS=\sqrt2\dA$.
 
-\textbf{Step 3: $\dS$.} $z_x=\dfrac{x}{\sqrt{x^2+y^2}}$,
-$z_y=\dfrac{y}{\sqrt{x^2+y^2}}$, so
-\[ 1+z_x^2+z_y^2=1+\frac{x^2+y^2}{x^2+y^2}=2,\qquad \dS=\sqrt2\,\dA . \]
+\step{2}{Bounds.} $z=r\le1$ $\Rightarrow$ $0\le r\le1$, $0\le\theta\le2\pi$; $x^2+y^2=r^2$.
 
-\textbf{Step 4: Integrand.} $x^2+y^2=r^2$ (no $z$ to replace).
-
-\textbf{Step 5: Integrate} ($\dA=r\,\dd r\,\dd\theta$):
-\[ \int_0^{2\pi}\!\!\int_0^1 r^2\sqrt2\,r\,\dd r\,\dd\theta
-   =\sqrt2\int_0^{2\pi}\Bigl[\frac{r^4}{4}\Bigr]_0^1\dd\theta=\sqrt2\int_0^{2\pi}\frac14\,\dd\theta=\sqrt2\cdot\frac14\cdot2\pi . \]
+\step{3}{Integrate.}
+\[ \int_0^{2\pi}\!\!\int_0^1 r^2\sqrt2\,r\,\dd r\,\dd\theta=\sqrt2\int_0^{2\pi}\Bigl[\frac{r^4}{4}\Bigr]_0^1\dd\theta=\sqrt2\int_0^{2\pi}\frac14\,\dd\theta=\frac{\sqrt2}{4}\bigl[\theta\bigr]_0^{2\pi}=\frac{\sqrt2\,\pi}{2}. \]
 \finalans{$\dfrac{\sqrt2\,\pi}{2}$.}
 
-\soln{4.3}{surface area, sphere written as a graph}
-\textbf{Step 1: Graph.} The part above $z=1$ is on the upper half, so
-$z=g(x,y)=\sqrt{4-x^2-y^2}$.
+\practice{4.3}{like Ex.~4.2} Area of the part of the sphere $x^2+y^2+z^2=4$ above the plane $z=1$.
 
-\textbf{Step 2: Shadow.} $z\ge1$ means $\sqrt{4-x^2-y^2}\ge1$, i.e.\
-$4-x^2-y^2\ge1$, i.e.\ $x^2+y^2\le3$. So $D$ is the disk of radius $\sqrt3$:
-$0\le r\le\sqrt3$, $0\le\theta\le2\pi$.
+\soln{4.3}{surface area, sphere as a graph}
+\step{1}{Graph.} $z=\sqrt{4-x^2-y^2}$.
 
-\textbf{Step 3: $\dS$.} $z_x=\frac{-x}{\sqrt{4-x^2-y^2}}$, $z_y=\frac{-y}{\sqrt{4-x^2-y^2}}$:
-\[ 1+z_x^2+z_y^2=1+\frac{x^2+y^2}{4-x^2-y^2}=\frac{4}{4-x^2-y^2}
-   \ \Rightarrow\ \dS=\frac{2}{\sqrt{4-r^2}}\,r\,\dd r\,\dd\theta . \]
+\step{2}{$\dS$.} $z_x=\dfrac{-x}{\sqrt{4-x^2-y^2}}$, $z_y=\dfrac{-y}{\sqrt{4-x^2-y^2}}$:
+\[ 1+z_x^2+z_y^2=1+\frac{x^2+y^2}{4-x^2-y^2}=\frac{4}{4-x^2-y^2}\ \Rightarrow\ \dS=\frac{2}{\sqrt{4-r^2}}\,r\,\dd r\,\dd\theta . \]
+\step{3}{Bounds.} $z\ge1$ $\Rightarrow$ $4-r^2\ge1$ $\Rightarrow$ $r^2\le3$ $\Rightarrow$ $0\le r\le\sqrt3$, $0\le\theta\le2\pi$.
 
-\textbf{Step 4: Integrate.} Inner: let $w=4-r^2$, $\dd w=-2r\,\dd r$, so
-$\int\frac{2r}{\sqrt{4-r^2}}\,\dd r=-2\sqrt{4-r^2}$:
-\begin{align*}
-  A(S)&=\int_0^{2\pi}\!\!\int_0^{\sqrt3}\frac{2r}{\sqrt{4-r^2}}\,\dd r\,\dd\theta
-   =\int_0^{2\pi}\Bigl[-2\sqrt{4-r^2}\Bigr]_0^{\sqrt3}\dd\theta\\
-  &=\int_0^{2\pi}\bigl(-2(1)+2(2)\bigr)\dd\theta=\int_0^{2\pi}2\,\dd\theta=4\pi .
-\end{align*}
+\step{4}{Integrate} ($w=4-r^2$, $\dd w=-2r\,\dd r$ $\Rightarrow$ $\int\frac{2r}{\sqrt{4-r^2}}\,\dd r=-2\sqrt{4-r^2}$):
+\[ \int_0^{2\pi}\Bigl[-2\sqrt{4-r^2}\Bigr]_0^{\sqrt3}\dd\theta=\int_0^{2\pi}\bigl(-2\sqrt1+2\sqrt4\bigr)\dd\theta=\int_0^{2\pi}2\,\dd\theta=\bigl[2\theta\bigr]_0^{2\pi}=4\pi . \]
 \finalans{$4\pi$.}
-
 \begin{altmethod}
-\textbf{With spherical coordinates ($\phi$).}
-Parametrize the sphere of radius $2$ with spherical angles:
-\[ \vr(\phi,\theta)=\ip{2\sin\phi\cos\theta,\ 2\sin\phi\sin\theta,\ 2\cos\phi}. \]
-$z\ge1$ means $2\cos\phi\ge1$, i.e.\ $0\le\phi\le\frac{\pi}{3}$; and
-$0\le\theta\le2\pi$. Computing partial derivatives,
-\[ \vr_\phi=\ip{2\cos\phi\cos\theta,\ 2\cos\phi\sin\theta,\ -2\sin\phi},\qquad
-   \vr_\theta=\ip{-2\sin\phi\sin\theta,\ 2\sin\phi\cos\theta,\ 0}, \]
-\begin{align*}
-  \vr_\phi\times\vr_\theta&=\ip{4\sin^2\phi\cos\theta,\ 4\sin^2\phi\sin\theta,\ 4\sin\phi\cos\phi},\\
-  \norm{\vr_\phi\times\vr_\theta}&=4\sin\phi\sqrt{\sin^2\phi\,(\cos^2\theta+\sin^2\theta)+\cos^2\phi}=4\sin\phi .
-\end{align*}
-Therefore
-\[ A(S)=\int_0^{2\pi}\!\!\int_0^{\pi/3}4\sin\phi\,\dd\phi\,\dd\theta
-   =2\pi\cdot4\Bigl[-\cos\phi\Bigr]_0^{\pi/3}=8\pi\Bigl(1-\frac12\Bigr)=4\pi . \]
-(In general a sphere of radius $a$ has $\norm{\vr_\phi\times\vr_\theta}=a^2\sin\phi$.)
+\textbf{With spherical coordinates ($\phi$).} $\vr=\ip{2\sin\phi\cos\theta,2\sin\phi\sin\theta,2\cos\phi}$,
+$\norm{\vr_\phi\times\vr_\theta}=4\sin\phi$; $z\ge1\Rightarrow2\cos\phi\ge1\Rightarrow0\le\phi\le\frac{\pi}{3}$:
+$\int_0^{2\pi}\!\int_0^{\pi/3}4\sin\phi\,\dd\phi\,\dd\theta=2\pi\bigl[-4\cos\phi\bigr]_0^{\pi/3}=2\pi(-2+4)=4\pi$.
 \end{altmethod}
 
-\soln{4.4}{surface area, general parametric}
-$\vr_u=\ip{\cos v,\,\sin v,\,0}$ and $\vr_v=\ip{-u\sin v,\,u\cos v,\,1}$. Then
-\[ \vr_u\times\vr_v=\begin{vmatrix}\vi&\vj&\vk\\ \cos v&\sin v&0\\ -u\sin v&u\cos v&1\end{vmatrix}
-   =\ip{\sin v,\ -\cos v,\ u\cos^2v+u\sin^2v}=\ip{\sin v,\,-\cos v,\,u}, \]
-so $\norm{\vr_u\times\vr_v}=\sqrt{\sin^2v+\cos^2v+u^2}=\sqrt{1+u^2}$. Hence
-\[ A(S)=\int_0^{\pi}\!\!\int_0^1\sqrt{1+u^2}\,\dd u\,\dd v=\pi\int_0^1\sqrt{1+u^2}\,\dd u . \]
-With $u=\tan\alpha$ (or the table formula)
-$\int\sqrt{1+u^2}\,\dd u=\frac12\bigl(u\sqrt{1+u^2}+\ln(u+\sqrt{1+u^2})\bigr)$, so
-$\int_0^1\sqrt{1+u^2}\,\dd u=\frac12\bigl(\sqrt2+\ln(1+\sqrt2)\bigr)$.
+\practice{4.4}{like Ex.~4.2} Area of the helicoid $\vr(u,v)=\ip{u\cos v,\,u\sin v,\,v}$, $0\le u\le1$, $0\le v\le\pi$.
+
+\soln{4.4}{surface area, parametric}
+\step{1}{} $\vr_u=\ip{\cos v,\sin v,0}$, $\vr_v=\ip{-u\sin v,u\cos v,1}$.
+
+\step{2}{Cross product.}
+\[ \vr_u\times\vr_v=\begin{vmatrix}\vi&\vj&\vk\\\cos v&\sin v&0\\-u\sin v&u\cos v&1\end{vmatrix}
+   =\vi(\sin v)-\vj(\cos v)+\vk(u\cos^2v+u\sin^2v)=\ip{\sin v,-\cos v,u}. \]
+$\norm{\vr_u\times\vr_v}=\sqrt{\sin^2v+\cos^2v+u^2}=\sqrt{1+u^2}$.
+
+\step{3}{Integrate} ($\int\sqrt{1+u^2}\,\dd u=\frac12\bigl(u\sqrt{1+u^2}+\ln(u+\sqrt{1+u^2})\bigr)$, by $u=\tan\alpha$):
+\[ \int_0^\pi\!\!\int_0^1\sqrt{1+u^2}\,\dd u\,\dd v=\int_0^\pi\frac12\bigl(\sqrt2+\ln(1+\sqrt2)\bigr)\dd v=\frac{\pi}{2}\bigl(\sqrt2+\ln(1+\sqrt2)\bigr). \]
 \finalans{$\dfrac{\pi}{2}\bigl(\sqrt2+\ln(1+\sqrt2)\bigr)\approx3.61$.}
 
+\practice{4.5}{like Ex.~4.1} $\displaystyle\iint_S x\dS$, $S$: the part of $x+y+z=1$ in the first octant.
+
 \soln{4.5}{scalar surface integral, graph}
-\textbf{Step 1: Graph.} $z=g(x,y)=1-x-y$.
+\step{1}{$\dS$.} $z=1-x-y$, $z_x=z_y=-1$ $\Rightarrow$ $\dS=\sqrt3\dA$.
 
-\textbf{Step 2: Shadow.} First octant: $x,y,z\ge0$. $z\ge0$ means $x+y\le1$.
-So $D$ is the triangle with corners $(0,0)$, $(1,0)$, $(0,1)$. A vertical
-strip at $x$ goes from $y=0$ up to the line $y=1-x$; $x$ goes from $0$ to $1$.
+\step{2}{Bounds.} $z\ge0\Rightarrow x+y\le1$ $\Rightarrow$ $D=\{0\le x\le1,\ 0\le y\le1-x\}$.
 
-\textbf{Step 3: $\dS$.} $z_x=-1$, $z_y=-1$: $\dS=\sqrt{1+1+1}\dA=\sqrt3\dA$.
-
-\textbf{Step 4: Integrand.} $f=x$ (no $z$).
-
-\textbf{Step 5: Integrate.}
-\[ \int_0^1\!\!\int_0^{1-x}x\sqrt3\,\dd y\,\dd x=\sqrt3\int_0^1 x\Bigl[y\Bigr]_0^{1-x}\dd x
-   =\sqrt3\int_0^1(x-x^2)\,\dd x=\sqrt3\Bigl[\frac{x^2}{2}-\frac{x^3}{3}\Bigr]_0^1=\sqrt3\Bigl(\frac12-\frac13\Bigr). \]
+\step{3}{Integrate.}
+\[ \int_0^1\!\!\int_0^{1-x}x\sqrt3\,\dd y\,\dd x=\sqrt3\int_0^1x(1-x)\,\dd x=\sqrt3\Bigl[\frac{x^2}{2}-\frac{x^3}{3}\Bigr]_0^1=\sqrt3\Bigl(\frac12-\frac13\Bigr)=\frac{\sqrt3}{6}. \]
 \finalans{$\dfrac{\sqrt3}{6}$.}
 
-\soln{4.6}{scalar surface integral, sphere written as a graph}
-\textbf{Step 1: Graph.} Upper hemisphere: $z=g(x,y)=\sqrt{9-x^2-y^2}$.
+\practice{4.6}{scalar, sphere} $\displaystyle\iint_S z\dS$, $S$: hemisphere $x^2+y^2+z^2=9$, $z\ge0$.
 
-\textbf{Step 2: Shadow.} The hemisphere sits over the disk $x^2+y^2\le9$:
-$0\le r\le3$, $0\le\theta\le2\pi$.
+\soln{4.6}{scalar surface integral, sphere as a graph}
+\step{1}{} $z=\sqrt{9-x^2-y^2}$; as in 4.3 with $a=3$: $\dS=\dfrac{3}{\sqrt{9-x^2-y^2}}\dA$.
 
-\textbf{Step 3: $\dS$.} As in Practice~4.3 with $a=3$:
-$\dS=\dfrac{3}{\sqrt{9-x^2-y^2}}\dA$.
+\step{2}{Replace $z$.} $z\,\dS=\sqrt{9-x^2-y^2}\cdot\dfrac{3}{\sqrt{9-x^2-y^2}}\dA=3\dA$.
 
-\textbf{Step 4: Replace $z$.} $z\,\dS=\sqrt{9-x^2-y^2}\cdot\dfrac{3}{\sqrt{9-x^2-y^2}}\dA=3\dA$.
-(The square roots cancel.)
+\step{3}{Bounds.} $D$: $x^2+y^2\le9$ $\Rightarrow$ $0\le r\le3$, $0\le\theta\le2\pi$.
 
-\textbf{Step 5: Integrate.}
-\[ \iint_S z\dS=\int_0^{2\pi}\!\!\int_0^3 3\,r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[\frac{3r^2}{2}\Bigr]_0^3\dd\theta
-   =\int_0^{2\pi}\frac{27}{2}\,\dd\theta=\frac{27}{2}\cdot2\pi=27\pi . \]
+\step{4}{Integrate.}
+\[ \int_0^{2\pi}\!\!\int_0^33r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[\frac{3r^2}{2}\Bigr]_0^3\dd\theta=\int_0^{2\pi}\frac{27}{2}\,\dd\theta=\frac{27}{2}\cdot2\pi=27\pi . \]
 \finalans{$27\pi$.}
-\begin{altmethod}
-\textbf{With spherical coordinates ($\phi$).}
-$\vr(\phi,\theta)=\ip{3\sin\phi\cos\theta,\,3\sin\phi\sin\theta,\,3\cos\phi}$,
-$0\le\phi\le\frac{\pi}{2}$, $0\le\theta\le2\pi$, $\norm{\vr_\phi\times\vr_\theta}=9\sin\phi$, $z=3\cos\phi$:
-$\int_0^{2\pi}\!\int_0^{\pi/2}27\cos\phi\sin\phi\,\dd\phi\,\dd\theta
-=27\cdot2\pi\bigl[\frac{\sin^2\phi}{2}\bigr]_0^{\pi/2}=27\pi$.
-\end{altmethod}
 
-\soln{4.7}{flux, $\iint_D\vF(\vr)\cdot(\vr_x\times\vr_y)\dA$}
-Parametrizing $S$, $\vr(x,y)=\ip{x,\,y,\,4-x^2-y^2}$; $z\ge0$ gives
-$D=\{x^2+y^2\le4\}$. Then
-\[ \vr_x=\ip{1,0,-2x},\quad\vr_y=\ip{0,1,-2y}\ \Longrightarrow\ \vr_x\times\vr_y=\ip{2x,\,2y,\,1}. \]
-The $z$-component is positive, so this agrees with the upward orientation.
-On $S$, $\vF=\ip{y,\,x,\,4-x^2-y^2}$, so
-\[ \vF\cdot(\vr_x\times\vr_y)=2xy+2xy+4-x^2-y^2=4xy+4-x^2-y^2 . \]
-In polar coordinates ($4xy=4r^2\cos\theta\sin\theta$):
-\[ \iint_S\vF\cdot\dvS=\int_0^{2\pi}\!\!\int_0^2\bigl(4r^2\cos\theta\sin\theta+4-r^2\bigr)r\,\dd r\,\dd\theta . \]
-The first term vanishes since $\int_0^{2\pi}\cos\theta\sin\theta\,\dd\theta=0$.
-The rest is $2\pi\int_0^2(4r-r^3)\,\dd r=2\pi(8-4)$.
+\practice{4.7}{like Ex.~4.4} Upward flux of $\vF=\ip{y,x,z}$ through $z=4-x^2-y^2$, $z\ge0$.
+
+\soln{4.7}{flux, graph}
+\step{1}{} $\vr=\ip{x,y,4-x^2-y^2}$: $\vr_x=\ip{1,0,-2x}$, $\vr_y=\ip{0,1,-2y}$ $\Rightarrow$
+$\vr_x\times\vr_y=\ip{2x,2y,1}$ (up \checkmark).
+
+\step{2}{Bounds.} $z\ge0\Rightarrow x^2+y^2\le4$ $\Rightarrow$ $0\le r\le2$, $0\le\theta\le2\pi$.
+
+\step{3}{Dot.} $\ip{y,\,x,\,4-x^2-y^2}\cdot\ip{2x,2y,1}=4xy+4-x^2-y^2=4r^2\cos\theta\sin\theta+4-r^2$.
+
+\step{4}{Integrate in $r$.}
+$\displaystyle\int_0^2(4r^3\cos\theta\sin\theta+4r-r^3)\,\dd r=\Bigl[r^4\cos\theta\sin\theta+2r^2-\frac{r^4}{4}\Bigr]_0^2=16\cos\theta\sin\theta+4$.
+
+\step{5}{Integrate in $\theta$} ($\cos\theta\sin\theta=\frac12\sin2\theta$):
+\[ \int_0^{2\pi}(8\sin2\theta+4)\,\dd\theta=\Bigl[-4\cos2\theta+4\theta\Bigr]_0^{2\pi}=(-4+8\pi)-(-4)=8\pi . \]
 \finalans{$8\pi$.}
 
-\soln{4.8}{flux through a sphere, using the outward normal}
-\textbf{Step 1: Normal.} On the unit sphere the outward unit normal is
-$\vn=\ip{x,y,z}$ (the position vector divided by the radius $1$), so
-$\iint_S\vF\cdot\dvS=\iint_S\vF\cdot\vn\dS$.
+\practice{4.8}{flux, sphere} Outward flux of $\vF=\ip{z,y,x}$ through the unit sphere.
 
-\textbf{Step 2: Dot product.} $\vF\cdot\vn=\ip{z,y,x}\cdot\ip{x,y,z}=zx+y^2+xz=2xz+y^2$.
+\soln{4.8}{flux, sphere as two graphs}
+\step{1}{Normal.} Unit sphere: outward unit normal $\vn=\ip{x,y,z}$ $\Rightarrow$
+$\vF\cdot\vn=zx+y^2+xz=2xz+y^2$.
 
-\textbf{Step 3: The $2xz$ part.} The sphere is symmetric under $x\to-x$, and
-$2xz$ changes sign under it, so the contributions from $x>0$ and $x<0$ cancel:
-$\iint_S2xz\dS=0$.
+\step{2}{Split.} Upper half $z=\sqrt{1-r^2}$, lower half $z=-\sqrt{1-r^2}$; on each,
+$\dS=\dfrac{1}{\sqrt{1-r^2}}\,r\,\dd r\,\dd\theta$, $0\le r\le1$, $0\le\theta\le2\pi$.
 
-\textbf{Step 4: The $y^2$ part.} By the symmetry of the sphere,
-$\iint_S x^2\dS=\iint_S y^2\dS=\iint_S z^2\dS$. Their sum is
-$\iint_S(x^2+y^2+z^2)\dS=\iint_S1\dS=4\pi(1)^2=4\pi$ (because $x^2+y^2+z^2=1$
-on $S$). So each one is $\frac{4\pi}{3}$.
+\step{3}{The $2xz$ part.} Upper: $2x\sqrt{1-r^2}\cdot\frac{1}{\sqrt{1-r^2}}=2x$; lower: $-2x$. Upper:
+\[ \int_0^{2\pi}\!\!\int_0^12r\cos\theta\cdot r\,\dd r\,\dd\theta=\int_0^{2\pi}\frac23\cos\theta\,\dd\theta=\Bigl[\frac23\sin\theta\Bigr]_0^{2\pi}=0 ; \]
+lower: $0$ the same way.
 
-\textbf{Step 5: Add.} $\iint_S\vF\cdot\dvS=0+\frac{4\pi}{3}$.
-\finalans{$\dfrac{4\pi}{3}$. (The Divergence Theorem agrees: $\divg\vF=0+1+0=1$, volume $\frac43\pi$.)}
+\step{4}{The $y^2$ part.} Both halves give the same, so
+\[ 2\int_0^{2\pi}\!\!\int_0^1\frac{r^2\sin^2\theta}{\sqrt{1-r^2}}\,r\,\dd r\,\dd\theta
+   =2\Bigl(\int_0^{2\pi}\sin^2\theta\,\dd\theta\Bigr)\Bigl(\int_0^1\frac{r^3}{\sqrt{1-r^2}}\,\dd r\Bigr). \]
+\[ \int_0^{2\pi}\sin^2\theta\,\dd\theta=\Bigl[\frac{\theta}{2}-\frac{\sin2\theta}{4}\Bigr]_0^{2\pi}=\pi . \]
+\[ \int_0^1\frac{r^3\,\dd r}{\sqrt{1-r^2}}\overset{w=1-r^2}{=}\frac12\int_0^1\frac{1-w}{\sqrt w}\,\dd w=\frac12\Bigl[2\sqrt w-\frac23w^{3/2}\Bigr]_0^1=\frac12\Bigl(2-\frac23\Bigr)=\frac23 . \]
+So the $y^2$ part is $2\cdot\pi\cdot\frac23=\frac{4\pi}{3}$.
 
+\step{5}{Add.} $0+\frac{4\pi}{3}=\frac{4\pi}{3}$.
+\finalans{$\dfrac{4\pi}{3}$.}
 \begin{altmethod}
-\textbf{With spherical coordinates ($\phi$).}
-$\vr(\phi,\theta)=\ip{\sin\phi\cos\theta,\,\sin\phi\sin\theta,\,\cos\phi}$,
-$0\le\phi\le\pi$, $0\le\theta\le2\pi$. As in Practice~4.3 (radius $1$),
-\[ \vr_\phi\times\vr_\theta=\ip{\sin^2\phi\cos\theta,\ \sin^2\phi\sin\theta,\ \sin\phi\cos\phi}=\sin\phi\,\vr(\phi,\theta), \]
-a positive multiple of the position vector, so it points \textbf{outward}, as
-required. On $S$, $\vF=\ip{z,y,x}=\ip{\cos\phi,\ \sin\phi\sin\theta,\ \sin\phi\cos\theta}$:
-\[ \vF\cdot(\vr_\phi\times\vr_\theta)=2\sin^2\phi\cos\phi\cos\theta+\sin^3\phi\sin^2\theta . \]
-The first term integrates to $0$ because $\int_0^{2\pi}\cos\theta\,\dd\theta=0$. So
-\[ \iint_S\vF\cdot\dvS=\int_0^{\pi}\sin^3\phi\,\dd\phi\int_0^{2\pi}\sin^2\theta\,\dd\theta
-   =\frac43\cdot\pi, \]
-using $\int_0^\pi\sin^3\phi\,\dd\phi=\bigl[-\cos\phi+\frac{\cos^3\phi}{3}\bigr]_0^\pi=\frac43$.
+\textbf{With spherical coordinates ($\phi$).} $\vr_\phi\times\vr_\theta=\sin\phi\,\vr$ (outward),
+$\vF\cdot(\vr_\phi\times\vr_\theta)=2\sin^2\phi\cos\phi\cos\theta+\sin^3\phi\sin^2\theta$;
+$\int_0^{2\pi}\cos\theta=0$, $\int_0^\pi\sin^3\phi=\frac43$, $\int_0^{2\pi}\sin^2\theta=\pi$ $\Rightarrow$ $\frac{4\pi}{3}$.
 \end{altmethod}
 
-\soln{4.9}{scalar surface integral over pieces}
-The surface $S$ has three parts:
-\[ S_1:\ z=0,\ x^2+y^2\le1;\qquad S_2:\ z=2,\ x^2+y^2\le1;\qquad S_3:\ x^2+y^2=1,\ 0\le z\le2 . \]
-By additivity, $\iint_S=\iint_{S_1}+\iint_{S_2}+\iint_{S_3}$.
+\practice{4.9}{like Ex.~4.3} $\displaystyle\iint_S z\dS$, $S$: boundary of the solid cylinder $x^2+y^2\le1$, $0\le z\le2$.
 
-\textbf{$S_1$:} $z=0$ throughout, so $\iint_{S_1}z\dS=0$.
+\soln{4.9}{scalar surface integral, pieces}
+$S_1$: bottom $z=0$; \ $S_2$: top $z=2$; \ $S_3$: side $x^2+y^2=1$, $0\le z\le2$.
 
-\textbf{$S_2$:} the flat top disk $z=2$, $x^2+y^2\le1$. As a graph $z=2$:
-$z_x=z_y=0$, so $\dS=\dA$, and $z=2$ throughout. Polar ($0\le r\le1$,
-$0\le\theta\le2\pi$):
-\[ \iint_{S_2}z\dS=\int_0^{2\pi}\!\!\int_0^1 2\,r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[r^2\Bigr]_0^1\dd\theta=\int_0^{2\pi}1\,\dd\theta=2\pi . \]
-(Shortcut: $z=2$ constant $\Rightarrow$ $2\cdot A(S_2)=2\pi$.)
+\step{$S_1$}{} $z=0$ $\Rightarrow$ $0$.
 
-\textbf{$S_3$:} as in Example~\ref{ex:4-2} with $R=1$, $\vr(u,v)=\ip{\cos u,\sin u,v}$,
-$0\le u\le2\pi$, $0\le v\le2$, and $\norm{\vr_u\times\vr_v}=1$. With $z=v$:
-\[ \iint_{S_3}z\dS=\int_0^2\!\!\int_0^{2\pi}v\cdot1\,\dd u\,\dd v=2\pi\cdot\frac{2^2}{2}=4\pi . \]
-Combining, $0+2\pi+4\pi$.
+\step{$S_2$}{} $z=2$, $\dS=\dA$, $0\le r\le1$:
+$\displaystyle\int_0^{2\pi}\!\!\int_0^12r\,\dd r\,\dd\theta=\int_0^{2\pi}\bigl[r^2\bigr]_0^1\dd\theta=\int_0^{2\pi}1\,\dd\theta=2\pi$.
+
+\step{$S_3$}{} $\vr=\ip{\cos u,\sin u,v}$, $0\le u\le2\pi$, $0\le v\le2$; $\vr_u\times\vr_v=\ip{\cos u,\sin u,0}$, $\norm{\cdot}=1$; $z=v$:
+\[ \int_0^2\!\!\int_0^{2\pi}v\,\dd u\,\dd v=\int_0^22\pi v\,\dd v=\bigl[\pi v^2\bigr]_0^2=4\pi . \]
+\step{Add}{} $0+2\pi+4\pi=6\pi$.
 \finalans{$6\pi$.}

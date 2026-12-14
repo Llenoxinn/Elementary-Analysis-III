@@ -2,452 +2,484 @@
 \section{Stokes' Theorem}\label{ch:stokes}
 % =====================================================================
 
-Stokes' Theorem is Green's Theorem lifted into 3D. Green: the circulation
-around a flat loop equals the total spin over the flat region inside,
-$\oint_C\vF\cdot\dr=\iint_D(\curl\vF)\cdot\vk\dA$. Stokes: the loop $C$ can
-be tilted or curved, and the region becomes any surface $S$ that has $C$ as
-its edge, with $\vk$ replaced by the surface's normal.
+This chapter follows the group reporting slides on Stokes' Theorem
+(Math~55, Section~6.5), slide by slide.
 
-\begin{theorem}[Stokes' Theorem]\label{thm:stokes}
-Let $S$ be an oriented piecewise-smooth surface whose boundary is a simple,
+\subsection{Let's recall: Green's Theorem (curl form)}
+\[
+  \oint_C\vF\cdot\dr=\iint_D(\grad\times\vF)\cdot\vk\dA
+  \qquad\text{(line integral = double integral over a \emph{flat} region).}
+\]
+$\vF=P\vi+Q\vj+0\vk$:
+$\grad\times\vF=\begin{vmatrix}\vi&\vj&\vk\\ \partial_x&\partial_y&\partial_z\\ P&Q&0\end{vmatrix}
+=\bigl(0-Q_z\bigr)\vi+\bigl(P_z-0\bigr)\vj+\bigl(Q_x-P_y\bigr)\vk$
+$\Rightarrow$ $(\grad\times\vF)\cdot\vk=Q_x-P_y$.
+
+Stokes: replace the flat $D$ by a curved surface $S$ and $\vk$ by its normal $\vn$:
+$\displaystyle\oint_C\vF\cdot\dr=\iint_S(\grad\times\vF)\cdot\vn\dS$.
+
+\subsection{Stokes' Theorem}
+
+\begin{theorem}[Theorem 6.5.1, Stokes' Theorem]\label{thm:stokes}
+Let $S$ be an oriented, piecewise-smooth surface whose boundary is a simple,
 closed, piecewise-smooth curve $C$ with positive orientation. Let $\vF$ be a
 vector field whose components have continuous partial derivatives on an open
-region of $\R^3$ that contains $S$. Then
-\[
-  \oint_C\vF\cdot\dr=\iint_S\curl\vF\cdot\dvS .
-\]
+region containing $S$. Then
+\[ \oint_C\vF\cdot\dr=\iint_S\curl\vF\cdot\dvS,\qquad \grad\times\vF=\curl\vF,\quad \vn\dS=\dvS . \]
 \end{theorem}
 
-\textbf{What each side means (group slides).} Left side: the work done by
-$\vF$ around the loop (or the circulation of a flow). Right side: at each point
-$\curl\vF$ is the axis and strength of the local spin; dotting with $\vn$
-keeps the part of the spin \emph{around the normal}; adding over $S$, all
-inside spins cancel and only the spin along the rim $C$ survives.
+\begin{keybox}{Left side and right side}
+\textbf{Left side} $\oint_C\vF\cdot\dr$: force field $\Rightarrow$ \emph{work} along $C$;
+velocity field $\Rightarrow$ \emph{circulation} (total push of the flow along the loop).\\
+\textbf{Right side} $\iint_S\curl\vF\cdot\dvS$: $\curl\vF(P)=\ip{0,0,2}$ $\Rightarrow$ spins
+counterclockwise in a plane parallel to the $xy$-plane; $\curl\vF(P)=\ip{a,b,c}$
+$\Rightarrow$ spins in the plane perpendicular to $\ip{a,b,c}$; $\curl\vF\cdot\vn$ =
+how much of that spin happens around the normal $\vn$.
+\end{keybox}
 
-\begin{keybox}{Conditions (group slides)}
+\begin{keybox}{Conditions}
 \begin{itemize}
-  \item $S$: oriented, piecewise smooth. (A M\"obius strip fails: it has only
-        one side.)
-  \item $C$: the boundary of $S$; simple, closed, piecewise smooth,
-        positively oriented. (A figure-eight is not simple; a half-circle is
-        not closed.)
-  \item $\vF$: continuous partial derivatives on an open region containing $S$.
+  \item $S$: oriented, piecewise-smooth surface. (M\"obius strip: \emph{not} orientable. Open cube: OK.)
+  \item $C$: the boundary of $S$; simple, closed, piecewise smooth, positively oriented.
+        (Figure 8: not simple. Half circle: not closed.)
+  \item $\vF$: components have continuous partial derivatives on an open region in $\R^3$ containing $S$.
 \end{itemize}
 \end{keybox}
 
-\begin{keybox}{Orientation: $S$ and $C$ must match}
+\begin{keybox}{Orientation}
+$\vn=\dfrac{\vr_u\times\vr_v}{\norm{\vr_u\times\vr_v}}$. \quad Orienting $S$: which way $\vn$ points.
+\quad Orienting $C$: which way you walk around it. They must match:
 \begin{itemize}
-  \item Orienting $S$ = choosing which way the normal $\vn$ points.
-        Orienting $C$ = choosing which way you walk around it.
-  \item \textbf{Right-hand rule:} thumb along $\vn$; your fingers curl in the
-        positive direction of $C$.
-  \item \textbf{Walking check:} walk along $C$ with your head pointing along
-        $\vn$; the surface must be on your \emph{left}.
-  \item In practice: \textbf{$C$ counterclockwise from above
-        $\Leftrightarrow$ upward normal}, \ \textbf{$C$ clockwise from above
-        $\Leftrightarrow$ downward normal}.
-  \item Upward on $z=g(x,y)$: $\dvS=\ip{-g_x,-g_y,1}\dA$. Downward:
-        $\dvS=\ip{g_x,g_y,-1}\dA$.
+  \item \textbf{Right-hand rule:} thumb along $\vn$, fingers curl in the positive direction of $C$.
+  \item \textbf{Walking check:} walking along $C$ with head along $\vn$, the surface is on your left.
+  \item \textbf{Positive:} counterclockwise, normal upward. \ \textbf{Negative:} clockwise, normal downward.
+  \item Reversing $C$ flips the sign: $\oint_{-C}\vF\cdot\dr=-\oint_C\vF\cdot\dr$.
 \end{itemize}
 \end{keybox}
 
-\begin{keybox}{Only the edge matters (group slides)}
-Any two surfaces with the same boundary $C$, oriented the same way, give the
-same answer:
-$\iint_{S_1}\curl\vF\cdot\dvS=\oint_C\vF\cdot\dr=\iint_{S_2}\curl\vF\cdot\dvS$.
-So you may swap a hard surface for an easy one with the same edge (usually
-the flat region inside $C$). If $\curl\vF=\vzero$, then
-$\oint_C\vF\cdot\dr=0$ for every closed $C$.
+\begin{keybox}{Only the edge matters}
+Any two surfaces with the same boundary $C$, oriented the same way, give the same answer:
+\[ \iint_{S_1}\curl\vF\cdot\dvS=\oint_C\vF\cdot\dr=\iint_{S_2}\curl\vF\cdot\dvS . \]
+You can swap a hard surface for an easy one with the same edge, usually a flat one.
+If $\curl\vF=\vzero$, then $\oint_C\vF\cdot\dr=0$ for every closed $C$.
 \end{keybox}
 
-\subsection{Two ways to compute (group slides)}
+\subsection{Two ways to compute}
 
 \begin{strategy}{Line side: $\displaystyle\oint_C\vF\cdot\dr=\int_a^b\vF(\vr(t))\cdot\vr'(t)\,\dd t$}
-\begin{enumerate}
-  \item[\textbf{1.}] Find the edge $C$ and parametrize it: $\vr(t)$ (with the right direction).
-  \item[\textbf{2.}] Find $\vr'(t)$.
-  \item[\textbf{3.}] Substitute $\vr(t)$ into $\vF$.
-  \item[\textbf{4.}] Dot product $\vF(\vr(t))\cdot\vr'(t)$.
-  \item[\textbf{5.}] Integrate in $t$.
-\end{enumerate}
-\emph{Easier when} $C$ is one simple curve (a circle or an ellipse).
+\textbf{Step 1} Find the edge $C$ and parametrize it: $\vr(t)$. \
+\textbf{Step 2} Find $\vr'(t)$. \
+\textbf{Step 3} Substitute $\vr(t)$ into $\vF$. \
+\textbf{Step 4} Dot product $\vF\cdot\vr'$. \
+\textbf{Step 5} Integrate in $t$.\\
+\emph{Easier when} $C$ is one simple curve (circle, ellipse).
 \end{strategy}
 
-\begin{strategy}{Surface side: $\displaystyle\iint_S\curl\vF\cdot\dvS=\iint_D\curl\vF\cdot\ip{-g_x,-g_y,1}\dA$ \ (upward, $z\to g(x,y)$)}
-\begin{enumerate}
-  \item[\textbf{1.}] Compute $\curl\vF$.
-  \item[\textbf{2.}] Write $S$ as $z=g(x,y)$, decide up or down from the
-        direction of $C$, and find $\dvS$.
-  \item[\textbf{3.}] Find the region $D$ (the shadow of $S$) and its bounds.
-  \item[\textbf{4.}] Dot product, and replace $z$ with $g(x,y)$.
-  \item[\textbf{5.}] Integrate over $D$ (polar if $D$ is a disk).
-\end{enumerate}
+\begin{strategy}{Surface side ($S$: $z=g(x,y)$ over $D$, upward): $\displaystyle\iint_S\curl\vF\cdot\dvS=\iint_D\curl\vF\cdot\ip{-g_x,-g_y,1}\dA$ \ $(z\to g(x,y))$}
+\textbf{Step 1} Compute $\curl\vF$. \
+\textbf{Step 2} Write $S$ as $z=g(x,y)$ and find $\dvS$. \
+\textbf{Step 3} Find the region $D$ (the shadow of $S$). \
+\textbf{Step 4} Dot product, replace $z$ with $g(x,y)$. \
+\textbf{Step 5} Integrate over $D$ (polar if $D$ is a disk).\\
 \emph{Easier when} $C$ has several pieces, or the curl is simple.
 \end{strategy}
 
 \begin{center}
-\renewcommand{\arraystretch}{1.35}
+\renewcommand{\arraystretch}{1.3}
 \begin{tabularx}{\linewidth}{@{}X X@{}}
 \toprule
-\textbf{Situation (group slides)} & \textbf{Use}\\
+\textbf{Situation} & \textbf{Use}\\
 \midrule
-$C$ lies flat in the $xy$-plane & Green (Stokes with $\vn=\vk$)\\
-$C$ is one simple 3D curve, easy to parametrize, $\vF\cdot\vr'$ simple & line integral directly\\
-$C$ is in 3D and made of several pieces & Stokes, surface side\\
-$C$ is in 3D, $\vF$ messy but $\curl\vF$ simple & Stokes, surface side\\
-asked for $\iint_S\curl\vF\cdot\dvS$ on a curved $S$ with a flat edge & walk the edge, or swap $S$ for the flat region inside $C$\\
+$C$ lies flat in the $xy$-plane & Green's (it's Stokes' with $\vn=\vk$)\\
+$C$ is in 3D, one simple curve, easy to parametrize, $\vF\cdot\vr'$ simple & Line integral directly\\
+$C$ is in 3D and made of several pieces & Stokes' (one surface integral instead of several line integrals)\\
+$C$ is in 3D, $\vF$ is messy, but $\grad\times\vF$ is simple & Stokes' right side (surface)\\
+$C$ is a simple closed boundary (circle, ellipse) & Stokes' left side (line)\\
+$S$ is a curved surface with a planar edge & Stokes': replace $S$ with the region inside $C$\\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 % ---------------------------------------------------------------------
-\subsection{Official example}
+\subsection{(1) Tilted ellipse}
 
-\begin{example}[Official Example 5.1]\label{ex:5-1}
-Evaluate $\displaystyle\oint_C\vF\cdot\dr$, where
-$\vF(x,y,z)=\ip{2y,\,xz,\,x+y}$ and $C$ is the curve of intersection of the
-plane $z=y+2$ and the cylinder $x^2+y^2=1$, oriented \textbf{clockwise} as
-viewed from above.
-\end{example}
-\begin{solution}
-\step{0}{Conditions.} Let $S$ be the part of the plane $z=y+2$ inside the
-cylinder (a tilted elliptical disk). $S$ is smooth and orientable, its edge is
-the simple closed smooth curve $C$, and $\vF$ has polynomial components, so
-Stokes' Theorem applies.
-
-\step{1}{Curl.} $P=2y$, $Q=xz$, $R=x+y$. Partials:
-$R_y=1$, $Q_z=x$, $P_z=0$, $R_x=1$, $Q_x=z$, $P_y=2$. So
-\[
-  \curl\vF=\ip{R_y-Q_z,\ P_z-R_x,\ Q_x-P_y}=\ip{1-x,\ 0-1,\ z-2}=\ip{1-x,\,-1,\,z-2}.
-\]
-
-\step{2}{Surface and orientation.} $S$: $z=g(x,y)=y+2$. $C$ is
-\textbf{clockwise} from above, so $S$ needs the \textbf{downward} normal.
-$g_x=0$, $g_y=1$. The upward vector is $\ip{-g_x,-g_y,1}=\ip{0,-1,1}$
-(this is the slide's $\vr_x\times\vr_y$); its $z$-component is positive, so
-it is the wrong way. Use the opposite, $\ip{0,1,-1}$ (the slide's
-$\vr_y\times\vr_x$):
-\[
-  \dvS=\ip{0,\,1,\,-1}\dA .
-\]
-
-\step{3}{Region $D$.} Looking down, $S$ sits exactly over the inside of the
-cylinder: $D=\{x^2+y^2\le1\}$, a disk of radius $1$. Polar: $0\le r\le1$,
-$0\le\theta\le2\pi$.
-
-\step{4}{Dot product, replace $z$.}
-\[
-  \curl\vF\cdot\ip{0,1,-1}=(1-x)(0)+(-1)(1)+(z-2)(-1)=-1-z+2=1-z .
-\]
-On $S$, $z=y+2$, so $1-z=1-(y+2)=-y-1$.
-
-\step{5}{Integrate in polar} ($y=r\sin\theta$, $\dA=r\,\dd r\,\dd\theta$):
-\begin{align*}
-  \oint_C\vF\cdot\dr&=\iint_D(-y-1)\dA=-\int_0^{2\pi}\!\!\int_0^1(r\sin\theta+1)\,r\,\dd r\,\dd\theta
-  =-\int_0^{2\pi}\!\!\int_0^1(r^2\sin\theta+r)\,\dd r\,\dd\theta\\
-  &=-\int_0^{2\pi}\Bigl[\frac{r^3}{3}\sin\theta+\frac{r^2}{2}\Bigr]_0^1\dd\theta
-   =-\int_0^{2\pi}\Bigl(\frac13\sin\theta+\frac12\Bigr)\dd\theta\\
-  &=-\Bigl[-\frac13\cos\theta+\frac{\theta}{2}\Bigr]_0^{2\pi}
-   =-\Bigl[\Bigl(-\frac13+\pi\Bigr)-\Bigl(-\frac13+0\Bigr)\Bigr]=-\pi .
-\end{align*}
-\finalans{$-\pi$.}
-\end{solution}
-\begin{shortcut}
-$\iint_D(-y-1)\dA=-\iint_D y\dA-\iint_D1\dA=-0-\pi$ ($y$ is odd on the disk; area of the unit disk is $\pi$).
-\end{shortcut}
-
-\begin{altmethod}
-Line side. Clockwise from above: $x=\cos t$, $y=-\sin t$ (the minus makes it
-go clockwise), and $z=y+2=2-\sin t$, $0\le t\le2\pi$. Then
-$\vr'(t)=\ip{-\sin t,\,-\cos t,\,-\cos t}$,
-$\vF(\vr(t))=\ip{-2\sin t,\ \cos t(2-\sin t),\ \cos t-\sin t}$, and
-$\vF\cdot\vr'=2\sin^2t-2\cos^2t+\sin t\cos^2t-\cos^2t+\sin t\cos t$.
-Using $\int_0^{2\pi}\sin^2=\int_0^{2\pi}\cos^2=\pi$ and
-$\int_0^{2\pi}\sin t\cos^2t\,\dd t=\int_0^{2\pi}\sin t\cos t\,\dd t=0$:
-$2\pi-2\pi+0-\pi+0=-\pi$. \checkok
-\end{altmethod}
-
-% ---------------------------------------------------------------------
-\subsection{Examples from the group slides}
-
-\begin{example}[Module Example 6.5.2; group slides (1): tilted ellipse]\label{ex:stokes-ellipse}
+\begin{example}[Group slides (1); Module Example 6.5.2]\label{ex:stokes-ellipse}
 $\vF=\ip{-y^2,\,x,\,z^2}$; $C$ is where the plane $z+y=2$ meets the cylinder
 $x^2+y^2=1$, counterclockwise from above. Find $\oint_C\vF\cdot\dr$.
 \end{example}
+\emph{Plan: the line integral is possible but messy. The curl is simple, and the
+flat region inside $C$ is easy, so use Stokes'.}
 \begin{solution}
-\emph{Plan:} the line integral is possible but messy; the curl is simple and
-the flat region inside $C$ is easy, so use the surface side.
+\step{1}{Compute curl.} $P=-y^2$, $Q=x$, $R=z^2$:
+$R_y=0$, $Q_z=0$, $P_z=0$, $R_x=0$, $Q_x=1$, $P_y=-2y$
+$\Rightarrow$ $\curl\vF=\ip{0,\,0,\,1+2y}$.
 
-\step{1}{Curl.} $P=-y^2$, $Q=x$, $R=z^2$:
-$R_y=0$, $Q_z=0$, $P_z=0$, $R_x=0$, $Q_x=1$, $P_y=-2y$. So
-$\curl\vF=\ip{0-0,\ 0-0,\ 1-(-2y)}=\ip{0,\,0,\,1+2y}$.
+\step{2}{Define surface and orientation.} $S$: the part of $z=g(x,y)=2-y$
+inside the cylinder; normal upward $\Rightarrow$ $C$ counterclockwise.
 
-\step{2}{Surface and orientation.} $S$: the part of $z=g(x,y)=2-y$ inside the
-cylinder. $C$ is counterclockwise, so the normal is \textbf{upward}.
-$g_x=0$, $g_y=-1$, so $\dvS=\ip{-g_x,-g_y,1}\dA=\ip{0,1,1}\dA$.
+\step{3}{Find $\dvS$.} Upward normal $\ip{-g_x,-g_y,1}$: $g_x=0$, $g_y=-1$
+$\Rightarrow$ $\dvS=\ip{0,1,1}\dA$.
 
-\step{3}{Region $D$.} Project $S$ down onto the $xy$-plane: inside the
-cylinder, $D:\ x^2+y^2\le1$. Polar: $0\le r\le1$, $0\le\theta\le2\pi$.
+\step{4}{Get region $D$.} Project $S$ onto the $xy$-plane inside the cylinder: $D$: $x^2+y^2\le1$.
 
-\step{4}{Dot product.} $\ip{0,0,1+2y}\cdot\ip{0,1,1}=1+2y$ (no $z$ left to replace).
+\step{5}{Dot product.}
+$\curl\vF\cdot\dvS=\ip{0,0,1+2y}\cdot\ip{0,1,1}\dA=(1+2y)\dA$ $\Rightarrow$
+$\oint_C\vF\cdot\dr=\iint_D(1+2y)\dA$.
 
-\step{5}{Integrate} ($y=r\sin\theta$, $\dA=r\,\dd r\,\dd\theta$):
-\begin{align*}
-  \int_0^{2\pi}\!\!\int_0^1(1+2r\sin\theta)\,r\,\dd r\,\dd\theta
-  &=\int_0^{2\pi}\!\!\int_0^1(r+2r^2\sin\theta)\,\dd r\,\dd\theta
-   =\int_0^{2\pi}\Bigl[\frac{r^2}{2}+\frac{2r^3}{3}\sin\theta\Bigr]_0^1\dd\theta\\
-  &=\int_0^{2\pi}\Bigl(\frac12+\frac23\sin\theta\Bigr)\dd\theta
-   =\Bigl[\frac{\theta}{2}-\frac23\cos\theta\Bigr]_0^{2\pi}\\
-  &=\Bigl(\pi-\frac23\Bigr)-\Bigl(0-\frac23\Bigr)=\pi .
-\end{align*}
-\finalans{$\pi$.}
+\step{6}{Polar coordinates.} $y=r\sin\theta$, $\dA=r\,\dd r\,\dd\theta$, $0\le r\le1$, $0\le\theta\le2\pi$:
+\[ \int_0^{2\pi}\!\!\int_0^1(1+2r\sin\theta)\,r\,\dd r\,\dd\theta=\int_0^{2\pi}\!\!\int_0^1(r+2r^2\sin\theta)\,\dd r\,\dd\theta . \]
+\step{7}{Integrate in $r$.}
+$\displaystyle\int_0^1(r+2r^2\sin\theta)\,\dd r=\Bigl[\frac{r^2}{2}+\frac{2r^3}{3}\sin\theta\Bigr]_0^1=\frac12+\frac23\sin\theta$.
+
+\step{8}{Integrate in $\theta$.}
+\[ \int_0^{2\pi}\Bigl(\frac12+\frac23\sin\theta\Bigr)\dd\theta=\Bigl[\frac{\theta}{2}-\frac23\cos\theta\Bigr]_0^{2\pi}
+   =\Bigl(\pi-\frac23\Bigr)-\Bigl(0-\frac23\Bigr)=\pi . \]
+\finalans{$\oint_C\vF\cdot\dr=\pi$.}
 \end{solution}
 
-\begin{example}[Module Example 6.5.3; group slides (2): spherical cap]\label{ex:stokes-cap}
-$S$ is the part of $x^2+y^2+z^2=4$ inside the cylinder $x^2+y^2=1$ and above
-the $xy$-plane (upward); $\vF=\ip{xz,\,yz,\,xy}$. Find $\iint_S\curl\vF\cdot\dvS$.
+% ---------------------------------------------------------------------
+\subsection{(2) Spherical cap}
+
+\begin{example}[Group slides (2); Module Example 6.5.3]\label{ex:stokes-cap}
+$S$ is the part of $x^2+y^2+z^2=4$ inside the cylinder $x^2+y^2=1$ and above the
+$xy$-plane; $\vF=\ip{xz,\,yz,\,xy}$. Find $\iint_S\curl\vF\cdot\dvS$.
 \end{example}
+\emph{Plan: integrating around the edge is easier than over the curved cap (only the edge matters).}
 \begin{solution}
-\emph{Plan:} integrating around the edge is easier than over the curved cap
-(only the edge matters). Use the line side.
+\step{1}{Find the boundary $C$.} $x^2+y^2+z^2=4$ and $x^2+y^2=1$
+$\Rightarrow$ $1+z^2=4$ $\Rightarrow$ $z^2=3$ $\Rightarrow$ $z=\sqrt3$.
+So $C$ is the circle $x^2+y^2=1$ at $z=\sqrt3$, counterclockwise (viewed from above).
 
-\step{1}{Find the edge $C$.} The edge is where the sphere meets the cylinder.
-Put $x^2+y^2=1$ into $x^2+y^2+z^2=4$: $1+z^2=4$, so $z^2=3$ and (above the
-$xy$-plane) $z=\sqrt3$. So $C$ is the circle $x^2+y^2=1$ at height
-$z=\sqrt3$. The upward normal makes $C$ counterclockwise from above.
+\step{2}{Parametrize $C$.} $\vr(t)=\ip{\cos t,\,\sin t,\,\sqrt3}$, $0\le t\le2\pi$;
+\ $\vr'(t)=\ip{-\sin t,\,\cos t,\,0}$.
 
-\step{2}{Parametrize $C$ and differentiate.}
-$\vr(t)=\ip{\cos t,\ \sin t,\ \sqrt3}$, $0\le t\le2\pi$ (radius $1$, height
-$\sqrt3$, one full CCW turn); $\vr'(t)=\ip{-\sin t,\ \cos t,\ 0}$.
-
-\step{3}{Substitute.} $x=\cos t$, $y=\sin t$, $z=\sqrt3$:
-\[ \vF(\vr(t))=\ip{xz,\,yz,\,xy}=\ip{\sqrt3\cos t,\ \sqrt3\sin t,\ \cos t\sin t}. \]
+\step{3}{Evaluate $\vF$ along $\vr(t)$.} $x=\cos t$, $y=\sin t$, $z=\sqrt3$:
+\[ \vF(\vr(t))=\ip{\sqrt3\cos t,\ \sqrt3\sin t,\ \cos t\sin t}. \]
 
 \step{4}{Dot product.}
-\[
-  \vF\cdot\vr'=(\sqrt3\cos t)(-\sin t)+(\sqrt3\sin t)(\cos t)+(\cos t\sin t)(0)=0 .
-\]
-\step{5}{Integrate.} $\int_0^{2\pi}0\,\dd t=0$.
+$\vF\cdot\vr'=(\sqrt3\cos t)(-\sin t)+(\sqrt3\sin t)(\cos t)+(\cos t\sin t)(0)=0$.
+
+\step{5}{Integrate over $[0,2\pi]$.} $\displaystyle\int_0^{2\pi}0\,\dd t=0$
+$\Rightarrow$ $\displaystyle\iint_S\curl\vF\cdot\dvS=\oint_C\vF\cdot\dr=0$.
 \finalans{$0$.}
 \end{solution}
+\begin{shortcut}
+Check: $\curl\vF=\ip{x-y,\ x-y,\ 0}$. The flat disk at $z=\sqrt3$ has the same edge and
+normal $\vk$, and $\curl\vF\cdot\vk=0$, so it also gives $0$.
+\end{shortcut}
 
-\begin{example}[Group slides (3): hemisphere, both sides]\label{ex:stokes-hemi}
-$S$ is the upper hemisphere $x^2+y^2+z^2=1$, $z\ge0$ (upward), and
-$\vF=\ip{-y,\,x,\,z^2}$. Verify Stokes' Theorem.
+% ---------------------------------------------------------------------
+\subsection{(3) Hemisphere: verify both sides}
+
+\begin{example}[Group slides (3)]\label{ex:stokes-hemi}
+$S$ is the hemisphere $x^2+y^2+z^2=1$, $z\ge0$; $\vF=\ip{-y,\,x,\,z^2}$.
+Verify Stokes' Theorem by computing both sides.
 \end{example}
 \begin{solution}
 \textbf{Line side.}
-The edge is where $z=0$: $x^2+y^2=1$, counterclockwise (upward normal).
-$\vr(t)=\ip{\cos t,\sin t,0}$, $0\le t\le2\pi$; $\vr'=\ip{-\sin t,\cos t,0}$;
-$\vF(\vr(t))=\ip{-\sin t,\ \cos t,\ 0}$.
-\[
-  \vF\cdot\vr'=\sin^2t+\cos^2t=1,\qquad \oint_C\vF\cdot\dr=\int_0^{2\pi}1\,\dd t=2\pi .
-\]
+
+\step{1}{Find the boundary $C$.} Edge where $z=0$: $x^2+y^2+0=1$ $\Rightarrow$ $x^2+y^2=1$.
+Unit circle in the $xy$-plane; $S$ upward $\Rightarrow$ $C$ counterclockwise.
+
+\step{2}{Parametrize $C$.} $\vr(t)=\ip{\cos t,\sin t,0}$, $0\le t\le2\pi$; $\vr'(t)=\ip{-\sin t,\cos t,0}$.
+
+\step{3}{Evaluate $\vF$.} $\vF(\vr(t))=\ip{-\sin t,\ \cos t,\ 0}$.
+
+\step{4}{Dot product.} $\vF\cdot\vr'=(-\sin t)(-\sin t)+(\cos t)(\cos t)+0=\sin^2t+\cos^2t=1$.
+
+\step{5}{Integrate.} $\displaystyle\int_0^{2\pi}1\,\dd t=\bigl[t\bigr]_0^{2\pi}=2\pi-0=2\pi$ \ $\Rightarrow$ \ $\oint_C\vF\cdot\dr=2\pi$.
+
 \textbf{Surface side.}
-\step{1}{Curl.} $P=-y$, $Q=x$, $R=z^2$: $R_y=0$, $Q_z=0$, $P_z=0$, $R_x=0$,
-$Q_x=1$, $P_y=-1$, so $\curl\vF=\ip{0,0,2}$.
 
-\step{2}{$\dvS$.} $z=g(x,y)=\sqrt{1-x^2-y^2}$, upward:
-$\dvS=\ip{-g_x,-g_y,1}\dA$. Because the curl has only a $\vk$-component, only
-the third entry ($1$) matters: $\curl\vF\cdot\dvS=0+0+2\cdot1=2\,\dA$.
+\step{1}{Compute curl.} $P=-y$, $Q=x$, $R=z^2$: $R_y=0$, $Q_z=0$, $P_z=0$, $R_x=0$, $Q_x=1$, $P_y=-1$
+$\Rightarrow$ $\curl\vF=\ip{0,\,0,\,1-(-1)}=\ip{0,0,2}$.
 
-\step{3}{Region.} The hemisphere sits over the unit disk: $0\le r\le1$,
-$0\le\theta\le2\pi$.
+\step{2}{Define surface $S$.} Upper half: $z=g(x,y)=\sqrt{1-x^2-y^2}$.
 
-\step{5}{Integrate.}
-\[
-  \int_0^{2\pi}\!\!\int_0^1 2\,r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[r^2\Bigr]_0^1\dd\theta=\int_0^{2\pi}1\,\dd\theta=2\pi .
-\]
-Both sides equal $2\pi$. \checkok
-\finalans{$2\pi$.}
+\step{3}{Find $\dvS$.} $g_x=\dfrac{-x}{\sqrt{1-x^2-y^2}}$, $g_y=\dfrac{-y}{\sqrt{1-x^2-y^2}}$ $\Rightarrow$
+\[ \dvS=\Bigl\langle\frac{x}{\sqrt{1-x^2-y^2}},\ \frac{y}{\sqrt{1-x^2-y^2}},\ 1\Bigr\rangle\dA . \]
+
+\step{4}{Get region $D$.} $D$: $x^2+y^2\le1$.
+
+\step{5}{Dot product.} Only the $\vk$-entries matter:
+$\curl\vF\cdot\dvS=(0)(\cdots)+(0)(\cdots)+(2)(1)\dA=2\dA$.
+
+\step{6}{Integrate} (polar, $0\le r\le1$):
+\[ \iint_D2\dA=\int_0^{2\pi}\!\!\int_0^1 2r\,\dd r\,\dd\theta=\int_0^{2\pi}\bigl[r^2\bigr]_0^1\dd\theta=\int_0^{2\pi}1\,\dd\theta=\bigl[\theta\bigr]_0^{2\pi}=2\pi . \]
+\textbf{The check:} both sides give $2\pi$. Stokes' Theorem checks out.
+\finalans{$\oint_C\vF\cdot\dr=\iint_S\curl\vF\cdot\dvS=2\pi$.}
 \end{solution}
+\begin{shortcut}
+$\iint_D2\dA=2\cdot\text{Area}(D)=2\cdot\pi(1)^2=2\pi$.
+\end{shortcut}
 
-\begin{example}[Group slides: quick exercise]
-$\vF=\ip{-y,\,x,\,0}$, $C$: $x^2+y^2=4$ in the $xy$-plane, counterclockwise.
-Use Stokes to find $\oint_C\vF\cdot\dr$.
+% ---------------------------------------------------------------------
+\subsection{Quick exercise}
+
+\begin{example}[Group slides: quick exercise, Part A]
+$\vF=\ip{-y,\,x,\,0}$; $C$ is the circle $x^2+y^2=4$ in the $xy$-plane,
+counterclockwise from above. Use Stokes' Theorem to find $\oint_C\vF\cdot\dr$.
+\emph{Hint: which flat surface has $C$ as its edge?}
 \end{example}
 \begin{solution}
-\step{1}{} $\curl\vF=\ip{0-0,\ 0-0,\ 1-(-1)}=\ip{0,0,2}$.
-\step{2}{} $S$: the flat disk $z=0$, $x^2+y^2\le4$; CCW, so upward: $\dvS=\ip{0,0,1}\dA$.
-\step{3}{} $0\le r\le2$, $0\le\theta\le2\pi$.
-\step{4}{} $\ip{0,0,2}\cdot\ip{0,0,1}=2$.
-\step{5}{}
-$\displaystyle\int_0^{2\pi}\!\!\int_0^2 2r\,\dd r\,\dd\theta=\int_0^{2\pi}\Bigl[r^2\Bigr]_0^2\dd\theta=\int_0^{2\pi}4\,\dd\theta=8\pi$.
-(Line check: $\vr=\ip{2\cos t,2\sin t,0}$ gives $\vF\cdot\vr'=4\sin^2t+4\cos^2t=4$, and
-$\int_0^{2\pi}4\,\dd t=8\pi$.) Clockwise would give $-8\pi$.
-\finalans{$8\pi$.}
+\step{1}{Compute curl.} $P=-y$, $Q=x$, $R=0$: $R_y=0$, $Q_z=0$, $P_z=0$, $R_x=0$, $Q_x=1$, $P_y=-1$
+$\Rightarrow$ $\curl\vF=\ip{0,0,2}$.
+
+\step{2}{Define surface and orientation.} $S$: the flat disk $x^2+y^2\le4$ in
+$z=0$, upward normal $\Rightarrow$ matches $C$ counterclockwise.
+
+\step{3}{Find $\dvS$.} Flat disk, normal $\vk$: $\dvS=\ip{0,0,1}\dA$.
+
+\step{4}{Dot product.} $\ip{0,0,2}\cdot\ip{0,0,1}\dA=2\dA$.
+
+\step{5}{Integrate.}
+\[ \oint_C\vF\cdot\dr=\iint_D2\dA=\int_0^{2\pi}\!\!\int_0^2 2r\,\dd r\,\dd\theta=\int_0^{2\pi}\bigl[r^2\bigr]_0^2\dd\theta=\int_0^{2\pi}4\,\dd\theta=\bigl[4\theta\bigr]_0^{2\pi}=8\pi . \]
+\finalans{$8\pi$. \ (Line check: $\vr=\ip{2\cos t,2\sin t,0}$, $\vF\cdot\vr'=4\sin^2t+4\cos^2t=4$, $\int_0^{2\pi}4\,\dd t=8\pi$.)}
 \end{solution}
 
-\begin{example}[Group slides, extra 1: tilted rectangle]\label{ex:stokes-extra1}
-$C$ is the rectangle $(0,0,0)\to(2,0,0)\to(2,1,1)\to(0,1,1)\to(0,0,0)$ and
+\begin{example}[Group slides: quick exercise, Part B]
+True or false, with a one-line reason.
+(1)~If $S$ is a closed surface, then $\iint_S\curl\vF\cdot\dvS=0$.
+(2)~Green's Theorem is a special case of Stokes' Theorem.
+(3)~Reversing the orientation of $C$ does not change $\oint_C\vF\cdot\dr$.
+\end{example}
+\begin{solution}
+(1)~\textbf{True.} A closed surface has no edge, so $\oint_C=0$ (only the edge matters).
+(2)~\textbf{True.} For a flat surface, $\vn=\vk$, and $\curl\vF\cdot\vk=Q_x-P_y$: Green's Theorem.
+(3)~\textbf{False.} Reversing $C$ flips the sign: in Part~A, clockwise gives $-8\pi$.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Extra examples}
+
+\begin{example}[Group slides: Extra Example 1]\label{ex:stokes-extra1}
+$C$ is the rectangle with vertices $(0,0,0)$, $(2,0,0)$, $(2,1,1)$, $(0,1,1)$;
 $\vF=\ip{x^2,\,4xy^3,\,xy^2}$. Find $\oint_C\vF\cdot\dr$.
 \end{example}
 \begin{solution}
-\emph{Plan:} four edges means four line integrals; Stokes needs one double integral.
+\step{1}{Plane.} All vertices satisfy $z=y$, so $g=y$, $g_x=0$, $g_y=1$,
+$\dvS=\ip{0,-1,1}\dA$. Shadow: $D=[0,2]\times[0,1]$, counterclockwise (matches the upward normal).
 
-\step{1}{Curl.} $P=x^2$, $Q=4xy^3$, $R=xy^2$: $R_y=2xy$, $Q_z=0$, $P_z=0$,
-$R_x=y^2$, $Q_x=4y^3$, $P_y=0$, so $\curl\vF=\ip{2xy,\ -y^2,\ 4y^3}$.
+\step{2}{Curl.} $P=x^2$, $Q=4xy^3$, $R=xy^2$: $R_y=2xy$, $Q_z=0$, $P_z=0$, $R_x=y^2$, $Q_x=4y^3$, $P_y=0$
+$\Rightarrow$ $\curl\vF=\ip{2xy,\,-y^2,\,4y^3}$.
 
-\step{2}{Surface.} Every vertex has $z=y$ ($0=0$, $0=0$, $1=1$, $1=1$), so
-$C$ bounds the flat rectangle $z=g(x,y)=y$. Looking down, the shadow walk is
-$(0,0)\to(2,0)\to(2,1)\to(0,1)$: counterclockwise, so upward.
-$g_x=0$, $g_y=1$: $\dvS=\ip{0,-1,1}\dA$.
+\step{3}{Dot product.} $(2xy)(0)+(-y^2)(-1)+(4y^3)(1)=y^2+4y^3$.
 
-\step{3}{Region.} The shadow is the rectangle $0\le x\le2$, $0\le y\le1$.
-
-\step{4}{Dot product.} $(2xy)(0)+(-y^2)(-1)+(4y^3)(1)=y^2+4y^3$.
-
-\step{5}{Integrate.}
-\[
-  \int_0^2\!\!\int_0^1(y^2+4y^3)\,\dd y\,\dd x=\int_0^2\Bigl[\frac{y^3}{3}+y^4\Bigr]_0^1\dd x
-  =\int_0^2\frac43\,\dd x=\frac43\cdot2=\frac83 .
-\]
-\finalans{$\dfrac83$.}
+\step{4}{Integrate.}
+\[ \int_0^2\!\!\int_0^1(y^2+4y^3)\,\dd y\,\dd x=\int_0^2\Bigl[\frac{y^3}{3}+y^4\Bigr]_0^1\dd x=\int_0^2\frac43\,\dd x=\frac83 . \]
+\finalans{$\dfrac83$. \ (Check: the four edge integrals are $\frac83,\frac83,-\frac83,0$, total $\frac83$.)}
 \end{solution}
 
-\begin{example}[Group slides, extra 2: swap a paraboloid for its edge]\label{ex:stokes-extra2}
-$S$ is the part of $z=5-x^2-4y^2$ above $z=1$ (upward), and
-$\vF=\ip{y,\ 2x-yz,\ z^3x-y}$. Find $\iint_S\curl\vF\cdot\dvS$.
+\begin{example}[Group slides: Extra Example 2]\label{ex:stokes-extra2}
+$S$ is the part of $z=5-x^2-4y^2$ above $z=1$; $\vF=\ip{y,\ 2x-yz,\ z^3x-y}$.
+Find $\iint_S\curl\vF\cdot\dvS$.
 \end{example}
 \begin{solution}
-\step{1}{Edge.} At $z=1$: $5-x^2-4y^2=1\Rightarrow x^2+4y^2=4\Rightarrow
-\frac{x^2}{4}+\frac{y^2}{1}=1$, an ellipse with $a=2$, $b=1$, at height $1$.
-Upward normal, so counterclockwise.
+\step{1}{Boundary.} $5-x^2-4y^2=1$ $\Rightarrow$ $x^2+4y^2=4$ at $z=1$: an ellipse with semi-axes $2$ and $1$.
 
-\step{2}{Parametrize.} $\vr(t)=\ip{2\cos t,\ \sin t,\ 1}$, $0\le t\le2\pi$
-(check: $\frac{4\cos^2t}{4}+\sin^2t=1$); $\vr'(t)=\ip{-2\sin t,\ \cos t,\ 0}$.
-
-\step{3}{Substitute} ($x=2\cos t$, $y=\sin t$, $z=1$):
-\[ \vF(\vr(t))=\ip{\sin t,\ 4\cos t-\sin t,\ 2\cos t-\sin t}. \]
-
-\step{4}{Dot product.}
-$\vF\cdot\vr'=\sin t(-2\sin t)+(4\cos t-\sin t)\cos t+0=-2\sin^2t+4\cos^2t-\sin t\cos t$.
-
-\step{5}{Integrate.} Using $\int_0^{2\pi}\sin^2t\,\dd t=\int_0^{2\pi}\cos^2t\,\dd t=\pi$
-and $\int_0^{2\pi}\sin t\cos t\,\dd t=0$ (Section~\ref{sec:integrals}):
-$-2\pi+4\pi-0=2\pi$.
-\finalans{$2\pi$.}
+\textbf{Method 1: line side.}
+$\vr(t)=\ip{2\cos t,\sin t,1}$, \ $\vr'(t)=\ip{-2\sin t,\cos t,0}$;
+\[ \vF(\vr(t))=\ip{\sin t,\ 4\cos t-\sin t,\ 2\cos t-\sin t}; \]
+\[ \vF\cdot\vr'=\sin t(-2\sin t)+(4\cos t-\sin t)\cos t+0=-2\sin^2t+4\cos^2t-\sin t\cos t . \]
+Power reduction ($\sin^2t=\frac{1-\cos2t}{2}$, $\cos^2t=\frac{1+\cos2t}{2}$, $\sin t\cos t=\frac12\sin2t$):
+\[ -2\sin^2t+4\cos^2t-\sin t\cos t=-(1-\cos2t)+2(1+\cos2t)-\tfrac12\sin2t=1+3\cos2t-\tfrac12\sin2t . \]
+\[ \int_0^{2\pi}\Bigl(1+3\cos2t-\tfrac12\sin2t\Bigr)\dd t=\Bigl[t+\tfrac32\sin2t+\tfrac14\cos2t\Bigr]_0^{2\pi}
+   =\Bigl(2\pi+0+\tfrac14\Bigr)-\Bigl(0+0+\tfrac14\Bigr)=2\pi . \]
+\textbf{Method 2 (alternative): flat ellipse.} The flat region $S_2$ in $z=1$ with the same edge has normal $\vk$.
+$P_y=1$, $Q_z=-y$, $R_y=-1$, $P_z=0$, $R_x=z^3$, $Q_x=2$ $\Rightarrow$ $\curl\vF=\ip{-1+y,\,-z^3,\,1}$;
+$\curl\vF\cdot\vk=1$ $\Rightarrow$ $\iint_{S_2}1\dA=\pi ab=\pi(2)(1)=2\pi$.
+\finalans{$2\pi$. Both methods agree: only the edge matters.}
 \end{solution}
 
-\begin{example}[Group slides, extra 3: first-octant triangle]\label{ex:stokes-extra3}
+\begin{example}[Group slides: Extra Example 3]\label{ex:stokes-extra3}
 $C$ is the boundary of the part of $x+y+z=1$ in the first octant,
-counterclockwise from above, and $\vF=\ip{z,\,x,\,y}$. Find $\oint_C\vF\cdot\dr$.
+counterclockwise from above; $\vF=\ip{z,\,x,\,y}$. Find $\oint_C\vF\cdot\dr$.
 \end{example}
 \begin{solution}
-\step{1}{Curl.} $P=z$, $Q=x$, $R=y$: $R_y=1$, $Q_z=0$, $P_z=1$, $R_x=0$,
-$Q_x=1$, $P_y=0$, so $\curl\vF=\ip{1,1,1}$.
+\step{1}{Curl.} $P=z$, $Q=x$, $R=y$: $R_y=1$, $Q_z=0$, $P_z=1$, $R_x=0$, $Q_x=1$, $P_y=0$
+$\Rightarrow$ $\curl\vF=\ip{1,1,1}$.
 
-\step{2}{Surface.} $z=g(x,y)=1-x-y$, upward (CCW): $g_x=-1$, $g_y=-1$,
-$\dvS=\ip{1,1,1}\dA$.
+\step{2}{Normal.} $g=1-x-y$, $g_x=-1$, $g_y=-1$, $\dvS=\ip{1,1,1}\dA$.
 
-\step{3}{Region.} The plane hits the floor $z=0$ along $x+y=1$. In the first
-octant the shadow is the triangle with corners $(0,0)$, $(1,0)$, $(0,1)$: a
-vertical strip at $x$ goes from $y=0$ to $y=1-x$, and $0\le x\le1$.
+\step{3}{Dot product.} $\curl\vF\cdot\dvS=3\dA$.
 
-\step{4}{Dot product.} $\ip{1,1,1}\cdot\ip{1,1,1}=3$.
+\step{4}{Region.} $D$: $0\le x\le1$, $0\le y\le1-x$, with area $\frac12$.
 
 \step{5}{Integrate.}
-\[
-  \int_0^1\!\!\int_0^{1-x}3\,\dd y\,\dd x=\int_0^1 3(1-x)\,\dd x=\Bigl[3x-\frac{3x^2}{2}\Bigr]_0^1=3-\frac32=\frac32 .
-\]
-\finalans{$\dfrac32$.}
+\[ \oint_C\vF\cdot\dr=\int_0^1\!\!\int_0^{1-x}3\,\dd y\,\dd x=\int_0^1\bigl[3y\bigr]_0^{1-x}\dd x=\int_0^1(3-3x)\,\dd x
+   =\Bigl[3x-\tfrac32x^2\Bigr]_0^1=3-\tfrac32=\tfrac32 . \]
+\finalans{$\dfrac32$. \ (Check: the three edge integrals are $\frac12$ each.)}
 \end{solution}
 \begin{shortcut}
-Dot product is the constant $3$ $\Rightarrow$ $3\cdot A(D)=3\cdot\frac12=\frac32$.
+$3\cdot\text{Area}(D)=3\cdot\frac12=\frac32$.
 \end{shortcut}
 
-\begin{example}[Group slides, practice 1]\label{ex:stokes-p1}
+% ---------------------------------------------------------------------
+\subsection{Practice problems (problem, then its solution)}
+
+\begin{strategy}{Practice problem: solution guide (group slides)}
+\textbf{1. Sketch.} Draw $S$ and $C$; set the orientation by the right-hand rule.
+\textbf{2. Curl.} Write the six partial derivatives, then $\curl\vF$.
+\textbf{3. Choose a side.} One simple edge: line side. Flat plane piece, or $z=g(x,y)$: surface side. Use the other side to check.
+\textbf{4. Line side.} $\vr(t)$, $\vr'(t)$, $\vF(\vr(t))$, dot product, integrate.
+\textbf{5. Surface side.} $g_x,g_y$ (or $\mathbf R_u\times\mathbf R_v$), $\dvS$, dot with the curl, replace $z$ by $g$, integrate over $D$ (polar if $D$ is a disk).
+\textbf{6. Answer} with its sign.\\[2pt]
+\textbf{Integrals over $[0,2\pi]$:} $\int\sin t=\int\cos t=\int\sin^3t=\int\sin t\cos t=0$;
+$\int\sin^2t=\int\cos^2t=\pi$; $\int\cos^4t=\frac{3\pi}{4}$; $\int\sin^2t\cos^2t=\frac{\pi}{4}$.
+\end{strategy}
+
+\begin{example}[Group slides: Practice Problem 1]\label{ex:stokes-p1}
 $\vF=\ip{z^2,\,x,\,y^2}$; $C$ is the boundary of the part of $x+2y+z=2$ in the
 first octant, counterclockwise from above. Find $\oint_C\vF\cdot\dr$.
 \end{example}
 \begin{solution}
-\step{1}{Curl.} $R_y=2y$, $Q_z=0$, $P_z=2z$, $R_x=0$, $Q_x=1$, $P_y=0$:
-$\curl\vF=\ip{2y,\ 2z,\ 1}$.
+\step{1}{Curl.} $P=z^2$, $Q=x$, $R=y^2$: $R_y=2y$, $Q_z=0$, $P_z=2z$, $R_x=0$, $Q_x=1$, $P_y=0$
+$\Rightarrow$ $\curl\vF=\ip{2y,\,2z,\,1}$.
 
-\step{2}{Surface.} $z=g(x,y)=2-x-2y$, upward: $g_x=-1$, $g_y=-2$,
-$\dvS=\ip{1,2,1}\dA$.
+\step{2}{Normal.} $g=2-x-2y$, $g_x=-1$, $g_y=-2$, $\dvS=\ip{1,2,1}\dA$.
 
-\step{3}{Region.} Setting $z=0$: $x+2y=2$, which meets the axes at $(2,0)$
-and $(0,1)$. Horizontal strips: at height $y$, $x$ goes from $0$ to $2-2y$;
-$y$ from $0$ to $1$.
+\step{3}{Dot product, with $z=2-x-2y$.} $2y+4z+1=2y+4(2-x-2y)+1=9-4x-6y$.
 
-\step{4}{Dot product, replace $z$.}
-$2y\cdot1+2z\cdot2+1\cdot1=2y+4z+1=2y+4(2-x-2y)+1=9-4x-6y$.
+\step{4}{Region.} Intercepts $(2,0,0)$, $(0,1,0)$, $(0,0,2)$, so $D$: $0\le y\le1$, $0\le x\le2-2y$.
 
-\step{5}{Integrate.}
+\step{5}{Integrate in $x$.}
 \begin{align*}
-  \int_0^1\!\!\int_0^{2-2y}(9-4x-6y)\,\dd x\,\dd y
-  &=\int_0^1\Bigl[(9-6y)x-2x^2\Bigr]_0^{2-2y}\dd y\\
-  &=\int_0^1\bigl[(9-6y)(2-2y)-2(2-2y)^2\bigr]\dd y\\
-  &=\int_0^1\bigl[(18-30y+12y^2)-(8-16y+8y^2)\bigr]\dd y\\
-  &=\int_0^1(10-14y+4y^2)\,\dd y\\
-  &=\Bigl[10y-7y^2+\frac43y^3\Bigr]_0^1=10-7+\frac43=\frac{13}{3}.
+  \int_0^{2-2y}(9-4x-6y)\,\dd x&=\Bigl[(9-6y)x-2x^2\Bigr]_0^{2-2y}=(9-6y)(2-2y)-2(2-2y)^2\\
+  &=(18-30y+12y^2)-(8-16y+8y^2)=10-14y+4y^2 .
 \end{align*}
-\finalans{$\dfrac{13}{3}$.}
+\step{6}{Integrate in $y$.}
+$\displaystyle\int_0^1(10-14y+4y^2)\,\dd y=\Bigl[10y-7y^2+\frac43y^3\Bigr]_0^1=10-7+\frac43=\frac{13}{3}$.
+\finalans{$\dfrac{13}{3}$. \ (Check, three edges: $1+\frac23+\frac83=\frac{13}{3}$.)}
 \end{solution}
 
-\begin{example}[Group slides, practice 3]\label{ex:stokes-p3}
-$\vF=\ip{z^2,\,2x,\,y}$; $S$ is the paraboloid $z=x^2+y^2$ below $z=9$,
-upward. Find $\iint_S\curl\vF\cdot\dvS$.
+\begin{example}[Group slides: Practice Problem 2]\label{ex:stokes-p2}
+$\vF=\ip{y^2,\,xz,\,xy}$; $C$ is the boundary of
+$\mathbf R(u,v)=\ip{u\cos v,\ u\sin v,\ u^2\cos^2v}$, $0\le u\le2$, $0\le v\le2\pi$,
+oriented upward. Find $\oint_C\vF\cdot\dr$.
 \end{example}
 \begin{solution}
-\step{1}{Curl.} $R_y=1$, $Q_z=0$, $P_z=2z$, $R_x=0$, $Q_x=2$, $P_y=0$:
-$\curl\vF=\ip{1,\ 2z,\ 2}$.
+\step{1}{Surface.} $z=u^2\cos^2v=x^2$ over the disk of radius $2$. The edge is $u=2$, counterclockwise.
 
-\step{2}{$\dvS$.} $g=x^2+y^2$, $g_x=2x$, $g_y=2y$; upward
-$\dvS=\ip{-2x,-2y,1}\dA$.
-
-\step{3}{Region.} Under $z=9$: $x^2+y^2\le9$, so $0\le r\le3$, $0\le\theta\le2\pi$.
-
-\step{4}{Dot product, replace $z$.}
-$-2x-4yz+2=2-2x-4y(x^2+y^2)$. In polar: $2-2r\cos\theta-4r^3\sin\theta$.
-
-\step{5}{Integrate.}
+\step{2}{Normal.}
+$\mathbf R_u=\ip{\cos v,\ \sin v,\ 2u\cos^2v}$, \
+$\mathbf R_v=\ip{-u\sin v,\ u\cos v,\ -2u^2\cos v\sin v}$:
 \begin{align*}
-  \int_0^{2\pi}\!\!\int_0^3\bigl(2-2r\cos\theta-4r^3\sin\theta\bigr)r\,\dd r\,\dd\theta
-  &=\int_0^{2\pi}\Bigl[r^2-\frac{2r^3}{3}\cos\theta-\frac{4r^5}{5}\sin\theta\Bigr]_0^3\dd\theta\\
-  &=\int_0^{2\pi}\Bigl(9-18\cos\theta-\frac{972}{5}\sin\theta\Bigr)\dd\theta\\
-  &=\Bigl[9\theta-18\sin\theta+\frac{972}{5}\cos\theta\Bigr]_0^{2\pi}=18\pi .
+  \vi&:\ \sin v(-2u^2\cos v\sin v)-(2u\cos^2v)(u\cos v)=-2u^2\cos v\\
+  \vj&:\ (2u\cos^2v)(-u\sin v)-\cos v(-2u^2\cos v\sin v)=0\\
+  \vk&:\ \cos v\cdot u\cos v-\sin v(-u\sin v)=u
 \end{align*}
-\finalans{$18\pi$.}
-\end{solution}
-\begin{shortcut}
-Swap to the flat disk at $z=9$: $\curl\vF\cdot\vk=2$ $\Rightarrow$ $2\cdot\pi(3)^2=18\pi$.
-\end{shortcut}
+$\mathbf R_u\times\mathbf R_v=\ip{-2u^2\cos v,\ 0,\ u}$ (upward, since $u\ge0$).
 
-\begin{example}[Group slides, practice 4]\label{ex:stokes-p4}
-$\vF=\ip{2z,\,-3x,\,5y}$; $S$ is the paraboloid $z=9-x^2-y^2$ above $z=5$,
-upward. Find $\iint_S\curl\vF\cdot\dvS$.
+\step{3}{Curl.} $P=y^2$, $Q=xz$, $R=xy$: $R_y=x$, $Q_z=x$, $P_z=0$, $R_x=y$, $Q_x=z$, $P_y=2y$
+$\Rightarrow$ $\curl\vF=\ip{0,\,-y,\,z-2y}$.
+
+\step{4}{Dot product.} $u(z-2y)$ with $z=u^2\cos^2v$, $y=u\sin v$: $u^3\cos^2v-2u^2\sin v$.
+
+\step{5}{Integrate in $u$.}
+$\displaystyle\int_0^2(u^3\cos^2v-2u^2\sin v)\,\dd u=\Bigl[\frac{u^4}{4}\cos^2v-\frac{2u^3}{3}\sin v\Bigr]_0^2=4\cos^2v-\frac{16}{3}\sin v$.
+
+\step{6}{Integrate in $v$} ($4\cos^2v=2+2\cos2v$):
+\[ \int_0^{2\pi}\Bigl(2+2\cos2v-\frac{16}{3}\sin v\Bigr)\dd v=\Bigl[2v+\sin2v+\frac{16}{3}\cos v\Bigr]_0^{2\pi}
+   =\Bigl(4\pi+0+\frac{16}{3}\Bigr)-\Bigl(0+0+\frac{16}{3}\Bigr)=4\pi . \]
+\finalans{$4\pi$.}
+\end{solution}
+
+\begin{example}[Group slides: Practice Problem 3]\label{ex:stokes-p3}
+$\vF=\ip{z^2,\,2x,\,y}$; $S$ is $z=x^2+y^2$ below $z=9$, upward. Find $\iint_S\curl\vF\cdot\dvS$.
 \end{example}
 \begin{solution}
-\step{1}{Curl.} $R_y=5$, $Q_z=0$, $P_z=2$, $R_x=0$, $Q_x=-3$, $P_y=0$:
-$\curl\vF=\ip{5,\ 2,\ -3}$.
+\step{1}{Curl.} $P=z^2$, $Q=2x$, $R=y$: $R_y=1$, $Q_z=0$, $P_z=2z$, $R_x=0$, $Q_x=2$, $P_y=0$
+$\Rightarrow$ $\curl\vF=\ip{1,\,2z,\,2}$.
 
-\step{2}{$\dvS$.} $g=9-x^2-y^2$: $g_x=-2x$, $g_y=-2y$; upward $\dvS=\ip{2x,2y,1}\dA$.
+\step{2}{Normal.} $g=x^2+y^2$, $\dvS=\ip{-2x,-2y,1}\dA$, $D$: $x^2+y^2\le9$.
 
-\step{3}{Region.} $9-x^2-y^2=5\Rightarrow x^2+y^2=4$: $0\le r\le2$, $0\le\theta\le2\pi$.
+\step{3}{Dot product, with $z=x^2+y^2$.} $-2x-4yz+2=-2x-4y(x^2+y^2)+2$.
 
-\step{4}{Dot product.} $10x+4y-3=10r\cos\theta+4r\sin\theta-3$.
+\step{4}{Polar coordinates (with the factor $r$).}
+$(2-2r\cos\theta-4r^3\sin\theta)\,r=2r-2r^2\cos\theta-4r^4\sin\theta$.
 
-\step{5}{Integrate.}
+\step{5}{Integrate in $r$, $0$ to $3$.}
+$\displaystyle\Bigl[r^2-\frac{2r^3}{3}\cos\theta-\frac{4r^5}{5}\sin\theta\Bigr]_0^3=9-18\cos\theta-\frac{972}{5}\sin\theta$.
+
+\step{6}{Integrate in $\theta$.}
 \begin{align*}
-  \int_0^{2\pi}\!\!\int_0^2(10r\cos\theta+4r\sin\theta-3)\,r\,\dd r\,\dd\theta
-  &=\int_0^{2\pi}\Bigl[\frac{10r^3}{3}\cos\theta+\frac{4r^3}{3}\sin\theta-\frac{3r^2}{2}\Bigr]_0^2\dd\theta\\
-  &=\int_0^{2\pi}\Bigl(\frac{80}{3}\cos\theta+\frac{32}{3}\sin\theta-6\Bigr)\dd\theta\\
-  &=\Bigl[\frac{80}{3}\sin\theta-\frac{32}{3}\cos\theta-6\theta\Bigr]_0^{2\pi}\\
-  &=\Bigl(0-\frac{32}{3}-12\pi\Bigr)-\Bigl(0-\frac{32}{3}\Bigr)=-12\pi .
+  \int_0^{2\pi}\Bigl(9-18\cos\theta-\frac{972}{5}\sin\theta\Bigr)\dd\theta&=\Bigl[9\theta-18\sin\theta+\frac{972}{5}\cos\theta\Bigr]_0^{2\pi}\\
+  &=\Bigl(18\pi-0+\frac{972}{5}\Bigr)-\Bigl(0-0+\frac{972}{5}\Bigr)=18\pi .
 \end{align*}
-\finalans{$-12\pi$.}
+\finalans{$18\pi$. \ (Check, boundary $x^2+y^2=9$ at $z=9$: $\vF\cdot\vr'=-243\sin t+18\cos^2t$, which integrates to $18\pi$.)}
 \end{solution}
-\begin{shortcut}
-Swap to the flat disk at $z=5$: $\curl\vF\cdot\vk=-3$ $\Rightarrow$ $-3\cdot\pi(2)^2=-12\pi$.
-\end{shortcut}
 
-\subsection{Exam notes for Stokes' Theorem}
-\begin{itemize}
-  \item Say the orientation pairing in words: ``clockwise from above, so
-        downward normal $\ip{g_x,g_y,-1}$''.
-  \item On $z=g(x,y)$, \emph{replace} $z$ by $g(x,y)$ after the dot product.
-  \item To find the edge of a cut surface, set the two equations equal.
-  \item $\curl\vF=\vzero$: every closed-curve integral is $0$.
-\end{itemize}
+\begin{example}[Group slides: Practice Problem 4]\label{ex:stokes-p4}
+$\vF=\ip{2z,\,-3x,\,5y}$; $S$ is $z=9-x^2-y^2$ above $z=5$, upward. Find $\iint_S\curl\vF\cdot\dvS$.
+\end{example}
+\begin{solution}
+\step{1}{Region.} $9-x^2-y^2=5$ $\Rightarrow$ $x^2+y^2=4$, so $D$: $x^2+y^2\le4$.
+
+\step{2}{Curl.} $P=2z$, $Q=-3x$, $R=5y$: $R_y=5$, $Q_z=0$, $P_z=2$, $R_x=0$, $Q_x=-3$, $P_y=0$
+$\Rightarrow$ $\curl\vF=\ip{5,\,2,\,-3}$.
+
+\step{3}{Normal.} $g=9-x^2-y^2$, $g_x=-2x$, $g_y=-2y$, $\dvS=\ip{2x,\,2y,\,1}\dA$.
+
+\step{4}{Dot product.} $10x+4y-3$.
+
+\step{5}{Polar coordinates (with the factor $r$).}
+$(10r\cos\theta+4r\sin\theta-3)\,r=10r^2\cos\theta+4r^2\sin\theta-3r$.
+
+\step{6}{Integrate in $r$, $0$ to $2$.}
+$\displaystyle\Bigl[\frac{10r^3}{3}\cos\theta+\frac{4r^3}{3}\sin\theta-\frac{3r^2}{2}\Bigr]_0^2=\frac{80}{3}\cos\theta+\frac{32}{3}\sin\theta-6$.
+
+\step{7}{Integrate in $\theta$.}
+\begin{align*}
+  \int_0^{2\pi}\Bigl(\frac{80}{3}\cos\theta+\frac{32}{3}\sin\theta-6\Bigr)\dd\theta&=\Bigl[\frac{80}{3}\sin\theta-\frac{32}{3}\cos\theta-6\theta\Bigr]_0^{2\pi}\\
+  &=\Bigl(0-\frac{32}{3}-12\pi\Bigr)-\Bigl(0-\frac{32}{3}-0\Bigr)=-12\pi .
+\end{align*}
+\finalans{$-12\pi$. \ (Check, boundary $x^2+y^2=4$ at $z=5$: $\vF\cdot\vr'=-20\sin t-12\cos^2t$, which integrates to $-12\pi$.)}
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Official Example 5.1 (solved with the same steps)}
+
+\begin{example}[Official Example 5.1]\label{ex:5-1}
+$\vF(x,y,z)=\ip{2y,\,xz,\,x+y}$; $C$ is the curve of intersection of the plane
+$z=y+2$ and the cylinder $x^2+y^2=1$, oriented \textbf{clockwise} as viewed from
+above. Find $\oint_C\vF\cdot\dr$.
+\end{example}
+\begin{solution}
+\step{1}{Compute curl.} $P=2y$, $Q=xz$, $R=x+y$:
+$R_y=1$, $Q_z=x$, $P_z=0$, $R_x=1$, $Q_x=z$, $P_y=2$
+$\Rightarrow$ $\curl\vF=\ip{1-x,\ 0-1,\ z-2}=\ip{1-x,\,-1,\,z-2}$.
+
+\step{2}{Define surface and orientation.} $S$: the part of $z=g(x,y)=y+2$
+inside the cylinder. $C$ is \textbf{clockwise} $\Rightarrow$ normal \textbf{downward}.
+
+\step{3}{Find $\dvS$.} Upward would be $\ip{-g_x,-g_y,1}=\ip{0,-1,1}$; downward is the
+opposite: $\dvS=\ip{0,1,-1}\dA$. (Official slides: $\vr_x\times\vr_y=\ip{0,-1,1}$ points up,
+so they use $\vr_y\times\vr_x=\ip{0,1,-1}$; same thing.)
+
+\step{4}{Get region $D$.} $D$: $x^2+y^2\le1$.
+
+\step{5}{Dot product, with $z=y+2$.}
+$\ip{1-x,-1,z-2}\cdot\ip{0,1,-1}=-1-(z-2)=1-z=1-(y+2)=-y-1$.
+
+\step{6}{Polar coordinates.}
+$-\displaystyle\int_0^{2\pi}\!\!\int_0^1(r\sin\theta+1)\,r\,\dd r\,\dd\theta=-\int_0^{2\pi}\!\!\int_0^1(r^2\sin\theta+r)\,\dd r\,\dd\theta$.
+
+\step{7}{Integrate in $r$.} $\displaystyle\int_0^1(r^2\sin\theta+r)\,\dd r=\Bigl[\frac{r^3}{3}\sin\theta+\frac{r^2}{2}\Bigr]_0^1=\frac13\sin\theta+\frac12$.
+
+\step{8}{Integrate in $\theta$.}
+\[ -\int_0^{2\pi}\Bigl(\frac13\sin\theta+\frac12\Bigr)\dd\theta=-\Bigl[-\frac13\cos\theta+\frac{\theta}{2}\Bigr]_0^{2\pi}
+   =-\Bigl[\Bigl(-\frac13+\pi\Bigr)-\Bigl(-\frac13+0\Bigr)\Bigr]=-\pi . \]
+\finalans{$-\pi$.}
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Summary (group slides)}
+\[ \oint_C\vF\cdot\dr=\iint_S\curl\vF\cdot\dvS:\qquad\text{circulation around the edge = total spin through the surface.} \]
+\textbf{Left side method:} $\displaystyle\int_a^b\vF(\vr(t))\cdot\vr'(t)\,\dd t$.\qquad
+\textbf{Right side method:} $\displaystyle\iint_D\curl\vF\cdot\ip{-g_x,-g_y,1}\dA$.
+
+\textbf{Main ideas.} Only the edge matters, so choose the easier surface or the easier side.
+The orientation of $C$ must match $\vn$ (right-hand rule).
+
+\textbf{Common mistakes.} Wrong direction for $C$ (wrong sign). Integrating $\vF$ instead of
+$\curl\vF$ over $S$. Forgetting $z\to g(x,y)$, or the factor $r$ in polar coordinates.
