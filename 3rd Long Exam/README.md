@@ -10,7 +10,10 @@ Then, for each of the six topics: theory, the group reporting slides' step-by-st
 process, every official example and the group slides' worked examples solved in full (every
 bound and parametrization explained, no skipped integrals), then a practice set (41 problems),
 an answer key, and full solutions. Chapter 8 is the official *Which method should we use?*
-set in the module's notation (method card, short ⇒-style solution, shortcut). Chapter 9 has
+set (method card, full step-by-step solution in the module's notation, then a shortcut).
+Every example of the course module (`Official Review/Module 6 - Vector Calculus II.pdf`,
+Examples 6.1.2–6.6.2) is solved in full and labelled "Module Example"; the module's typos
+are listed in Chapter 10. Chapter 9 has
 12 predicted multi-part exam problems (a)(b)(c)… with an answer key and solutions. Shortcuts
 are given as alternatives throughout (shortcut sheet in Chapter 1). Chapter 10: slide typos and
 common mistakes. Answers checked by `src/lecture-notes-02/verify.py`
